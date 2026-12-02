@@ -1,0 +1,84 @@
+{
+  "schema_version": "0.1",
+  "revision_date": "2026-12-02",
+  "planet": {
+    "name_ja": "ラウナ",
+    "name_roman": "Rauna",
+    "name_status": "agreed",
+    "etymology_status": "provisional",
+    "etymology": {"rau": "大地", "na": "広がり"},
+    "gm_km3_s2": 398600.435507,
+    "mean_radius_km": 6371,
+    "solar_day_seconds": 86400,
+    "sidereal_rotation_seconds_spin_model": 86164.0905,
+    "orbital_year_days_world_approx": 365.24,
+    "julian_year_days_simulation": 365.25,
+    "obliquity_deg_initial": 23.4,
+    "ocean_fraction_target": 0.70,
+    "j2_spin_model": 0.00108263,
+    "inertia_coefficient_spin_model": 0.3307,
+    "physical_parameters_status": "provisional_Earth_like"
+  },
+  "star": {"gm_km3_s2": 132712440041.2794, "initial_system_barycenter_distance_km": 149597870.7},
+  "moons": [
+    {
+      "id": "outer",
+      "name_ja_placeholder": "大月",
+      "mass_ratio_earth_moon": 0.75,
+      "gm_km3_s2": 3677.1000885,
+      "diameter_km_approx_same_density": 3157,
+      "initial_jacobi_semimajor_axis_km": 400000,
+      "mean_sidereal_period_days_finer10k": 28.70854172,
+      "mean_synodic_period_days_approx": 31.157513005443437,
+      "initial_tide_ratio_earth_moon": 0.66562776075,
+      "status": "provisional_numerically_tested"
+    },
+    {
+      "id": "inner",
+      "name_ja_placeholder": "小月",
+      "mass_ratio_earth_moon": 0.035,
+      "gm_km3_s2": 171.59800413,
+      "diameter_km_approx_same_density": 1137,
+      "initial_jacobi_semimajor_axis_km": 200000,
+      "mean_sidereal_period_days_finer10k": 10.37758124,
+      "mean_synodic_period_days_approx": 10.68105422550027,
+      "initial_tide_ratio_earth_moon": 0.24850103068,
+      "status": "provisional_numerically_tested"
+    }
+  ],
+  "moon_test": {
+    "max_run_years": 100000,
+    "max_run_timestep_hours": 2,
+    "fine_run_years": 10000,
+    "fine_run_timestep_hours": 0.5,
+    "fine_inner_distance_km_range": [181306.02, 218325.76],
+    "fine_outer_distance_km_range": [386900.99, 404683.73],
+    "fine_min_moon_separation_km": 174998.57,
+    "mutual_hill_radii_separation_approx": 4.515340098792458,
+    "long_term_tidal_evolution_tested": false,
+    "other_planets_included": false
+  },
+  "society": {
+    "main_nation_candidate_ja": "リル",
+    "main_nation_map_id": "N1",
+    "main_nation_name_status": "provisional",
+    "common_language_candidate_ja": "リル語",
+    "language_status": "provisional",
+    "states_map_ids": ["F", "M", "C", "W"],
+    "calendar_year_candidate": 2460,
+    "calendar_status": "provisional"
+  },
+  "mana": {
+    "status": "fictional_hypothesis",
+    "generation_location": "planetary_mantle",
+    "generation_mechanism": "conversion_from_hidden_sector_under_special_material_conditions",
+    "ordinary_geothermal_only": false,
+    "energy_budget_status": "unresolved"
+  },
+  "documentation": {
+    "world": "Rauna_世界設定_v0.1.md",
+    "evidence": "Rauna_科学検証_v0.1.md",
+    "atlas": "maps/world-atlas-01.png",
+    "code_and_logs": "sim/"
+  }
+}

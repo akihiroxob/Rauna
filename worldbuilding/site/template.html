@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="惑星ラウナの世界設定資料集。天文、地理、魔素、生命、文明、文化、科学検証。">
+<title>RAUNA — 惑星ラウナ 設定資料集 v0.1</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="topbar">
+  <button id="navToggle" type="button" class="iconbtn nav-toggle" aria-controls="tocSidebar" aria-expanded="false" aria-label="目次を開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="#top">RAUNA<small>WORLD ATLAS</small></a>
+  <nav class="toplinks" aria-label="主要章">
+    <a href="#world-intro">世界設定</a><a href="#science-intro">科学検証</a><a href="#appendix-data">原本・データ</a>
+    <button type="button" class="iconbtn print-btn" id="printBtn" aria-label="印刷またはPDF保存"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 9V3h14v6M5 18H3v-9h18v9h-2M6 15h12v7H6z"/></svg>印刷</button>
+  </nav>
+</header>
+<section class="hero" id="top" aria-label="表紙">
+  <img src="@@HERO@@" alt="巨木が立ち並ぶ温帯森林と自然に溶け込む居住地、夜空に浮かぶ二つの月">
+  <div class="hero-copy"><div class="eyebrow">An illustrated world reference · Volume 01</div><h1>RAUNA</h1><p class="jp">惑星ラウナ　設定資料集</p><p class="intro">果てしなく広がる大地。二つの月、巨木の森、未知の場から生まれる魔素。自然と科学が共存する世界の、最初の記録。</p><div class="hero-meta"><span>世界設定 v0.1</span><span>科学検証付き</span><span>2026.12.02</span></div></div>
+  <div class="hero-note">森林州の構想画 · 月の見かけの大きさ・建築は演出</div>
+</section>
+<div id="navMask" class="nav-mask" hidden></div>
+<div class="layout">
+  <aside id="tocSidebar" class="sidebar" aria-label="目次と検索">
+    <div class="heading">INDEX / 目次</div>
+    <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5 5"/></svg><input type="search" id="search" aria-label="章の内容を検索" placeholder="章の内容を検索…" autocomplete="off"></div>
+    <div class="search-results" id="searchResults" hidden aria-live="polite"></div>
+    <nav class="toc" aria-label="章一覧">
+      <a href="#overview">はじめに・惑星データ</a>
+      <div class="group">I　世界設定</div>
+      @@NAV_WORLD@@
+      <div class="group">II　科学検証</div>
+      @@NAV_SCIENCE@@
+      <div class="group">III　資料</div><a href="#appendix-data">原本と計算データ</a>
+    </nav>
+  </aside>
+  <main class="main" id="main">
+    <section class="overview" id="overview">
+      <div class="overline">Planet profile / 基本データ</div><h2>ラウナという世界</h2>
+      <p>地球に近い物理法則を持ち、魔素という未知の自然現象が生命と文明の発展に関わる惑星。ここでは既に合意した事項、暫定案、科学的な試算、まだ決めていない事項を明確に区別します。</p>
+      <div class="stats">
+        <div class="stat"><div class="value">@@STAT_MOONS@@<small>つ</small></div><div class="label">自然衛星（暫定・軌道検証済）</div></div>
+        <div class="stat"><div class="value">@@STAT_DAY@@<small>時間</small></div><div class="label">1日の長さ（合意）</div></div>
+        <div class="stat"><div class="value">@@STAT_YEAR@@<small>日</small></div><div class="label">1年の長さ（概算）</div></div>
+        <div class="stat"><div class="value">@@STAT_GRAV@@<small>m/s²</small></div><div class="label">地表重力（地球型の概算）</div></div>
+        <div class="stat"><div class="value">@@STAT_TILT@@<small>°</small></div><div class="label">地軸傾斜（暫定）</div></div>
+        <div class="stat"><div class="value">@@STAT_STATES@@<small>州</small></div><div class="label">主な舞台の連邦国家の構想</div></div>
+      </div>
+      <div class="legend"><span><span class="badge agreed">合意</span> 採用方針</span><span><span class="badge provisional">暫定</span> 変更可能な案</span><span><span class="badge unresolved">未決</span> 今後の検討</span><span><span class="badge verification">検証</span> 計算・根拠</span></div>
+      <div class="quicklinks"><a href="#world-03">世界地図 <small>大陸・国家・州・魔素分布</small></a><a href="#world-04">魔素の科学 <small>未知の場・生成・利用</small></a><a href="#science-c">二つの月の検証 <small>10万年の軌道実験</small></a></div>
+    </section>
+    <div class="part-title" id="world-intro"><span class="num">I.</span><div><h2>世界設定</h2><p>WORLD BIBLE / 設定の原本</p></div></div>
+    <div class="intro-card">@@WORLD_INTRO@@</div>
+    @@WORLD_CHAPTERS@@
+    <div class="part-title" id="science-intro"><span class="num">II.</span><div><h2>科学・シミュレーション検証</h2><p>SCIENTIFIC NOTES / 条件・根拠・限界</p></div></div>
+    <div class="intro-card">@@SCIENCE_INTRO@@</div>
+    @@SCIENCE_CHAPTERS@@
+    <div class="part-title" id="appendix-data"><span class="num">III.</span><div><h2>原本・検証データ</h2><p>REPRODUCIBILITY / データを残す</p></div></div>
+    <section class="chapter download-section" id="data-downloads" data-title="付録 原本・検証データ">
+      <p>本文はMarkdown原本から生成されています。以下のデータは、このHTMLの中に埋め込まれています（インターネット接続不要）。後から再計算する場合や資料を更新するときは、別途配布するリポジトリ用の一式を利用してください。</p>
+      <div class="downloads">@@DATA_DOWNLOADS@@</div>
+      <details><summary>原始実行ログ10本（詳細）</summary><div class="downloads">@@LOG_DOWNLOADS@@</div></details>
+      <div class="callout"><strong>検証をやり直す必要があるとき：</strong> 質量・距離・恒星系などの物理条件を変更した場合。設定名や文化の更新だけであれば、元の計算を保持したまま本文を更新できる。</div>
+    </section>
+  </main>
+</div>
+<footer class="footer"><span class="brand">RAUNA</span>世界設定資料集 v0.1 / 2026-12-02 / 構想画・仮説・実測計算を区別して記録</footer>
+<dialog id="mapDialog" aria-label="惑星地図の拡大表示"><div class="dialog-bar"><span>WORLD ATLAS / 01</span><div class="dialog-controls"><button type="button" id="zoomMap">拡大</button><button type="button" id="closeMap">閉じる</button></div></div><div class="dialog-img-area"><img src="@@ATLAS@@" alt="拡大表示用のラウナ概念地図"></div></dialog>
+<script>@@JS@@</script>
+</body>
+</html>

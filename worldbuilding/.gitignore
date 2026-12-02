@@ -1,0 +1,9 @@
+# Generated reading edition
+dist/
+# Numerical experiment reruns & binaries
+sim/reproduced*/
+sim/twomoons
+sim/twomoons-spin
+__pycache__/
+*.py[cod]
+.DS_Store
