@@ -1,0 +1,3359 @@
+{
+  "language": "Lil",
+  "language_ja": "リル語",
+  "version": "0.1.0",
+  "updated": "2026-12-02",
+  "principle": "ラウナの住民がラウナで暮らすための言語を設計する。日本語の単なる置換を目的としない。",
+  "domain_labels": {
+    "grammar": "文法・機能語",
+    "conversation": "挨拶・会話",
+    "relationship": "人物・関係",
+    "action": "日常の動作",
+    "senses": "感覚・観察",
+    "life": "生活",
+    "education": "教育",
+    "nature": "自然",
+    "astronomy": "天文",
+    "time": "時間",
+    "emotion": "感情・心",
+    "ela": "エラ・魔素",
+    "science": "科学・技術",
+    "body": "身体・健康",
+    "description": "性質・状態",
+    "society": "社会・経済",
+    "number": "数"
+  },
+  "part_of_speech_labels": {
+    "pronoun": "代名詞",
+    "particle": "機能詞",
+    "preposition": "前置詞",
+    "conjunction": "接続詞",
+    "interjection": "間投詞",
+    "interrogative": "疑問語",
+    "noun": "名詞",
+    "verb": "動詞",
+    "adjective": "形容詞",
+    "proper_noun": "固有名詞",
+    "numeral": "数詞"
+  },
+  "suffixes": [
+    {
+      "form": "-len",
+      "meaning_ja": "人・従事者",
+      "status": "provisional"
+    },
+    {
+      "form": "-tal",
+      "meaning_ja": "場所・施設",
+      "status": "provisional"
+    },
+    {
+      "form": "-mi",
+      "meaning_ja": "道具・機器",
+      "status": "provisional"
+    },
+    {
+      "form": "-ri",
+      "meaning_ja": "行為・学問",
+      "status": "provisional"
+    }
+  ],
+  "entries": [
+    {
+      "id": "LIL-0001",
+      "word": "an",
+      "reading_ja": "アン",
+      "part_of_speech": "pronoun",
+      "meaning_ja": "私・一人称単数",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0002",
+      "word": "en",
+      "reading_ja": "エン",
+      "part_of_speech": "pronoun",
+      "meaning_ja": "あなた・二人称単数",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0003",
+      "word": "sen",
+      "reading_ja": "セン",
+      "part_of_speech": "pronoun",
+      "meaning_ja": "その者・三人称単数",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "性別・種族を区別しない。",
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0004",
+      "word": "ta",
+      "reading_ja": "タ",
+      "part_of_speech": "particle",
+      "meaning_ja": "過去の出来事を示す",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0005",
+      "word": "su",
+      "reading_ja": "ス",
+      "part_of_speech": "particle",
+      "meaning_ja": "未来の出来事を示す",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0006",
+      "word": "ne",
+      "reading_ja": "ネ",
+      "part_of_speech": "particle",
+      "meaning_ja": "否定",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0007",
+      "word": "ka",
+      "reading_ja": "カ",
+      "part_of_speech": "particle",
+      "meaning_ja": "諾否疑問の文末標識",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0008",
+      "word": "mu",
+      "reading_ja": "ム",
+      "part_of_speech": "particle",
+      "meaning_ja": "複数を明示する標識",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0009",
+      "word": "di",
+      "reading_ja": "ディ",
+      "part_of_speech": "particle",
+      "meaning_ja": "所属・所有を示す（～の）",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "中心となる名詞の後に置く。",
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0010",
+      "word": "lo",
+      "reading_ja": "ロ",
+      "part_of_speech": "preposition",
+      "meaning_ja": "～に・～で（位置）",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0011",
+      "word": "to",
+      "reading_ja": "ト",
+      "part_of_speech": "preposition",
+      "meaning_ja": "～へ（方向）",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0012",
+      "word": "da",
+      "reading_ja": "ダ",
+      "part_of_speech": "preposition",
+      "meaning_ja": "～から（起点）",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0013",
+      "word": "me",
+      "reading_ja": "メ",
+      "part_of_speech": "preposition",
+      "meaning_ja": "～と一緒に",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0014",
+      "word": "o",
+      "reading_ja": "オ",
+      "part_of_speech": "conjunction",
+      "meaning_ja": "そして・～と",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0015",
+      "word": "nu",
+      "reading_ja": "ヌ",
+      "part_of_speech": "conjunction",
+      "meaning_ja": "または",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0016",
+      "word": "be",
+      "reading_ja": "ベ",
+      "part_of_speech": "conjunction",
+      "meaning_ja": "もし～なら",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0017",
+      "word": "i",
+      "reading_ja": "イ",
+      "part_of_speech": "interjection",
+      "meaning_ja": "はい・肯定",
+      "domain": [
+        "conversation"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0018",
+      "word": "nai",
+      "reading_ja": "ナイ",
+      "part_of_speech": "interjection",
+      "meaning_ja": "いいえ・否定の返答",
+      "domain": [
+        "conversation"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0019",
+      "word": "ai",
+      "reading_ja": "アイ",
+      "part_of_speech": "interjection",
+      "meaning_ja": "やあ・こんにちは",
+      "domain": [
+        "conversation"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0020",
+      "word": "hela",
+      "reading_ja": "ヘラ",
+      "part_of_speech": "interjection",
+      "meaning_ja": "ありがとう",
+      "domain": [
+        "conversation"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0021",
+      "word": "wai",
+      "reading_ja": "ワイ",
+      "part_of_speech": "interjection",
+      "meaning_ja": "またね・別れの挨拶",
+      "domain": [
+        "conversation"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0022",
+      "word": "sawi",
+      "reading_ja": "サウィ",
+      "part_of_speech": "interjection",
+      "meaning_ja": "ごめんなさい",
+      "domain": [
+        "conversation"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0023",
+      "word": "le",
+      "reading_ja": "レ",
+      "part_of_speech": "particle",
+      "meaning_ja": "丁寧な依頼を添える文末標識",
+      "domain": [
+        "conversation"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0024",
+      "word": "ma",
+      "reading_ja": "マ",
+      "part_of_speech": "interrogative",
+      "meaning_ja": "何",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0025",
+      "word": "min",
+      "reading_ja": "ミン",
+      "part_of_speech": "interrogative",
+      "meaning_ja": "誰",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0026",
+      "word": "walo",
+      "reading_ja": "ワロ",
+      "part_of_speech": "interrogative",
+      "meaning_ja": "どこ",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0027",
+      "word": "tanei",
+      "reading_ja": "タネイ",
+      "part_of_speech": "interrogative",
+      "meaning_ja": "いつ",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0028",
+      "word": "dama",
+      "reading_ja": "ダマ",
+      "part_of_speech": "interrogative",
+      "meaning_ja": "なぜ",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0029",
+      "word": "manei",
+      "reading_ja": "マネイ",
+      "part_of_speech": "interrogative",
+      "meaning_ja": "どのように",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0030",
+      "word": "nela",
+      "reading_ja": "ネラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "友達",
+      "domain": [
+        "relationship"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0031",
+      "word": "nelo",
+      "reading_ja": "ネロ",
+      "part_of_speech": "noun",
+      "meaning_ja": "家族",
+      "domain": [
+        "relationship"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0032",
+      "word": "ama",
+      "reading_ja": "アマ",
+      "part_of_speech": "noun",
+      "meaning_ja": "親・養育者",
+      "domain": [
+        "relationship"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "性別は指定しない。",
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0033",
+      "word": "nali",
+      "reading_ja": "ナリ",
+      "part_of_speech": "noun",
+      "meaning_ja": "子ども",
+      "domain": [
+        "relationship"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0034",
+      "word": "telu",
+      "reading_ja": "テル",
+      "part_of_speech": "noun",
+      "meaning_ja": "きょうだい",
+      "domain": [
+        "relationship"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "年齢・性別は指定しない。",
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0035",
+      "word": "wena",
+      "reading_ja": "ウェナ",
+      "part_of_speech": "noun",
+      "meaning_ja": "住民・人（知的種族の個体）",
+      "domain": [
+        "relationship"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "地球の人類に限定しない。",
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0036",
+      "word": "moru",
+      "reading_ja": "モル",
+      "part_of_speech": "noun",
+      "meaning_ja": "大人",
+      "domain": [
+        "relationship"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0037",
+      "word": "seni",
+      "reading_ja": "セニ",
+      "part_of_speech": "noun",
+      "meaning_ja": "名前",
+      "domain": [
+        "relationship"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0038",
+      "word": "nelalume",
+      "reading_ja": "ネラルメ",
+      "part_of_speech": "noun",
+      "meaning_ja": "家族ではないが生活を共にする友人",
+      "domain": [
+        "relationship"
+      ],
+      "word_type": "compound",
+      "components": [
+        "nela",
+        "lume"
+      ],
+      "etymology": "nela（友達）＋lume（家・住居）。",
+      "etymology_status": "provisional",
+      "cultural_notes": "寮や共同生活の文化から発達したとする候補。単なる同居者と区別。",
+      "translation_type": "world_specific",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0039",
+      "word": "lera",
+      "reading_ja": "レラ",
+      "part_of_speech": "verb",
+      "meaning_ja": "会う",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0040",
+      "word": "sena",
+      "reading_ja": "セナ",
+      "part_of_speech": "verb",
+      "meaning_ja": "観察する",
+      "domain": [
+        "senses"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0041",
+      "word": "rima",
+      "reading_ja": "リマ",
+      "part_of_speech": "verb",
+      "meaning_ja": "見る",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0042",
+      "word": "keli",
+      "reading_ja": "ケリ",
+      "part_of_speech": "verb",
+      "meaning_ja": "聞く",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0043",
+      "word": "nasa",
+      "reading_ja": "ナサ",
+      "part_of_speech": "verb",
+      "meaning_ja": "匂いを嗅ぐ",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0044",
+      "word": "tami",
+      "reading_ja": "タミ",
+      "part_of_speech": "verb",
+      "meaning_ja": "触れる",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0045",
+      "word": "mela",
+      "reading_ja": "メラ",
+      "part_of_speech": "verb",
+      "meaning_ja": "相手の感情の一端を魔素信号から感じ取る",
+      "domain": [
+        "ela"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "読心や正確な感情判定ではない。誤認もあり得る。",
+      "translation_type": "world_specific",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0046",
+      "word": "walu",
+      "reading_ja": "ワル",
+      "part_of_speech": "verb",
+      "meaning_ja": "話す",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0047",
+      "word": "suli",
+      "reading_ja": "スリ",
+      "part_of_speech": "verb",
+      "meaning_ja": "伝える・知らせる",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0048",
+      "word": "nemi",
+      "reading_ja": "ネミ",
+      "part_of_speech": "verb",
+      "meaning_ja": "書く",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0049",
+      "word": "lodi",
+      "reading_ja": "ロディ",
+      "part_of_speech": "verb",
+      "meaning_ja": "読む",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0050",
+      "word": "tema",
+      "reading_ja": "テマ",
+      "part_of_speech": "verb",
+      "meaning_ja": "学ぶ",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0051",
+      "word": "teli",
+      "reading_ja": "テリ",
+      "part_of_speech": "verb",
+      "meaning_ja": "教える",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0052",
+      "word": "doru",
+      "reading_ja": "ドル",
+      "part_of_speech": "verb",
+      "meaning_ja": "作る",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0053",
+      "word": "kama",
+      "reading_ja": "カマ",
+      "part_of_speech": "verb",
+      "meaning_ja": "食べる",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0054",
+      "word": "muri",
+      "reading_ja": "ムリ",
+      "part_of_speech": "verb",
+      "meaning_ja": "飲む",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0055",
+      "word": "suna",
+      "reading_ja": "スナ",
+      "part_of_speech": "verb",
+      "meaning_ja": "眠る",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0056",
+      "word": "bena",
+      "reading_ja": "ベナ",
+      "part_of_speech": "verb",
+      "meaning_ja": "起きる",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0057",
+      "word": "wata",
+      "reading_ja": "ワタ",
+      "part_of_speech": "verb",
+      "meaning_ja": "歩く",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0058",
+      "word": "galo",
+      "reading_ja": "ガロ",
+      "part_of_speech": "verb",
+      "meaning_ja": "走る",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0059",
+      "word": "runa",
+      "reading_ja": "ルナ",
+      "part_of_speech": "verb",
+      "meaning_ja": "行く",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0060",
+      "word": "matu",
+      "reading_ja": "マトゥ",
+      "part_of_speech": "verb",
+      "meaning_ja": "来る",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0061",
+      "word": "pela",
+      "reading_ja": "ペラ",
+      "part_of_speech": "verb",
+      "meaning_ja": "遊ぶ",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0062",
+      "word": "hanu",
+      "reading_ja": "ハヌ",
+      "part_of_speech": "verb",
+      "meaning_ja": "働く",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0063",
+      "word": "lani",
+      "reading_ja": "ラニ",
+      "part_of_speech": "verb",
+      "meaning_ja": "待つ",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0064",
+      "word": "penu",
+      "reading_ja": "ペヌ",
+      "part_of_speech": "verb",
+      "meaning_ja": "開ける",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0065",
+      "word": "kadu",
+      "reading_ja": "カドゥ",
+      "part_of_speech": "verb",
+      "meaning_ja": "閉じる",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0066",
+      "word": "dali",
+      "reading_ja": "ダリ",
+      "part_of_speech": "verb",
+      "meaning_ja": "渡す・与える",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0067",
+      "word": "gima",
+      "reading_ja": "ギマ",
+      "part_of_speech": "verb",
+      "meaning_ja": "受け取る",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0068",
+      "word": "lina",
+      "reading_ja": "リナ",
+      "part_of_speech": "verb",
+      "meaning_ja": "知っている",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0069",
+      "word": "naru",
+      "reading_ja": "ナル",
+      "part_of_speech": "verb",
+      "meaning_ja": "考える",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0070",
+      "word": "sira",
+      "reading_ja": "シラ",
+      "part_of_speech": "verb",
+      "meaning_ja": "好きである",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0071",
+      "word": "weli",
+      "reading_ja": "ウェリ",
+      "part_of_speech": "verb",
+      "meaning_ja": "望む",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0072",
+      "word": "balu",
+      "reading_ja": "バル",
+      "part_of_speech": "verb",
+      "meaning_ja": "助ける",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0073",
+      "word": "ari",
+      "reading_ja": "アリ",
+      "part_of_speech": "verb",
+      "meaning_ja": "～である（同定・分類の繋辞）",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0074",
+      "word": "ola",
+      "reading_ja": "オラ",
+      "part_of_speech": "verb",
+      "meaning_ja": "ある・いる（存在）",
+      "domain": [
+        "grammar"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0075",
+      "word": "pali",
+      "reading_ja": "パリ",
+      "part_of_speech": "verb",
+      "meaning_ja": "持つ",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0076",
+      "word": "dai",
+      "reading_ja": "ダイ",
+      "part_of_speech": "verb",
+      "meaning_ja": "する・行う",
+      "domain": [
+        "action"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0077",
+      "word": "lume",
+      "reading_ja": "ルメ",
+      "part_of_speech": "noun",
+      "meaning_ja": "家・住居",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0078",
+      "word": "lumesera",
+      "reading_ja": "ルメセラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "森林の住居",
+      "domain": [
+        "life"
+      ],
+      "word_type": "compound",
+      "components": [
+        "lume",
+        "sera"
+      ],
+      "etymology": "lume（住居）＋sera（森）。",
+      "etymology_status": "provisional",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0079",
+      "word": "lumemira",
+      "reading_ja": "ルメミラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "水辺の住居",
+      "domain": [
+        "life"
+      ],
+      "word_type": "compound",
+      "components": [
+        "lume",
+        "mira"
+      ],
+      "etymology": "lume（住居）＋mira（水）。",
+      "etymology_status": "provisional",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0080",
+      "word": "kema",
+      "reading_ja": "ケマ",
+      "part_of_speech": "noun",
+      "meaning_ja": "食事",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0081",
+      "word": "pata",
+      "reading_ja": "パタ",
+      "part_of_speech": "noun",
+      "meaning_ja": "食べ物",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0082",
+      "word": "nami",
+      "reading_ja": "ナミ",
+      "part_of_speech": "noun",
+      "meaning_ja": "衣服",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0083",
+      "word": "belo",
+      "reading_ja": "ベロ",
+      "part_of_speech": "noun",
+      "meaning_ja": "寝床",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0084",
+      "word": "soma",
+      "reading_ja": "ソマ",
+      "part_of_speech": "noun",
+      "meaning_ja": "机・作業台",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0085",
+      "word": "dema",
+      "reading_ja": "デマ",
+      "part_of_speech": "noun",
+      "meaning_ja": "部屋",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0086",
+      "word": "loda",
+      "reading_ja": "ロダ",
+      "part_of_speech": "noun",
+      "meaning_ja": "本",
+      "domain": [
+        "education"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0087",
+      "word": "nema",
+      "reading_ja": "ネマ",
+      "part_of_speech": "noun",
+      "meaning_ja": "文字・書かれた記号",
+      "domain": [
+        "education"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0088",
+      "word": "tematal",
+      "reading_ja": "テマタル",
+      "part_of_speech": "noun",
+      "meaning_ja": "学ぶ場所・学校",
+      "domain": [
+        "education"
+      ],
+      "word_type": "derived",
+      "components": [
+        "tema",
+        "-tal"
+      ],
+      "etymology": "tema（学ぶ）＋-tal（場所）。",
+      "etymology_status": "provisional",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0089",
+      "word": "telilen",
+      "reading_ja": "テリレン",
+      "part_of_speech": "noun",
+      "meaning_ja": "教える者・教師",
+      "domain": [
+        "education"
+      ],
+      "word_type": "derived",
+      "components": [
+        "teli",
+        "-len"
+      ],
+      "etymology": "teli（教える）＋-len（従事者）。",
+      "etymology_status": "provisional",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0090",
+      "word": "temalen",
+      "reading_ja": "テマレン",
+      "part_of_speech": "noun",
+      "meaning_ja": "学ぶ者・学習者",
+      "domain": [
+        "education"
+      ],
+      "word_type": "derived",
+      "components": [
+        "tema",
+        "-len"
+      ],
+      "etymology": "tema（学ぶ）＋-len（従事者）。",
+      "etymology_status": "provisional",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0091",
+      "word": "melu",
+      "reading_ja": "メル",
+      "part_of_speech": "noun",
+      "meaning_ja": "学習用の課題・練習",
+      "domain": [
+        "education"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0092",
+      "word": "pemi",
+      "reading_ja": "ペミ",
+      "part_of_speech": "noun",
+      "meaning_ja": "遊び・遊戯",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0093",
+      "word": "kare",
+      "reading_ja": "カレ",
+      "part_of_speech": "noun",
+      "meaning_ja": "仕事",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0094",
+      "word": "wora",
+      "reading_ja": "ウォラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "通り・道",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0095",
+      "word": "bira",
+      "reading_ja": "ビラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "店",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0096",
+      "word": "nora",
+      "reading_ja": "ノラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "町・集落",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0097",
+      "word": "sara",
+      "reading_ja": "サラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "都市",
+      "domain": [
+        "life"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0098",
+      "word": "rau",
+      "reading_ja": "ラウ",
+      "part_of_speech": "noun",
+      "meaning_ja": "大地",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": "惑星名 Rauna の語源候補として設定された古い語根。",
+      "etymology_status": "provisional",
+      "cultural_notes": "古い語根としての採用候補。",
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0099",
+      "word": "na",
+      "reading_ja": "ナ",
+      "part_of_speech": "noun",
+      "meaning_ja": "広がり",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": "惑星名 Rauna の語源候補として設定された古い語根。",
+      "etymology_status": "provisional",
+      "cultural_notes": "古い語根としての採用候補。",
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0100",
+      "word": "rauna",
+      "reading_ja": "ラウナ",
+      "part_of_speech": "proper_noun",
+      "meaning_ja": "惑星ラウナ",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "compound",
+      "components": [
+        "rau",
+        "na"
+      ],
+      "etymology": "Rau（大地）＋Na（広がり）とする古語の語源案。",
+      "etymology_status": "provisional",
+      "cultural_notes": "固有名は確定。Rau＋Na という語源は暫定。",
+      "translation_type": "world_specific",
+      "status": "confirmed",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0101",
+      "word": "lil",
+      "reading_ja": "リル",
+      "part_of_speech": "proper_noun",
+      "meaning_ja": "リル（国名）",
+      "domain": [
+        "society"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "正式国号と語源は未決。標準語名はリル語。",
+      "translation_type": "world_specific",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0102",
+      "word": "sera",
+      "reading_ja": "セラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "森",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0103",
+      "word": "mira",
+      "reading_ja": "ミラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "水",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0104",
+      "word": "lua",
+      "reading_ja": "ルア",
+      "part_of_speech": "noun",
+      "meaning_ja": "光",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0105",
+      "word": "towa",
+      "reading_ja": "トワ",
+      "part_of_speech": "noun",
+      "meaning_ja": "空",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0106",
+      "word": "halu",
+      "reading_ja": "ハル",
+      "part_of_speech": "noun",
+      "meaning_ja": "風",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0107",
+      "word": "dona",
+      "reading_ja": "ドナ",
+      "part_of_speech": "noun",
+      "meaning_ja": "雨",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0108",
+      "word": "selo",
+      "reading_ja": "セロ",
+      "part_of_speech": "noun",
+      "meaning_ja": "雪",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0109",
+      "word": "gora",
+      "reading_ja": "ゴラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "山",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0110",
+      "word": "weda",
+      "reading_ja": "ウェダ",
+      "part_of_speech": "noun",
+      "meaning_ja": "川",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0111",
+      "word": "nau",
+      "reading_ja": "ナウ",
+      "part_of_speech": "noun",
+      "meaning_ja": "海",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0112",
+      "word": "talu",
+      "reading_ja": "タル",
+      "part_of_speech": "noun",
+      "meaning_ja": "樹木",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0113",
+      "word": "lawi",
+      "reading_ja": "ラウィ",
+      "part_of_speech": "noun",
+      "meaning_ja": "二つの月が同時に夜空に見えている状態",
+      "domain": [
+        "astronomy"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "月の固有名とは独立した語。両月が満月である必要はない。",
+      "translation_type": "world_specific",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0114",
+      "word": "daru",
+      "reading_ja": "ダル",
+      "part_of_speech": "noun",
+      "meaning_ja": "石",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0115",
+      "word": "lena",
+      "reading_ja": "レナ",
+      "part_of_speech": "noun",
+      "meaning_ja": "花",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0116",
+      "word": "maku",
+      "reading_ja": "マク",
+      "part_of_speech": "noun",
+      "meaning_ja": "土",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0117",
+      "word": "bera",
+      "reading_ja": "ベラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "動物（住民以外を指す日常語）",
+      "domain": [
+        "nature"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "知的種族も生物学上は動物に含まれる。日常の語用上の区別。",
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0118",
+      "word": "sai",
+      "reading_ja": "サイ",
+      "part_of_speech": "noun",
+      "meaning_ja": "星（夜空に見える遠方の恒星）",
+      "domain": [
+        "astronomy"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0119",
+      "word": "lora",
+      "reading_ja": "ロラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "月・自然衛星",
+      "domain": [
+        "astronomy"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "天文学上は一般名詞。二つの月の固有名は未定。",
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0120",
+      "word": "horo",
+      "reading_ja": "ホロ",
+      "part_of_speech": "noun",
+      "meaning_ja": "世界を照らす恒星・太陽",
+      "domain": [
+        "astronomy"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0121",
+      "word": "dina",
+      "reading_ja": "ディナ",
+      "part_of_speech": "noun",
+      "meaning_ja": "一日",
+      "domain": [
+        "time"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0122",
+      "word": "sora",
+      "reading_ja": "ソラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "朝",
+      "domain": [
+        "time"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0123",
+      "word": "kora",
+      "reading_ja": "コラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "昼",
+      "domain": [
+        "time"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0124",
+      "word": "nori",
+      "reading_ja": "ノリ",
+      "part_of_speech": "noun",
+      "meaning_ja": "夜",
+      "domain": [
+        "time"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0125",
+      "word": "dalo",
+      "reading_ja": "ダロ",
+      "part_of_speech": "noun",
+      "meaning_ja": "今日",
+      "domain": [
+        "time"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0126",
+      "word": "yera",
+      "reading_ja": "イェラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "昨日",
+      "domain": [
+        "time"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0127",
+      "word": "suno",
+      "reading_ja": "スノ",
+      "part_of_speech": "noun",
+      "meaning_ja": "明日",
+      "domain": [
+        "time"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0128",
+      "word": "weru",
+      "reading_ja": "ウェル",
+      "part_of_speech": "noun",
+      "meaning_ja": "時・時間",
+      "domain": [
+        "time"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0129",
+      "word": "nalo",
+      "reading_ja": "ナロ",
+      "part_of_speech": "noun",
+      "meaning_ja": "一年",
+      "domain": [
+        "time"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0130",
+      "word": "elun",
+      "reading_ja": "エルン",
+      "part_of_speech": "noun",
+      "meaning_ja": "夢",
+      "domain": [
+        "emotion"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0131",
+      "word": "selu",
+      "reading_ja": "セル",
+      "part_of_speech": "adjective",
+      "meaning_ja": "自分に適した魔素環境で心地よい",
+      "domain": [
+        "ela"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "客観的な魔素流束の値や医学的な安全性とは区別する。",
+      "translation_type": "world_specific",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0132",
+      "word": "ela",
+      "reading_ja": "エラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "魔素",
+      "domain": [
+        "ela"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": "古語で「目に見えない流れ」と呼んだという仮説。未確定。",
+      "etymology_status": "provisional",
+      "cultural_notes": "超常現象ではなく自然現象。古語の意味「目に見えない流れ」は語源案。",
+      "translation_type": "world_specific",
+      "status": "confirmed",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0133",
+      "word": "elari",
+      "reading_ja": "エラリ",
+      "part_of_speech": "noun",
+      "meaning_ja": "魔素を研究する学問・魔素学",
+      "domain": [
+        "ela"
+      ],
+      "word_type": "derived",
+      "components": [
+        "ela",
+        "-ri"
+      ],
+      "etymology": "ela（魔素）＋-ri（学問）。",
+      "etymology_status": "provisional",
+      "cultural_notes": "科学分野。",
+      "translation_type": "world_specific",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0134",
+      "word": "senalen",
+      "reading_ja": "セナレン",
+      "part_of_speech": "noun",
+      "meaning_ja": "観察者・観測者",
+      "domain": [
+        "science"
+      ],
+      "word_type": "derived",
+      "components": [
+        "sena",
+        "-len"
+      ],
+      "etymology": "sena（観察）＋-len（従事者）。",
+      "etymology_status": "provisional",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0135",
+      "word": "senatal",
+      "reading_ja": "セナタル",
+      "part_of_speech": "noun",
+      "meaning_ja": "観測所",
+      "domain": [
+        "science"
+      ],
+      "word_type": "derived",
+      "components": [
+        "sena",
+        "-tal"
+      ],
+      "etymology": "sena（観察）＋-tal（場所）。",
+      "etymology_status": "provisional",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0136",
+      "word": "senami",
+      "reading_ja": "セナミ",
+      "part_of_speech": "noun",
+      "meaning_ja": "観察・観測のための機器",
+      "domain": [
+        "science"
+      ],
+      "word_type": "derived",
+      "components": [
+        "sena",
+        "-mi"
+      ],
+      "etymology": "sena（観察）＋-mi（機器）。",
+      "etymology_status": "provisional",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0137",
+      "word": "senari",
+      "reading_ja": "セナリ",
+      "part_of_speech": "noun",
+      "meaning_ja": "観察・観測という行為やその研究",
+      "domain": [
+        "science"
+      ],
+      "word_type": "derived",
+      "components": [
+        "sena",
+        "-ri"
+      ],
+      "etymology": "sena（観察）＋-ri（行為・学問）。",
+      "etymology_status": "provisional",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "discussion"
+    },
+    {
+      "id": "LIL-0138",
+      "word": "elami",
+      "reading_ja": "エラミ",
+      "part_of_speech": "noun",
+      "meaning_ja": "魔素を扱う機器の総称",
+      "domain": [
+        "ela"
+      ],
+      "word_type": "derived",
+      "components": [
+        "ela",
+        "-mi"
+      ],
+      "etymology": "ela（魔素）＋-mi（機器）。",
+      "etymology_status": "provisional",
+      "cultural_notes": "計測器、変換器などの専用語は別途作る。",
+      "translation_type": "world_specific",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0139",
+      "word": "rali",
+      "reading_ja": "ラリ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "うれしい",
+      "domain": [
+        "emotion"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0140",
+      "word": "mado",
+      "reading_ja": "マド",
+      "part_of_speech": "adjective",
+      "meaning_ja": "悲しい",
+      "domain": [
+        "emotion"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0141",
+      "word": "hira",
+      "reading_ja": "ヒラ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "こわい・不安だ",
+      "domain": [
+        "emotion"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0142",
+      "word": "lenu",
+      "reading_ja": "レヌ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "落ち着いている",
+      "domain": [
+        "emotion"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0143",
+      "word": "duma",
+      "reading_ja": "ドゥマ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "疲れている",
+      "domain": [
+        "body"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0144",
+      "word": "bari",
+      "reading_ja": "バリ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "元気である",
+      "domain": [
+        "body"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0145",
+      "word": "wina",
+      "reading_ja": "ウィナ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "大きい",
+      "domain": [
+        "description"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0146",
+      "word": "piri",
+      "reading_ja": "ピリ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "小さい",
+      "domain": [
+        "description"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0147",
+      "word": "senu",
+      "reading_ja": "セヌ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "新しい",
+      "domain": [
+        "description"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0148",
+      "word": "malo",
+      "reading_ja": "マロ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "古い",
+      "domain": [
+        "description"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0149",
+      "word": "hari",
+      "reading_ja": "ハリ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "温かい",
+      "domain": [
+        "description"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0150",
+      "word": "kilu",
+      "reading_ja": "キル",
+      "part_of_speech": "adjective",
+      "meaning_ja": "冷たい",
+      "domain": [
+        "description"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0151",
+      "word": "luma",
+      "reading_ja": "ルマ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "明るい",
+      "domain": [
+        "description"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0152",
+      "word": "noru",
+      "reading_ja": "ノル",
+      "part_of_speech": "adjective",
+      "meaning_ja": "暗い",
+      "domain": [
+        "description"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0153",
+      "word": "dani",
+      "reading_ja": "ダニ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "よい・望ましい",
+      "domain": [
+        "description"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0154",
+      "word": "gadi",
+      "reading_ja": "ガディ",
+      "part_of_speech": "adjective",
+      "meaning_ja": "悪い・望ましくない",
+      "domain": [
+        "description"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0155",
+      "word": "buna",
+      "reading_ja": "ブナ",
+      "part_of_speech": "noun",
+      "meaning_ja": "身体",
+      "domain": [
+        "body"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0156",
+      "word": "toma",
+      "reading_ja": "トマ",
+      "part_of_speech": "noun",
+      "meaning_ja": "手・前肢の把持部",
+      "domain": [
+        "body"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0157",
+      "word": "palu",
+      "reading_ja": "パル",
+      "part_of_speech": "noun",
+      "meaning_ja": "足",
+      "domain": [
+        "body"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0158",
+      "word": "hena",
+      "reading_ja": "ヘナ",
+      "part_of_speech": "noun",
+      "meaning_ja": "耳",
+      "domain": [
+        "body"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0159",
+      "word": "kira",
+      "reading_ja": "キラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "目",
+      "domain": [
+        "body"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0160",
+      "word": "mona",
+      "reading_ja": "モナ",
+      "part_of_speech": "noun",
+      "meaning_ja": "口",
+      "domain": [
+        "body"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0161",
+      "word": "wanu",
+      "reading_ja": "ワヌ",
+      "part_of_speech": "noun",
+      "meaning_ja": "尻尾",
+      "domain": [
+        "body"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0162",
+      "word": "lura",
+      "reading_ja": "ルラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "体毛",
+      "domain": [
+        "body"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0163",
+      "word": "deli",
+      "reading_ja": "デリ",
+      "part_of_speech": "noun",
+      "meaning_ja": "病気",
+      "domain": [
+        "body"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0164",
+      "word": "benu",
+      "reading_ja": "ベヌ",
+      "part_of_speech": "noun",
+      "meaning_ja": "国・国家",
+      "domain": [
+        "society"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0165",
+      "word": "tora",
+      "reading_ja": "トラ",
+      "part_of_speech": "noun",
+      "meaning_ja": "州・自治領",
+      "domain": [
+        "society"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0166",
+      "word": "dorulen",
+      "reading_ja": "ドルレン",
+      "part_of_speech": "noun",
+      "meaning_ja": "物を作る者・職人",
+      "domain": [
+        "society"
+      ],
+      "word_type": "derived",
+      "components": [
+        "doru",
+        "-len"
+      ],
+      "etymology": "doru（作る）＋-len（従事者）。",
+      "etymology_status": "provisional",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0167",
+      "word": "kalen",
+      "reading_ja": "カレン",
+      "part_of_speech": "noun",
+      "meaning_ja": "法・法律",
+      "domain": [
+        "society"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0168",
+      "word": "bemi",
+      "reading_ja": "ベミ",
+      "part_of_speech": "noun",
+      "meaning_ja": "通貨・お金",
+      "domain": [
+        "society"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "魔素とは別の制度上の概念。通貨単位の名称は未決。",
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0169",
+      "word": "nul",
+      "reading_ja": "ヌル",
+      "part_of_speech": "numeral",
+      "meaning_ja": "0（零）",
+      "domain": [
+        "number"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0170",
+      "word": "una",
+      "reading_ja": "ウナ",
+      "part_of_speech": "numeral",
+      "meaning_ja": "1（一）",
+      "domain": [
+        "number"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0171",
+      "word": "bu",
+      "reading_ja": "ブ",
+      "part_of_speech": "numeral",
+      "meaning_ja": "2（二）",
+      "domain": [
+        "number"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0172",
+      "word": "timi",
+      "reading_ja": "ティミ",
+      "part_of_speech": "numeral",
+      "meaning_ja": "3（三）",
+      "domain": [
+        "number"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0173",
+      "word": "ken",
+      "reading_ja": "ケン",
+      "part_of_speech": "numeral",
+      "meaning_ja": "4（四）",
+      "domain": [
+        "number"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0174",
+      "word": "pon",
+      "reading_ja": "ポン",
+      "part_of_speech": "numeral",
+      "meaning_ja": "5（五）",
+      "domain": [
+        "number"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0175",
+      "word": "siku",
+      "reading_ja": "シク",
+      "part_of_speech": "numeral",
+      "meaning_ja": "6（六）",
+      "domain": [
+        "number"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0176",
+      "word": "sewi",
+      "reading_ja": "セウィ",
+      "part_of_speech": "numeral",
+      "meaning_ja": "7（七）",
+      "domain": [
+        "number"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0177",
+      "word": "mido",
+      "reading_ja": "ミド",
+      "part_of_speech": "numeral",
+      "meaning_ja": "8（八）",
+      "domain": [
+        "number"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0178",
+      "word": "gane",
+      "reading_ja": "ガネ",
+      "part_of_speech": "numeral",
+      "meaning_ja": "9（九）",
+      "domain": [
+        "number"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": null,
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    },
+    {
+      "id": "LIL-0179",
+      "word": "del",
+      "reading_ja": "デル",
+      "part_of_speech": "numeral",
+      "meaning_ja": "10（十）",
+      "domain": [
+        "number"
+      ],
+      "word_type": "root",
+      "components": [],
+      "etymology": null,
+      "etymology_status": "unresolved",
+      "cultural_notes": "位取りの基数はまだ決めない。",
+      "translation_type": "approximate",
+      "status": "provisional",
+      "origin": "initial_draft"
+    }
+  ],
+  "translation_gaps": [
+    {
+      "direction": "earth_to_lil",
+      "concept_ja": "こたつ",
+      "note": "地球の特定の暖房器具。類似品を指す語と同一視せず、説明または借用で対応する。",
+      "status": "example"
+    },
+    {
+      "direction": "earth_to_lil",
+      "concept_ja": "お年玉",
+      "note": "日本の新年の習慣。ラウナにも類似習慣があるかは未決。",
+      "status": "example"
+    },
+    {
+      "direction": "earth_to_lil",
+      "concept_ja": "キツネ",
+      "note": "地球の特定の動物。キツネに似たラウナの種族の名称とは区別する。",
+      "status": "example"
+    },
+    {
+      "direction": "earth_to_lil",
+      "concept_ja": "桜",
+      "note": "地球の植物群。ラウナの類似種と同じ生物ではない。",
+      "status": "example"
+    },
+    {
+      "direction": "earth_to_lil",
+      "concept_ja": "いただきます",
+      "note": "食事前の日本語の慣習表現。対応する文化的表現を調べたうえで訳す。",
+      "status": "example"
+    }
+  ]
+}

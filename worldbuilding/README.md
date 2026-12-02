@@ -9,6 +9,8 @@
 | [Rauna_世界設定_v0.1.md](Rauna_世界設定_v0.1.md) | 設定の本体。合意・暫定・未決を区別 |
 | [Rauna_科学検証_v0.1.md](Rauna_科学検証_v0.1.md) | 数値実験の条件、結果、式、根拠、出典、限界 |
 | [planet_parameters.json](planet_parameters.json) | 惑星と衛星の機械可読パラメータ |
+| [language/README.md](language/README.md) | リル語の言語仕様・辞書（v0.1に対する追補） |
+| [language/index.html](language/index.html) | リル語辞書・検索閲覧版 |
 | [maps/world-atlas-01.png](maps/world-atlas-01.png) | 惑星の概念地図・魔素分布・国家・州 |
 | [sim/README.md](sim/README.md) | 再計算するための方法 |
 | sim/src/ | 実際に使用したC++ソース2本（変更していない） |
@@ -22,6 +24,8 @@
 図は概念図、二重衛星の安定性は限定的な数値検証結果であり、架空物理の実在や数十億年の安定は証明していない。
 
 ## 閲覧版 HTML
+
+リル語辞書は [language/index.html](language/index.html) で検索できます。世界設定書 v0.1 の言語関連項目に対する、新しい合意・暫定語彙は [language/grammar.md](language/grammar.md) と辞書原本に記録しています。
 
 `index.html` をブラウザで開く。CSS、JavaScript、図、イラストと原本・計算データが1ファイルに埋め込まれており、閲覧にサーバーやネット接続は不要。参考文献の外部リンクを開く場合のみ別途接続が必要。章検索、目次、地図拡大、印刷レイアウトを用意した。
 
@@ -41,6 +45,7 @@ python3 worldbuilding/scripts/build_atlas.py
 
 - Markdown：設定と検証の原本。変更履歴やレビュー対象。
 - JSON：定量的な世界設定。
+- language/：リル語の仕様、辞書JSON、検索閲覧版HTMLおよび再生成コード。
 - maps/ と assets/：原地図および閲覧用イラスト（構想画）。
 - sim/src/、sim/results/：原コード・計算済みの一次資料。変更した場合は新たな実験の記録として管理し、元のログを消さない。
 - scripts/、site/：HTML生成コード・テンプレート・装飾・操作。
