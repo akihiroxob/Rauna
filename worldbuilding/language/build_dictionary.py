@@ -2,6 +2,7 @@
 """Validate the Lil lexicon and render a self-contained offline HTML dictionary."""
 from __future__ import annotations
 import argparse
+import base64
 import collections
 import html
 import json
@@ -63,9 +64,14 @@ def option(value, label):
 
 def render(data, entries):
     domains, pos = data["domain_labels"], data["part_of_speech_labels"]
+    script = ROOT / "script"
+    glyphs = json.loads((script / "glyphs.json").read_text(encoding="utf-8"))["glyphs"]
+    mapping = {g["latin"]: chr(int(g["codepoint"], 16)) for g in glyphs}
+    font = base64.b64encode((script / "LilStandard-Regular.woff2").read_bytes()).decode("ascii")
     cards = []
     for e in sorted(entries, key=lambda x: x["word"]):
         labels = " / ".join(domains[d] for d in e["domain"])
+        native = "".join(mapping[c] for c in e["word"])
         fields = [("語の種類", TYPES[e["word_type"]])]
         if e["components"]:
             fields.append(("構成", " + ".join(e["components"])))
@@ -77,14 +83,14 @@ def render(data, entries):
             fields.append(("文化・用法", e["cultural_notes"]))
         fields.append(("翻訳", TRANSLATION[e["translation_type"]]))
         details = "".join(f"<dt>{E(k)}</dt><dd>{E(v)}</dd>" for k,v in fields)
-        search = " ".join([e["word"], e["reading_ja"], e["meaning_ja"], labels,
+        search = " ".join([e["word"], native, e["reading_ja"], e["meaning_ja"], labels,
                            pos[e["part_of_speech"]], e["etymology"] or "", e["cultural_notes"] or "",
                            " ".join(e["components"]), e["id"]])
         cards.append(
             f'<li class="entry" id="{E(e["id"])}" data-search="{E(search)}" '
             f'data-domain="{E(" ".join(e["domain"]))}" data-pos="{E(e["part_of_speech"])}" '
             f'data-status="{E(e["status"])}" data-type="{E(e["translation_type"])}">'
-            f'<div class="headword"><strong>{E(e["word"])}</strong><span>{E(e["reading_ja"])}</span></div>'
+            f'<div class="headword"><span class="lil-native" aria-hidden="true">{E(native)}</span><strong>{E(e["word"])}</strong><span>{E(e["reading_ja"])}</span></div>'
             f'<div class="definition"><p>{E(e["meaning_ja"])}</p><div class="tags"><span>{E(pos[e["part_of_speech"]])}</span><span>{E(labels)}</span>'
             f'{"<span class=world>世界固有</span>" if e["translation_type"]=="world_specific" else ""}</div>'
             f'<details><summary>語源・用法・ID</summary><dl>{details}<dt>ID</dt><dd>{E(e["id"])}</dd></dl></details></div>'
@@ -99,7 +105,7 @@ def render(data, entries):
         "@@POS@@": "".join(option(k,v) for k,v in pos.items()),
         "@@ENTRIES@@": "\n".join(cards),
         "@@GAPS@@": gaps,
-        "@@PRINCIPLE@@": E(data["principle"]),
+        "@@PRINCIPLE@@": E(data["principle"]), "@@FONT@@": font,
     }
     template = (ROOT / "dictionary_template.html").read_text(encoding="utf-8")
     for k,v in replacements.items():

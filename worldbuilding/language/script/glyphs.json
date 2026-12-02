@@ -1,0 +1,159 @@
+{
+  "family": "Lil Standard",
+  "version": "0.2.0",
+  "status": "provisional",
+  "design_grid": 48,
+  "stroke_width": 2.7,
+  "description_ja": "初期の有機的な字形試案と、円弧・接線に整理した現代標準リル文字の字形試案。19音素・コードポイントを両書体で共有する。",
+  "glyphs": [
+    {
+      "latin": "a",
+      "kind": "vowel",
+      "codepoint": "E000",
+      "path": "M10 12 V24 A14 14 0 0 0 38 24 V12 M24 38 V26",
+      "ancient_path": "M9 14 Q6 36 24 38 Q37 39 40 20 M24 31 Q28 20 34 15"
+    },
+    {
+      "latin": "i",
+      "kind": "vowel",
+      "codepoint": "E001",
+      "path": "M18 9 A13 13 0 0 1 18 35 V41",
+      "ancient_path": "M20 9 Q31 10 28 22 Q23 34 13 41"
+    },
+    {
+      "latin": "u",
+      "kind": "vowel",
+      "codepoint": "E002",
+      "path": "M38 10 H24 A14 14 0 0 0 24 38 H38",
+      "ancient_path": "M35 17 Q27 5 15 14 Q3 24 15 34 Q29 46 39 30"
+    },
+    {
+      "latin": "e",
+      "kind": "vowel",
+      "codepoint": "E003",
+      "path": "M10 24 A14 14 0 1 1 24 38 H12 M10 24 H26",
+      "ancient_path": "M12 34 Q30 39 36 24 Q39 9 24 10 Q11 10 12 23 L28 23"
+    },
+    {
+      "latin": "o",
+      "kind": "vowel",
+      "codepoint": "E004",
+      "path": "M24 10 A14 14 0 0 1 24 38 A14 14 0 0 1 24 10 Z M20 24 H28",
+      "ancient_path": "M24 7 Q39 20 34 32 Q28 45 16 34 Q7 24 24 7 Z M20 24 L28 24"
+    },
+    {
+      "latin": "p",
+      "kind": "consonant",
+      "codepoint": "E005",
+      "path": "M10 40 V22 A12 12 0 0 1 34 22 H22",
+      "ancient_path": "M14 42 Q8 21 18 9 Q37 9 40 23 Q34 29 22 27"
+    },
+    {
+      "latin": "b",
+      "kind": "consonant",
+      "codepoint": "E006",
+      "path": "M10 10 V28 A10 10 0 0 0 20 38 H36 M20 38 V24",
+      "ancient_path": "M8 12 Q25 10 28 26 Q34 40 40 37 M28 26 Q19 38 11 34"
+    },
+    {
+      "latin": "t",
+      "kind": "consonant",
+      "codepoint": "E007",
+      "path": "M10 12 H26 A12 12 0 0 1 38 24 V38 M10 24 H38",
+      "ancient_path": "M12 10 Q35 14 36 34 M7 28 Q20 20 36 22"
+    },
+    {
+      "latin": "d",
+      "kind": "consonant",
+      "codepoint": "E008",
+      "path": "M38 8 V24 A14 14 0 1 1 24 10 H28",
+      "ancient_path": "M35 8 Q25 18 13 16 Q5 38 24 40 Q37 37 35 23"
+    },
+    {
+      "latin": "k",
+      "kind": "consonant",
+      "codepoint": "E009",
+      "path": "M12 10 V38 M12 24 A14 14 0 0 1 26 10 H38 M12 24 A14 14 0 0 0 26 38 H38",
+      "ancient_path": "M15 41 Q19 22 14 9 M15 24 Q30 8 40 14 M15 24 Q29 32 39 40"
+    },
+    {
+      "latin": "g",
+      "kind": "consonant",
+      "codepoint": "E00A",
+      "path": "M10 10 H24 A14 14 0 0 1 24 38 H10 M24 38 V28",
+      "ancient_path": "M8 8 Q37 5 37 24 Q33 41 10 37 M15 37 L26 22"
+    },
+    {
+      "latin": "m",
+      "kind": "consonant",
+      "codepoint": "E00B",
+      "path": "M8 16 V24 A8 8 0 0 0 24 24 V12 M24 24 A8 8 0 0 0 40 24 V16",
+      "ancient_path": "M7 18 Q18 36 25 18 Q33 35 42 18 M25 18 L25 8"
+    },
+    {
+      "latin": "n",
+      "kind": "consonant",
+      "codepoint": "E00C",
+      "path": "M10 10 H26 A12 12 0 0 1 38 22 V38 H26 M10 10 V28",
+      "ancient_path": "M10 12 Q36 9 36 30 Q31 42 16 40 M10 12 L10 29"
+    },
+    {
+      "latin": "s",
+      "kind": "consonant",
+      "codepoint": "E00D",
+      "path": "M10 10 A14 14 0 0 0 38 10 M16 34 H38",
+      "ancient_path": "M10 16 Q24 32 39 13 M16 38 Q31 41 38 30"
+    },
+    {
+      "latin": "h",
+      "kind": "consonant",
+      "codepoint": "E00E",
+      "path": "M10 10 Q26 24 10 38 M38 10 Q22 24 38 38 M24 15 V33",
+      "ancient_path": "M12 8 Q28 22 12 40 M38 11 Q23 24 39 40 M24 19 L24 30"
+    },
+    {
+      "latin": "r",
+      "kind": "consonant",
+      "codepoint": "E00F",
+      "path": "M10 38 V24 A14 14 0 0 1 24 10 H38 M24 24 A14 14 0 0 1 38 38",
+      "ancient_path": "M9 39 Q10 13 28 10 Q37 9 38 20 M21 19 Q35 27 39 41"
+    },
+    {
+      "latin": "l",
+      "kind": "consonant",
+      "codepoint": "E010",
+      "path": "M12 10 A14 14 0 0 1 26 24 V38 M12 28 H38",
+      "ancient_path": "M12 7 Q33 28 19 42 M12 26 Q27 21 37 30"
+    },
+    {
+      "latin": "y",
+      "kind": "consonant",
+      "codepoint": "E011",
+      "path": "M10 12 A15 15 0 0 1 25 27 V40 M25 27 A15 15 0 0 0 40 12",
+      "ancient_path": "M11 10 Q8 30 28 35 Q38 27 38 14 M28 35 L38 43"
+    },
+    {
+      "latin": "w",
+      "kind": "consonant",
+      "codepoint": "E012",
+      "path": "M8 36 V24 A8 8 0 0 1 24 24 A8 8 0 0 1 40 24 V36 M16 36 H32",
+      "ancient_path": "M8 32 Q13 10 25 18 Q35 6 40 31 M25 18 L25 40"
+    }
+  ],
+  "styles": {
+    "standard": {
+      "family": "Lil Standard",
+      "file_stem": "LilStandard-Regular",
+      "version": "0.2.0",
+      "path_field": "path",
+      "stroke_width": 2.7
+    },
+    "ancient": {
+      "family": "Lil Ancient",
+      "file_stem": "LilAncient-Regular",
+      "version": "0.1.0",
+      "path_field": "ancient_path",
+      "stroke_width": 2.7
+    }
+  }
+}

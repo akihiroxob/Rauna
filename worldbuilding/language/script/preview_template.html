@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ラウナのリル文字・現代標準書体の字形、文字入力試作、フォント。">
+<title>LIL SCRIPT — リル文字試作 v@@VERSION@@</title>
+<style>
+@font-face{font-family:"Lil Standard Native";src:url(data:font/woff2;base64,@@FONT@@) format("woff2");font-display:swap;unicode-range:U+E000-E012}
+@font-face{font-family:"Lil Ancient Native";src:url(data:font/woff2;base64,@@ANCIENT_FONT@@) format("woff2");font-display:swap;unicode-range:U+E000-E012}
+:root{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;background:#f7f5ee;color:#213b33;line-height:1.6;--muted:#5d6c61;--line:#d6ded2}
+*{box-sizing:border-box}body{margin:0}nav{padding:14px max(16px,calc((100% - 1000px)/2));border-bottom:1px solid var(--line);background:#fffefa;display:flex;flex-wrap:wrap;gap:18px}a{color:#2f6655;text-underline-offset:4px}header{background:#244a3f;color:#fffefa;padding:30px 0}header p{color:#dce7db;margin:0}.wrap{max-width:1000px;margin:auto;padding:0 20px}h1{font-family:Georgia,serif;letter-spacing:.06em;font-size:clamp(2rem,7vw,4rem);font-weight:400;margin:8px 0}h2{font-size:1.25rem;margin:0 0 12px}main{padding:24px 0 40px}.native{font-family:"Lil Standard Native",system-ui,sans-serif;line-height:1.45}.panel{background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 20px}.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;padding:0;list-style:none}.letters li{padding:9px 4px;border:1px solid var(--line);border-radius:8px;text-align:center}.letters .native{font-size:39px;display:block;min-height:58px}.letter-pair{display:grid;grid-template-columns:1fr 1fr;gap:3px}.native.ancient{font-family:"Lil Ancient Native",system-ui,sans-serif;color:#805b3e}.native.standard{font-family:"Lil Standard Native",system-ui,sans-serif}.letters{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.letters .letter-pair{border-bottom:1px solid var(--line);margin-bottom:5px}.letters strong,.letters small{display:block}.letters small,.note{font-size:.8rem;color:var(--muted)}label{display:block;font-size:.88rem;font-weight:600;margin:8px 0 5px}textarea{resize:vertical;width:100%;min-height:95px;border:1px solid #b9c6b9;border-radius:8px;padding:12px;font:inherit;color:inherit;background:#fff}.converted{font-size:clamp(1.6rem,5vw,2.5rem);min-height:110px;white-space:pre-wrap;overflow-wrap:anywhere}select{font:inherit;color:inherit;border:1px solid #b9c6b9;border-radius:8px;background:white;padding:8px 12px}button{font:inherit;padding:8px 13px;border:1px solid #b9c6b9;border-radius:7px;color:#244a3f;background:#e8eee2;cursor:pointer;margin:8px 10px 0 0}button:hover{background:#dce9d8}a:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #bd904c;outline-offset:2px}.downloads{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.downloads a{border:1px solid var(--line);padding:8px 14px;border-radius:8px;background:#f2f6ed}footer{padding:20px 0;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+@media(max-width:560px){.wrap{padding:0 14px}.letters{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<nav aria-label="関連資料"><a href="../../index.html">RAUNA 世界設定</a><a href="../index.html">リル語辞書</a><a href="../grammar.md">言語仕様</a></nav>
+<header><div class="wrap"><p>RAUNA / WRITING SYSTEM · PROTOTYPE v@@VERSION@@</p><h1>LIL SCRIPT</h1><p>リル文字。初期の有機的な爪跡の字形を古代書体、滑らかな円弧へ洗練された字形を現代標準書体として試作。</p></div></header>
+<main class="wrap">
+<section class="panel"><h2>19文字</h2><p class="note">母音5文字と子音14文字。各字の左が古代書体（茶）、右が現代標準書体（緑）。数字・句読点・手書き書体は未設計。</p><h3>母音</h3><ul class="letters">@@VOWELS@@</ul><h3>子音</h3><ul class="letters">@@CONSONANTS@@</ul></section>
+<section class="panel"><h2>リル文字で書いてみる</h2><label for="latin">リル語のラテン文字転写</label><textarea id="latin" spellcheck="false">@@INITIAL@@</textarea>
+<label for="style">表示書体</label><select id="style"><option value="standard">現代標準書体</option><option value="ancient">古代書体</option></select><label for="native">リル文字での表示</label><textarea id="native" class="native standard converted" readonly>@@NATIVE@@</textarea>
+<button type="button" id="copy">リル文字をコピー</button><button type="button" id="example">例文に戻す</button><p id="feedback" class="note" aria-live="polite"></p><p class="note">これは翻訳ではなく文字変換。割当済みの19文字以外はそのまま保持されます。文字をコピーした先では対応フォントが必要です。</p></section>
+<section class="panel"><h2>フォント</h2><div class="downloads"><a href="LilStandard-Regular.ttf" download>標準 TTF</a><a href="LilStandard-Regular.woff2" download>標準 WOFF2</a><a href="LilAncient-Regular.ttf" download>古代 TTF</a><a href="LilAncient-Regular.woff2" download>古代 WOFF2</a><a href="specimen.png">標準見本PNG</a><a href="specimen-ancient.png">古代見本PNG</a><a href="glyphs.json">字形定義JSON</a></div><p class="note">プロジェクト内暫定割当 U+E000〜U+E012（Unicode私用領域）。TTFには入力試作用のラテン文字大・小文字エイリアスも含まれます。大文字・小文字の区別を導入したわけではありません。Webでは私用領域のみフォントを適用しています。</p></section>
+</main>
+<footer><div class="wrap">RAUNA · LIL SCRIPT v@@VERSION@@ · 暫定字形・フォント試作</div></footer>
+<script>
+"use strict";
+const map=@@MAPPING@@;
+const input=document.getElementById("latin"),output=document.getElementById("native"),feedback=document.getElementById("feedback");
+const native=s=>Array.from(s,c=>map[c.toLowerCase()]??c).join("");
+function update(){
+ output.value=native(input.value);
+ const unsupported=[...new Set(Array.from(input.value).filter(c=>/[a-z]/i.test(c)&&!map[c.toLowerCase()]))];
+ feedback.textContent=unsupported.length?"未割当のラテン文字はそのまま表示："+unsupported.join(", "):"";
+}
+input.addEventListener("input",update);
+document.getElementById("style").addEventListener("change",e=>{output.classList.toggle("ancient",e.target.value==="ancient");output.classList.toggle("standard",e.target.value!=="ancient");});
+document.getElementById("example").addEventListener("click",()=>{input.value="An ari nela di en.";update();input.focus();});
+document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);feedback.textContent="コピーしました。";}catch(e){output.focus();output.select();feedback.textContent="文字を選択しました。コピー操作を行ってください。";}});
+update();
+</script>
+</body>
+</html>
