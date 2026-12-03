@@ -27,16 +27,18 @@ UNITS = 1000
 SCALE = 22
 BASELINE = 43
 BEARING = 72
-# Mac epoch timestamp corresponding to 2026-12-02T00:00:00Z.
-FONT_DATE = 3879014400
+# Mac epoch timestamp corresponding to 2026-12-03T00:00:00Z.
+FONT_DATE = 3879100800
+DIGIT_ADVANCE = 960
 
 def load_spec():
     spec = json.loads((ROOT / "glyphs.json").read_text(encoding="utf-8"))
     glyphs = spec["glyphs"]
-    assert len(glyphs) == 19
-    assert {g["latin"] for g in glyphs} == set("aiueopbtdkgmnshlryw")
-    assert [int(g["codepoint"], 16) for g in glyphs] == list(range(0xE000, 0xE013))
+    assert len(glyphs) == 29
+    assert {g["latin"] for g in glyphs} == set("aiueopbtdkgmnshlryw0123456789")
+    assert [int(g["codepoint"], 16) for g in glyphs] == list(range(0xE000, 0xE01D))
     assert sum(g["kind"] == "vowel" for g in glyphs) == 5
+    assert sum(g["kind"] == "digit" for g in glyphs) == 10
     return spec
 
 def outlined(glyph, style, directory):
@@ -59,7 +61,10 @@ def outlined(glyph, style, directory):
     parse_path(d, bounds)
     xmin, _, xmax, _ = bounds.bounds
     width = round((xmax - xmin) * SCALE)
-    offset = BEARING - xmin * SCALE
+    advance = DIGIT_ADVANCE if glyph["kind"] == "digit" else width + BEARING * 2
+    bearing = (advance - width) // 2 if glyph["kind"] == "digit" else BEARING
+    assert bearing >= 0, letter
+    offset = bearing - xmin * SCALE
     ttpen = TTGlyphPen(None)
     # Transform source coordinates before cubic-to-quadratic conversion so the
     # error tolerance is in font units, not in 48-unit design-grid coordinates.
@@ -71,7 +76,7 @@ def outlined(glyph, style, directory):
     # additional hint for rasterizers that use non-zero winding on intersections.
     if result.numberOfContours > 0:
         result.flags[0] |= flagOverlapSimple
-    return letter, result, (width + BEARING * 2, BEARING)
+    return letter, result, (advance, bearing)
 
 def blank_glyph():
     return TTGlyphPen(None).glyph()
@@ -117,7 +122,7 @@ def build(style_name):
         "fullName": f"{family} Regular",
         "psName": stem,
         "version": f"Version {revision:.3f}",
-        "description": "Provisional Lil alphabet by the Rauna worldbuilding project.",
+        "description": "Provisional Lil alphabet and decimal digits by the Rauna worldbuilding project.",
     })
     builder.setupOS2(sTypoAscender=900, sTypoDescender=-180,
                     sTypoLineGap=80, usWinAscent=950, usWinDescent=200,
@@ -151,9 +156,10 @@ def validate(style_name):
             assert cmap[native] == cmap[ord(ch)] == cmap[ord(ch.upper())] == name
             assert f["glyf"][name].numberOfContours > 0
             assert f["hmtx"][name][0] > 0
-        assert len(set(cmap[int(g["codepoint"], 16)] for g in spec["glyphs"])) == 19
+        assert len(set(cmap[int(g["codepoint"], 16)] for g in spec["glyphs"])) == 29
+        assert {f["hmtx"][cmap[ord(str(i))]][0] for i in range(10)} == {DIGIT_ADVANCE}
     assert ttf.getBestCmap() == woff.getBestCmap()
-    print(f"OK: {stem}; 19 glyphs; TTF + WOFF2; native PUA and Latin aliases")
+    print(f"OK: {stem}; 29 glyphs including 10 tabular digits; TTF + WOFF2; native PUA and Latin aliases")
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()

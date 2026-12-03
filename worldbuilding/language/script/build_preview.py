@@ -22,7 +22,7 @@ def preview(spec):
     native = "".join(mapping.get(c.lower(),c) for c in initial)
     text = (ROOT / "preview_template.html").read_text(encoding="utf-8")
     for key,value in {"@@FONT@@":font,"@@ANCIENT_FONT@@":ancient_font,"@@VERSION@@":spec["version"],"@@VOWELS@@":cells("vowel"),
-                      "@@CONSONANTS@@":cells("consonant"),"@@MAPPING@@":json.dumps(mapping,ensure_ascii=True),
+                      "@@CONSONANTS@@":cells("consonant"),"@@DIGITS@@":cells("digit"),"@@MATH@@":E("".join(mapping.get(c.lower(),c) for c in "23 + 17 = 40")),"@@MAPPING@@":json.dumps(mapping,ensure_ascii=True),
                       "@@NATIVE@@":E(native),"@@INITIAL@@":E(initial)}.items():
         assert key in text
         text=text.replace(key,value)
@@ -35,24 +35,24 @@ def specimen(spec, label_font, style_name):
     encode=lambda word: "".join(mapping.get(c.lower(),c) for c in word)
     font=lambda s: ImageFont.truetype(str(ROOT/(style["file_stem"]+".ttf")),s)
     latin=lambda s: ImageFont.truetype(label_font,s)
-    im=Image.new("RGB",(1000,800),"#f7f5ed")
+    im=Image.new("RGB",(1000,930),"#f7f5ed")
     d=ImageDraw.Draw(im); ink="#244438"; muted="#667b6c"
     d.text((45,32),style["family"].upper(),font=latin(36),fill=ink)
-    d.text((47,80),f"TYPE SPECIMEN / {style['version']}  |  19 phonemes, provisional",font=latin(17),fill=muted)
-    for j,(kind,label) in enumerate((("vowel","VOWELS"),("consonant","CONSONANTS"))):
+    d.text((47,80),f"TYPE SPECIMEN / {style['version']}  |  19 letters + 10 digits, provisional",font=latin(17),fill=muted)
+    for j,(kind,label) in enumerate((("vowel","VOWELS"),("consonant","CONSONANTS"),("digit","DECIMAL DIGITS"))):
         y=125+j*130
         d.text((47,y),label,font=latin(15),fill=muted)
         for i,g in enumerate(q for q in spec["glyphs"] if q["kind"]==kind):
-            x=45+i*(130 if j==0 else 64)
+            x=45+i*(130 if j==0 else (64 if j==1 else 90))
             d.text((x+8,y+20),mapping[g["latin"]],font=font(70 if j==0 else 62),fill=ink)
             d.text((x+20,y+92),g["latin"],font=latin(17),fill=muted)
-    d.line((45,393,955,393),fill="#bbc9bd",width=1)
+    d.line((45,523,955,523),fill="#bbc9bd",width=1)
     for i,(s,t) in enumerate([("Rauna","Planet"),("Ela","Magic field"),("An ari nela di en","I am your friend")]):
-        y=409+i*105
+        y=539+i*105
         d.text((45,y),encode(s),font=font(59 if i<2 else 48),fill=ink)
         d.text((50,y+65),s+"  /  "+t,font=latin(17),fill=muted)
-    d.text((45,747),"Small-size check  |  16 px",font=latin(15),fill=muted)
-    d.text((270,747),encode("an ari nela di en"),font=font(16),fill=ink)
+    d.text((45,877),"Small-size check  |  16 px",font=latin(15),fill=muted)
+    d.text((270,877),encode("an ari nela di en 0123456789"),font=font(16),fill=ink)
     im.save(ROOT/("specimen.png" if style_name=="standard" else "specimen-ancient.png"),optimize=True)
 
 if __name__=="__main__":

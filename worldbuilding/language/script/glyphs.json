@@ -1,10 +1,10 @@
 {
   "family": "Lil Standard",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "provisional",
   "design_grid": 48,
   "stroke_width": 2.7,
-  "description_ja": "初期の有機的な字形試案と、円弧・接線に整理した現代標準リル文字の字形試案。19音素・コードポイントを両書体で共有する。",
+  "description_ja": "19音素および十進数字10字の暫定字形。初期の有機的な字形・刻み目による数字は古代書体、整形・独立字形は現代標準書体。文字コードは両書体で共有する。",
   "glyphs": [
     {
       "latin": "a",
@@ -138,22 +138,100 @@
       "codepoint": "E012",
       "path": "M8 36 V24 A8 8 0 0 1 24 24 A8 8 0 0 1 40 24 V36 M16 36 H32",
       "ancient_path": "M8 32 Q13 10 25 18 Q35 6 40 31 M25 18 L25 40"
+    },
+    {
+      "latin": "0",
+      "kind": "digit",
+      "codepoint": "E013",
+      "path": "M24 8 A12 16 0 1 1 24 40 A12 16 0 1 1 24 8 Z",
+      "ancient_path": "M24 8 A15 15 0 1 1 24 38 A15 15 0 1 1 24 8 Z"
+    },
+    {
+      "latin": "1",
+      "kind": "digit",
+      "codepoint": "E014",
+      "path": "M24 8 V40",
+      "ancient_path": "M24 10 V38"
+    },
+    {
+      "latin": "2",
+      "kind": "digit",
+      "codepoint": "E015",
+      "path": "M12 11 H32 Q40 11 34 19 L14 31 Q8 39 16 39 H36",
+      "ancient_path": "M16 10 V38 M32 10 V38"
+    },
+    {
+      "latin": "3",
+      "kind": "digit",
+      "codepoint": "E016",
+      "path": "M12 38 L24 10 L36 38 M17 29 H31",
+      "ancient_path": "M12 10 V38 M24 10 V38 M36 10 V38"
+    },
+    {
+      "latin": "4",
+      "kind": "digit",
+      "codepoint": "E017",
+      "path": "M12 10 V24 H36 V38 M36 10 V24",
+      "ancient_path": "M12 10 V38 M24 10 V38 M36 10 V38 M7 24 H41"
+    },
+    {
+      "latin": "5",
+      "kind": "digit",
+      "codepoint": "E018",
+      "path": "M10 38 V22 A14 14 0 0 1 38 22 V38",
+      "ancient_path": "M10 38 V22 A14 14 0 0 1 38 22 V38"
+    },
+    {
+      "latin": "6",
+      "kind": "digit",
+      "codepoint": "E019",
+      "path": "M36 10 H24 A14 14 0 1 0 38 24 H24 V32",
+      "ancient_path": "M10 38 V22 A14 14 0 0 1 38 22 V38 M24 26 V38"
+    },
+    {
+      "latin": "7",
+      "kind": "digit",
+      "codepoint": "E01A",
+      "path": "M10 10 H38 Q38 22 24 25 Q17 30 17 40",
+      "ancient_path": "M10 38 V22 A14 14 0 0 1 38 22 V38 M20 26 V38 M28 26 V38"
+    },
+    {
+      "latin": "8",
+      "kind": "digit",
+      "codepoint": "E01B",
+      "path": "M24 7 L38 21 L24 35 L10 21 Z M24 35 V42",
+      "ancient_path": "M10 38 V22 A14 14 0 0 1 38 22 V38 M17 26 V38 M24 26 V38 M31 26 V38"
+    },
+    {
+      "latin": "9",
+      "kind": "digit",
+      "codepoint": "E01C",
+      "path": "M12 10 H25 A13 13 0 0 1 38 23 Q38 38 24 38 H12 M12 10 V24 H25",
+      "ancient_path": "M10 38 V22 A14 14 0 0 1 38 22 V38 M17 26 V38 M24 26 V38 M31 26 V38 M14 32 H34"
     }
   ],
   "styles": {
     "standard": {
       "family": "Lil Standard",
       "file_stem": "LilStandard-Regular",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "path_field": "path",
       "stroke_width": 2.7
     },
     "ancient": {
       "family": "Lil Ancient",
       "file_stem": "LilAncient-Regular",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "path_field": "ancient_path",
       "stroke_width": 2.7
     }
+  },
+  "number_system": {
+    "base": 10,
+    "positional": true,
+    "digit_count": 10,
+    "status": "agreed",
+    "digit_shapes_status": "provisional",
+    "history": "片手5本・両手10本を使った数え方を起源とする案。刻み目から独立した字形とゼロを備える十進位取り体系へ発展。古代書体の0はゼロ導入後の補完。"
   }
 }

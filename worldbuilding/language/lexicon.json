@@ -1,8 +1,8 @@
 {
   "language": "Lil",
   "language_ja": "リル語",
-  "version": "0.1.0",
-  "updated": "2026-12-02",
+  "version": "0.1.1",
+  "updated": "2026-12-03",
   "principle": "ラウナの住民がラウナで暮らすための言語を設計する。日本語の単なる置換を目的としない。",
   "domain_labels": {
     "grammar": "文法・機能語",
@@ -3318,7 +3318,7 @@
       "components": [],
       "etymology": null,
       "etymology_status": "unresolved",
-      "cultural_notes": "位取りの基数はまだ決めない。",
+      "cultural_notes": "現代の記数法は十進位取り記数法。複合数詞の規則は未決。",
       "translation_type": "approximate",
       "status": "provisional",
       "origin": "initial_draft"
