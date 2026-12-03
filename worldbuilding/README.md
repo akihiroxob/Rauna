@@ -11,6 +11,8 @@
 | [planet_parameters.json](planet_parameters.json) | 惑星と衛星の機械可読パラメータ |
 | [language/README.md](language/README.md) | リル語の言語仕様・辞書（v0.1に対する追補） |
 | [language/index.html](language/index.html) | リル語辞書・検索閲覧版 |
+| [ela/README.md](ela/README.md) | エラ物理学の定量設定・前提・根拠（v0.1に対する追補） |
+| [ela/index.html](ela/index.html) | エラ物理学の閲覧版・計算結果・グラフ |
 | [maps/world-atlas-01.png](maps/world-atlas-01.png) | 惑星の概念地図・魔素分布・国家・州 |
 | [sim/README.md](sim/README.md) | 再計算するための方法 |
 | sim/src/ | 実際に使用したC++ソース2本（変更していない） |
@@ -24,6 +26,8 @@
 図は概念図、二重衛星の安定性は限定的な数値検証結果であり、架空物理の実在や数十億年の安定は証明していない。
 
 ## 閲覧版 HTML
+
+エラ物理学は [ela/index.html](ela/index.html) で閲覧できます。直接依存度5〜15％を目標に、全球熱収支・生物の代謝・発電を定量化した作業基準です（詳細は [ela/README.md](ela/README.md)）。
 
 リル語辞書は [language/index.html](language/index.html) で検索できます。世界設定書 v0.1 の言語関連項目に対する、新しい合意・暫定語彙は [language/grammar.md](language/grammar.md) と辞書原本に記録しています。
 
@@ -46,6 +50,7 @@ python3 worldbuilding/scripts/build_atlas.py
 - Markdown：設定と検証の原本。変更履歴やレビュー対象。
 - JSON：定量的な世界設定。
 - language/：リル語の仕様、辞書JSON、検索閲覧版HTMLおよび再生成コード。
+- ela/：エラ物理学の定量設定、JSON、計算モデル、結果、閲覧版と再生成コード。
 - maps/ と assets/：原地図および閲覧用イラスト（構想画）。
 - sim/src/、sim/results/：原コード・計算済みの一次資料。変更した場合は新たな実験の記録として管理し、元のログを消さない。
 - scripts/、site/：HTML生成コード・テンプレート・装飾・操作。

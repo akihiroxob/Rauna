@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAUNA | エラ物理学 v0.1</title><style>
+:root{color-scheme:light;--ink:#19332f;--muted:#5c706b;--line:#d8e2d9;--paper:#f7f8f2;--accent:#247467}*{box-sizing:border-box}body{font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:var(--paper);margin:0}header{padding:3.5rem max(5vw,1.2rem);background:#163e39;color:#f5f4e4}header small{letter-spacing:.15em;color:#cedcbd}header h1{font-size:clamp(2rem,5vw,3.6rem);margin:.5rem 0;line-height:1.18}header p{max-width:44rem}nav{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem}header a{color:#d8eccb}main{max-width:1100px;margin:auto;padding:1.5rem 1.25rem 4rem}h1,h2,h3{line-height:1.35}h2{margin-top:2.3rem;border-bottom:1px solid var(--line);padding-bottom:.5rem}h3{margin-top:1.5rem}a{color:var(--accent);overflow-wrap:anywhere}article,section.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,3vw,2rem);margin:1.2rem 0}article h1{font-size:1.6rem}blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:0 1rem;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem}.metric{display:flex;flex-direction:column;background:#e9f0e5;padding:1rem;border-radius:10px}.metric strong{font-size:1.6rem}.metric small,.metric span{color:var(--muted)}.flow{height:27px;display:flex;overflow:hidden;border-radius:6px;gap:2px}.flow div{min-width:2px}.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-size:.85rem}.legend i{height:10px;width:10px;display:inline-block;margin-right:5px}.barrow{display:grid;grid-template-columns:100px 1fr 65px;gap:10px;align-items:center;font-size:.88rem;margin:.3rem 0}.track{height:11px;background:#e7ebe6;border-radius:3px;overflow:hidden}.bar{height:100%;background:#589b82}.barrow strong{text-align:right;font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1rem 0;display:block;overflow-x:auto}th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left}th{background:#e9f0e5}td{font-variant-numeric:tabular-nums}pre{padding:1rem;background:#edf2ec;border-radius:8px;overflow:auto}code{overflow-wrap:anywhere}footer{color:var(--muted);font-size:.85rem}details{border-top:1px solid var(--line);padding:.7rem 0}summary{cursor:pointer;font-weight:700}@media print{body{background:white}header{background:white;color:#183b32;padding:1rem}header a,header small{color:#183b32}article,section.panel{border:0;padding:0}.metric{border:1px solid #ddd}nav{display:none}table{display:table}h2{break-after:avoid}}
+</style></head><body><header><small>RAUNA / SCIENCE SUPPLEMENT 01</small><h1>エラ物理学</h1><p>生命と文明を豊かにするが、万能ではない。<br>定量的な作業基準 v0.1 · 2026-12-03</p><nav><a href="../index.html">← 世界設定資料集</a><a href="#overview">概要</a><a href="#principles">物理と生態</a><a href="#computed">計算結果</a><a href="parameters.json">入力 JSON</a><a href="results.json">結果 JSON</a></nav></header><main><section class="panel" id="overview"><h2 style="margin-top:0">設計基準の概要</h2><p>合意済みの依存度目標と、架空物理の暫定パラメータから計算した結果。気候や地質の詳細シミュレーションではない。</p><div class="metrics"><div class="metric"><small>直接エラ依存度</small><strong>8.53%</strong><span>温帯の代表知的種族</span></div><div class="metric"><small>通常熱の増分</small><strong>0.824 W/m²</strong><span>全球平均</span></div><div class="metric"><small>エラの逃散</small><strong>77.49%</strong><span>投入エネルギー比</span></div><div class="metric"><small>深部追加熱</small><strong>11.2 TW</strong><span>設計上限内</span></div></div><h3>全球のエネルギー収支</h3><div class="flow"><div style="flex:0.021938674599525587;background:#ae6d47" title="深部発熱: 0.0219 W/m²"></div><div style="flex:0.7525000000000001;background:#709c76" title="自然吸収: 0.7525 W/m²"></div><div style="flex:0.05;background:#b38a47" title="産業追加捕集: 0.0500 W/m²"></div><div style="flex:2.8375000000000004;background:#7594bf" title="宇宙へ逃散: 2.8375 W/m²"></div></div><div class="legend"><span><i style="background:#ae6d47"></i>深部発熱 0.022 W/m²</span><span><i style="background:#709c76"></i>自然吸収 0.753 W/m²</span><span><i style="background:#b38a47"></i>産業追加捕集 0.050 W/m²</span><span><i style="background:#7594bf"></i>宇宙へ逃散 2.838 W/m²</span></div><h3>局所流束と代表知的種族の直接エラ依存度</h3><div class="barrow"><span>0 W/m²</span><div class="track"><div class="bar" style="width:0.0000%"></div></div><strong>0.00%</strong></div><div class="barrow"><span>0.6 W/m²</span><div class="track"><div class="bar" style="width:2.4375%"></div></div><strong>0.37%</strong></div><div class="barrow"><span>2.5 W/m²</span><div class="track"><div class="bar" style="width:10.1562%"></div></div><strong>1.52%</strong></div><div class="barrow"><span>5 W/m²</span><div class="track"><div class="bar" style="width:20.3125%"></div></div><strong>3.05%</strong></div><div class="barrow"><span>8 W/m²</span><div class="track"><div class="bar" style="width:32.5000%"></div></div><strong>4.88%</strong></div><div class="barrow"><span>10 W/m²</span><div class="track"><div class="bar" style="width:40.6250%"></div></div><strong>6.09%</strong></div><div class="barrow"><span>14 W/m²</span><div class="track"><div class="bar" style="width:56.8750%"></div></div><strong>8.53%</strong></div><div class="barrow"><span>18 W/m²</span><div class="track"><div class="bar" style="width:73.1250%"></div></div><strong>10.97%</strong></div><div class="barrow"><span>20 W/m²</span><div class="track"><div class="bar" style="width:81.2500%"></div></div><strong>12.19%</strong></div><div class="barrow"><span>24 W/m²</span><div class="track"><div class="bar" style="width:97.5000%"></div></div><strong>14.63%</strong></div><div class="barrow"><span>25 W/m²</span><div class="track"><div class="bar" style="width:100.0000%"></div></div><strong>15.00%</strong></div><div class="barrow"><span>35 W/m²</span><div class="track"><div class="bar" style="width:100.0000%"></div></div><strong>15.00%</strong></div><div class="barrow"><span>50 W/m²</span><div class="track"><div class="bar" style="width:100.0000%"></div></div><strong>15.00%</strong></div><p>通常の代謝帯は恒常性制御により15%で飽和するモデル。高エネルギー帯の安全性は別問題。</p></section><article id="principles"><h1 id="エラ物理学elari-定量設定-v01">エラ物理学（elari）— 定量設定
+v0.1</h1>
+<p>2026-12-03 ／ ラウナ世界設定 v0.1 に対する追補</p>
+<blockquote>
+<p>エラは生命や文明を豊かにするが、万能ではない。</p>
+</blockquote>
+<p><strong>合意</strong>：通常の物理法則を基礎とし、エラを加える。通常の生活環境における代表的な知的種族の直接的なエラ依存度は、利用可能な代謝エネルギーの5〜15％を目安とする。食物・水・酸素・物質栄養は必要。エラと貨幣は別物。</p>
+<p><strong>推奨暫定値</strong>：以下の数値を世界設計の作業基準とする。これは架空物理の整合性を検討した結果であり、実在の物理現象の予言でも、各種族の生理・気候・地質の詳細シミュレーションでもない。既存の
+<a href="../Rauna_世界設定_v0.1.md">世界設定 v0.1</a>
+の第4・5・9章に対応する。矛盾があれば定量的な作業基準として本追補を参照する。</p>
+<ul>
+<li><a href="index.html">閲覧版</a> ／ <a
+href="results.md">計算結果表</a></li>
+<li><a href="parameters.json">モデル入力</a> ／ <a
+href="results.json">全計算結果</a> ／ <a
+href="model.py">計算コード</a></li>
+<li><a href="../index.html">ラウナ設定資料集</a></li>
+</ul>
+<h2 id="1-基本法則">1. 基本法則</h2>
+<p>エラは通常の電磁場とは独立した架空の場の励起であり、光子と同じく静止質量0・スピン1・真空中の速度
+c とする。周波数 ν、エネルギー E = hν、波長 λ = c/ν、運動量の大きさ p =
+E/c
+を持つ。エラ同士や通常物質との細かな相互作用は未定義。光子そのものでも、実在の暗黒物質・暗黒エネルギーでもない。</p>
+<p>通常の原子・分子との結合は極めて弱い。特定の分子集合体・結晶・生体組織では、周波数選択的な相互作用が現れる（架空の追加法則）。既存元素を使い、新元素は必須としない。普通の視覚では見えず、受容器や検出器が別信号に変換して認識する。</p>
+<p>エネルギー、運動量、熱力学の保存・制約を維持する。エラの吸収・放出や反射には相応のエネルギー・反作用が伴う。普通の物質が一様に強く吸収する設定にはしない。共鳴があっても、供給されていないエネルギーは取り出せない。熱平衡にある一つの熱浴から無限に仕事を取り出すこともできない。生成が続くのは隠れたセクターが非平衡の有限なエネルギー源であるためで、温度は変換を可能にする条件である。定量的な相互作用ハミルトニアン・微視的選択則・隠れたセクターの形成機構は未定義。</p>
+<h3 id="計測量">計測量</h3>
+<ul>
+<li>周波数 ν：Hz。粒子1個のエネルギー E：J または eV。</li>
+<li>エネルギー密度 u：J/m³。単位体積に存在するエネルギー。</li>
+<li>エネルギー流束
+F：W/m²。単位面積・時間に通過するエネルギー。本資料では、面に上向きに入射する片方向流束を基準にする。純流束とは区別する。</li>
+<li>スペクトル：帯域別のエネルギー流束。粒子数割合とは異なる。</li>
+<li>吸収率・変換効率：無次元。吸収されない成分は透過・反射・散乱できる。</li>
+</ul>
+<p>一方向の垂直なビームでは F = cu、上半球内に等方的に分布する入射では F
+=
+cu/2。全方向等方場の純流束は0でも受容体はエネルギーを受け得る。単純な「濃度」だけでは生物への影響は決まらない。本文の
+SI
+単位は地球と比較するための表記であり、現地語の単位名は別途定義する。</p>
+<h2 id="2-周波数と利用">2. 周波数と利用</h2>
+<p>帯域の境界は暫定。帯域間にも連続したスペクトルがあり、用途名は専用の別粒子を意味しない。</p>
+<table>
+<thead>
+<tr class="header">
+<th>帯域</th>
+<th>周波数</th>
+<th>主な性質</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>信号帯</td>
+<td>10⁸–10¹⁰ Hz</td>
+<td>低エネルギーの変調・検出。感情に伴う生体信号、共鳴通信</td>
+</tr>
+<tr class="even">
+<td>代謝帯</td>
+<td>2×10¹⁴–5×10¹⁴ Hz</td>
+<td>特殊な生体組織による吸収・化学エネルギー変換、発電</td>
+</tr>
+<tr class="odd">
+<td>高エネルギー帯</td>
+<td>3×10¹⁵ Hz以上</td>
+<td>結合する組織によっては分子損傷・電離の可能性。医療・材料加工等の候補</td>
+</tr>
+</tbody>
+</table>
+<p>代謝帯は環境流束の75%（エネルギー比）、高エネルギー帯は0.1%以下を設計目標とする。残りは中間帯等。高エネルギー帯の一粒子エネルギーは下端で約12.4
+eV
+だが、実際の損傷閾値は組織と結合強度による。周波数だけで安全・危険を断定しない。</p>
+<p>通信の到達距離・容量・誤り率は発信出力、スペクトル、利得、吸収、雑音に依存する。真空中は光速を超えない（1
+kmで約3.34
+μs）。生体の感情信号は受容器が検出する補助情報であり、言語や記憶を読み出せない。検出距離、雑音・送受信特性は未決。通常科学の通信は異世界間に拡張しない。</p>
+<h2 id="3-惑星の供給と熱収支">3. 惑星の供給と熱収支</h2>
+<h3 id="面積平均のモデル">面積平均のモデル</h3>
+<p>惑星半径・海洋率は <a
+href="../planet_parameters.json">planet_parameters.json</a>
+の基準値（6371
+km・70%）と一致させる。陸域を低・中高・高流束域に分ける。面積配分・流束は生態制約から設計した仮定で、概念地図や実際のマントル構造から求めた値ではない。地表側の流束は地殻から地表生態系へ入る片方向エネルギー（海洋では海底から水柱へ入る流束）。局地的な利用可能流束は遮蔽・散乱・吸収で変わる。温帯代表地点では日常の居住環境にも同程度の流束がある近似を置く。</p>
+<p>面積 A = 4πR²。地域 i の面積割合 aᵢ、入射 Fᵢ、自然吸収率 αᵢ
+とすると、全球平均地表流束 F = ΣaᵢFᵢ。自然吸収によるエネルギー N =
+ΣaᵢFᵢαᵢ。</p>
+<p>隠れたセクターからの投入 H = F/(η₁η₂)。η₁ はエラ生成効率、η₂
+は深部伝播時のエネルギー透過率。失われたエネルギー D = H − F
+は内部の通常の熱になると仮定する。産業が自然吸収と重複せず追加回収するエネルギー
+C、逃散 X = F − N − C として、</p>
+<p><strong>エネルギー保存：H = D + N + C + X</strong></p>
+<p>単位はすべて W/m²（全惑星の面積で割った値）。N・C
+の一部は化学エネルギーや機械的仕事・電気として一時貯蔵されるが、長期定常状態で輸出や蓄積がないと仮定し、最終的な通常熱への変換を全量計上する。植物と動物、電力と廃熱を二重に加算しない。未吸収のエラは空間へ逃散すると近似する。大気上端から戻る分や惑星外の吸収・循環は未モデル化。</p>
+<h3 id="数値の採用理由">数値の採用理由</h3>
+<p>生成と深部伝播とも99.7%を基準とする。普通の岩石に弱く結合する一方で変換構造に対しては強く選択的であり、低損失の非平衡変換が成立するという追加の架空法則が必要。これを「地熱の熱機関」として説明してはならない。地熱から直接発電する効率ではない。</p>
+<p>追加深部熱流束の設計上限は0.03
+W/m²（地球の地熱と比べ著しく大きくしないための暫定目標。地質学の閾値ではない）。基準値の2段の損失合計は約0.022
+W/m²、11.2
+TWとなる。それでも地球地熱の約24%に相当し、プレート運動が地球と同一になる保証はない。変換の局在による温度上昇、熱輸送、岩石の相変化は今後検証する。</p>
+<p>基準吸収率では総投入の約77.5%がエラのまま逃散する。エラは生態系や産業に仕事を与えられるものの、全球には蓄積しない。これが大きな供給と小さな気候への直接熱寄与を両立する鍵になる。</p>
+<p>熱収支の診断には地球の全球平均吸収日射約240 W/m²と、実効放射温度 T =
+[(240 + F_geothermal + ΔF_heat)/σ]^(1/4) を参照する。求める ΔT
+は黒体の<strong>実効放射温度</strong>の変化であり、地上気温の予測ではない。大気・アルベド・水蒸気・雲・温室効果・地域熱輸送・生態系フィードバックは計算していない。</p>
+<h3 id="有限の供給源">有限の供給源</h3>
+<p>変換可能な隠れたセクターの初期エネルギー量を 10³³ J
+とする例を置き、現在の平均出力が続いた場合の寿命を計算した。現在の出力は約1.87×10¹⁵
+W。45億年は試算期間であり、惑星の年齢の確定ではない。供給可能量・変換構造・出力には上限がある。隠れたセクターがどこに局在するか、どのように形成され補給されるか、重力・時空への寄与は未決。エネルギー等価質量
+E/c² は比較のための値で、通常物質の塊が実際にあることを意味しない。</p>
+<h2 id="4-生物と代謝">4. 生物と代謝</h2>
+<p>代表モデル：森林適応型の小柄な知的種族（身長80–110
+cm候補）、日常平均の利用可能な代謝エネルギー需要 P = 40
+W（架空種族用の設計値）。体表で受けるエラを局所流束
+F_local、代謝帯エネルギー割合 f = 0.75、受光に相当する実効吸収面積 A_eff
+= 0.5 m²、生化学変換効率 η_b = 0.65 として近似する。A_eff
+は体毛・皮膚・入射方向・遮蔽・体形の効果をまとめた校正係数で、全身皮膚面積を意味しない。</p>
+<p>吸収量 P_abs = min(F_local × f × A_eff, 0.15 × P/η_b)。</p>
+<p>利用できるエラ由来の化学エネルギー P_ela = η_b P_abs。</p>
+<p>直接依存度 d = P_ela/P。食物由来の有効代謝エネルギーは P −
+P_ela。食品からの摂取エネルギーそのものを示す値ではない。</p>
+<p>受容細胞の恒常性制御によって通常帯域の直接依存度は15%で飽和する例とする。余剰は吸収せず透過・反射等を起こすと仮定し、全余剰の体内発熱を仮定しない。飽和は全種族・年齢に共通する絶対的上限ではなく本モデルの代表仮定。自然環境で高エネルギー帯が増えたり制御不能な高出力にさらされたりすれば、損傷する可能性がある。</p>
+<p>基準の14 W/m²環境では、吸収5.25 W、利用3.4125 W、即時熱1.8375
+W。エラの直接寄与は約8.53%。運動・化学反応を経た後には利用分も通常熱になる。5〜15%に対応する線形域の入射目安は約8.21–24.62
+W/m²。地質的高流束域では制御により15%に近づき、海洋や低流束域の生物はより低依存で進化し得る。</p>
+<p>エラ不足は短期には食物や貯蔵エネルギーで補える。エラのない環境に移っただけで直ちに病気・死亡する設定にはしない。食物で代償できない必須のエラ依存生理、生体信号と代謝の関係、慢性欠乏症の有無は今後独立に検討する。</p>
+<h3 id="植物と生態系">植物と生態系</h3>
+<p>温帯代表域の自然吸収のうち70%が植物・生産者によるとし、吸収エラの20%を一時的な化学エネルギーへ変換する例を計算する。代謝帯の必要量の範囲内で、1
+m²の土地あたり1.96 Wを吸収し、0.392
+Wの総化学エネルギー生産が得られる。これはエラ分のみの粗生産であり、呼吸・維持・分解を差し引いた純生産ではない。光合成・栄養元素・水・温度・競争関係にも制約される。エラだけで樹木の高さや生物量が決まるわけではない。</p>
+<p>植物由来の化学エネルギーを食べる動物は間接的にもエラを利用しているが、5〜15%の指標は皮膚などから直接得た有効代謝エネルギーのみを指す。全球のエネルギー収支において、食物連鎖の各段階で再びエネルギーを新規投入として数えない。通常の捕食関係は成立し、知的種族同士の捕食関係は存在しない（既存設定）。</p>
+<h2 id="5-文明による利用">5. 文明による利用</h2>
+<p>発電、信号伝達、計測、加工・医療は同一のエラを異なる周波数と構造で利用する。基準の発電所は入射代謝帯の50%を捕集、捕集エラの40%を電力に変換する例とする。自然吸収を維持し、捕集分は従来逃散していたエラから取得できると仮定。実際に自然吸収と空間的に分離できるか、地域の生態系への影響は未検証。</p>
+<p>発電の有効出力密度 = F_site × f × 捕集率 ×
+電力変換率。温帯代表域で2.1 W/m²、高流束域で5.25 W/m²。1
+GWの高流束発電には約190
+km²のエラ供給面積が必要になる。特殊構造でエラを集める場合も、必要面積は集める元の流束の面積であり、装置の面積と同じとは限らない。集めたエラは導波・蓄電・化学貯蔵などの手段で供給できるが、貯蔵容量・損失・出力は有限。周囲の低エネルギー密度そのものは便利な蓄電池にはならない。</p>
+<p>全球の追加採取を0.05 W/m²に抑えた基準では、捕集25.5 TW・電力10.2
+TWの例になる。電力も最終的には熱として計上済み。これは全球の設備導入量を仮定した供給例で、実在国の需要予測やラウナの人口・エネルギーミックスの確定ではない。高流束域だけで賄う場合、その約12.7%の供給面積を利用する計算だが、分布・アクセス・環境許容量次第で実行できないこともある。</p>
+<ul>
+<li>地域によって発電資源の格差が生まれ、送電網・蓄電・資源法・環境管理が重要になる。</li>
+<li>高流束の地質は鉱業、観測・産業に有利な候補になるが、単なるエラ量で立地の全てが決まらない。</li>
+<li>日照だけには依存しないが、生成・伝播の変動や設備故障はある。</li>
+<li>一般の小型機器は電力・貯蔵・外部供給を利用する。出力・時間・供給面積を無視した便利な魔法は成立しない。</li>
+<li>エラによる浮遊、力場、治癒、転移などはこのモデルからは導けない。通常力学・エネルギー・生理と一致する個別の機構がない限り、一般的な技術にしない。</li>
+</ul>
+<h2 id="6-検証と未決事項">6. 検証と未決事項</h2>
+<p>計算は全球面積で重み付けした定常エネルギー会計と簡略化した生体・発電モデル。検証項目は面積の正規化、保存則、吸収・逃散の非負性、変換率・依存度の範囲、内部熱上限、基準生物の目標値、追加捕集の予算。効率・吸収率・局所流束・必要代謝量を変えた感度表も記録する。</p>
+<p>特に注意すべき設計上の弱点：</p>
+<ol type="1">
+<li>99.7%の変換・伝播効率は高く、未知の相互作用の仮定に依存する。変換点での局所発熱は未検証。</li>
+<li>地球のような気候・プレート活動を保証しない。実効放射温度の差は地表温度の差ではない。</li>
+<li>流束から遺伝的適応や生理的必須性は直接求まらない。生体の吸収構造・生化学反応経路・代謝需要は未決。</li>
+<li>局地地図、地殻内透過距離、海中深度・洞窟・建造物による遮蔽、時間変動、各帯域の相互作用断面積などは次回以降のモデルで定義する。</li>
+<li>高流束域の自然吸収だけでも局所8.75
+W/m²。気候・地質・生態系の地域差を無視できない。</li>
+<li>エラの人工生成・蓄積・増幅・通信はエネルギーと環境の制約下で個別設計する。異世界通信の例外的な現象は物理学の未解明領域に残す。</li>
+</ol>
+<h3 id="再計算">再計算</h3>
+<p>Python 3.9+（標準ライブラリのみ）、HTML生成には
+Pandoc。リポジトリルートから：</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> worldbuilding/ela/model.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> worldbuilding/ela/build_report.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> worldbuilding/ela/model.py <span class="at">--check</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> worldbuilding/ela/build_report.py <span class="at">--check</span></span></code></pre></div>
+<p>モデル入力を変更したら結果JSON、結果Markdown、閲覧版HTML、世界設定全体のチェックサムを再生成する。モデルの前提の変更に伴い、この説明本文も見直す。従来の月のシミュレーション原ログやモデルは変更しない。</p>
+<h2 id="参考文献現実世界の比較値">参考文献（現実世界の比較値）</h2>
+<ul>
+<li>NASA Earth Observatory, <a
+href="https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/">Climate
+and Earth's Energy Budget</a> — 地球の吸収日射の全球平均約240
+W/m²。</li>
+<li>Davies, J. H. and Davies, D. R. (2010), <a
+href="https://se.copernicus.org/articles/1/5/2010/">Earth's surface heat
+flux</a>, Solid Earth 1, 5–24, DOI: 10.5194/se-1-5-2010 — 地球熱流量47±2
+TW。</li>
+<li>NIST, <a
+href="https://physics.nist.gov/cuu/pdf/wallet_2022.pdf">2022 CODATA
+Recommended Values of the Fundamental Physical Constants</a> —
+h、c、e、σ。</li>
+</ul>
+<p>エラに関する値・法則はいずれも架空世界の設定であり、上記参考文献がエラの実在・相互作用を支持することを意味しない。</p>
+</article><article id="computed"><h1 id="エラ物理学--計算結果-v01">エラ物理学 — 計算結果 v0.1</h1>
+<p>入力: <a href="parameters.json">parameters.json</a> ／ 全数値: <a
+href="results.json">results.json</a> ／ <a
+href="README.md">モデルの仮定</a>。以下はモデルから自動生成。丸め前の値はJSONに保存。</p>
+<h2 id="地域別入射と吸収">地域別入射と吸収</h2>
+<table>
+<thead>
+<tr class="header">
+<th>地域</th>
+<th>面積</th>
+<th>入射 W/m²</th>
+<th>自然吸収率</th>
+<th>局所吸収 W/m²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>海洋</td>
+<td>70.00%</td>
+<td>0.6</td>
+<td>15.00%</td>
+<td>0.090</td>
+</tr>
+<tr class="even">
+<td>低エラ陸域</td>
+<td>14.00%</td>
+<td>2.5</td>
+<td>18.00%</td>
+<td>0.450</td>
+</tr>
+<tr class="odd">
+<td>中高流束の温帯陸域</td>
+<td>13.00%</td>
+<td>14</td>
+<td>20.00%</td>
+<td>2.800</td>
+</tr>
+<tr class="even">
+<td>地質的高流束域</td>
+<td>3.00%</td>
+<td>35</td>
+<td>25.00%</td>
+<td>8.750</td>
+</tr>
+</tbody>
+</table>
+<h2 id="全球エネルギー収支">全球エネルギー収支</h2>
+<table>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>面積平均 W/m²</th>
+<th>全球 TW</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>隠れたセクターの投入</td>
+<td>3.66194</td>
+<td>1867.82</td>
+</tr>
+<tr class="even">
+<td>生成損失</td>
+<td>0.01099</td>
+<td>5.60</td>
+</tr>
+<tr class="odd">
+<td>深部伝播損失</td>
+<td>0.01095</td>
+<td>5.59</td>
+</tr>
+<tr class="even">
+<td>地表入射</td>
+<td>3.64000</td>
+<td>1856.63</td>
+</tr>
+<tr class="odd">
+<td>自然吸収</td>
+<td>0.75250</td>
+<td>383.82</td>
+</tr>
+<tr class="even">
+<td>産業追加吸収</td>
+<td>0.05000</td>
+<td>25.50</td>
+</tr>
+<tr class="odd">
+<td>エラのまま逃散</td>
+<td>2.83750</td>
+<td>1447.31</td>
+</tr>
+<tr class="even">
+<td>通常熱増分（損失・吸収の合計）</td>
+<td>0.82444</td>
+<td>420.52</td>
+</tr>
+</tbody>
+</table>
+<p>総入力の逃散割合 77.49%。追加深部熱 11.19 TW（地球地熱の
+23.81%）。総通常熱増分は地球吸収日射の 0.34%、実効放射温度差 +0.219
+K（地表気温差ではない）。</p>
+<h2 id="生成深部伝播効率の感度">生成・深部伝播効率の感度</h2>
+<table>
+<thead>
+<tr class="header">
+<th>各効率</th>
+<th>深部追加熱 W/m²</th>
+<th>全球 TW</th>
+<th>地球地熱比</th>
+<th>設計予算内</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>95.00%</td>
+<td>0.39324</td>
+<td>200.58</td>
+<td>426.76%</td>
+<td>×</td>
+</tr>
+<tr class="even">
+<td>98.00%</td>
+<td>0.15009</td>
+<td>76.55</td>
+<td>162.88%</td>
+<td>×</td>
+</tr>
+<tr class="odd">
+<td>99.00%</td>
+<td>0.07391</td>
+<td>37.70</td>
+<td>80.21%</td>
+<td>×</td>
+</tr>
+<tr class="even">
+<td>99.50%</td>
+<td>0.03667</td>
+<td>18.71</td>
+<td>39.80%</td>
+<td>×</td>
+</tr>
+<tr class="odd">
+<td>99.70%</td>
+<td>0.02194</td>
+<td>11.19</td>
+<td>23.81%</td>
+<td>○</td>
+</tr>
+<tr class="even">
+<td>99.90%</td>
+<td>0.00729</td>
+<td>3.72</td>
+<td>7.91%</td>
+<td>○</td>
+</tr>
+</tbody>
+</table>
+<p>両効率が同値なら必要最低値は
+99.59%。深部熱予算は地質学の実証値ではなく設計制約。</p>
+<h2 id="自然吸収率の感度">自然吸収率の感度</h2>
+<table>
+<thead>
+<tr class="header">
+<th>自然吸収率倍率</th>
+<th>自然吸収 W/m²</th>
+<th>追加産業捕集 W/m²</th>
+<th>総追加熱 W/m²</th>
+<th>実効放射温度差 K</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.5</td>
+<td>0.3763</td>
+<td>0.0500</td>
+<td>0.4482</td>
+<td>+0.119</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0.7525</td>
+<td>0.0500</td>
+<td>0.8244</td>
+<td>+0.219</td>
+</tr>
+<tr class="odd">
+<td>1.5</td>
+<td>1.1288</td>
+<td>0.0500</td>
+<td>1.2007</td>
+<td>+0.318</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>3.0100</td>
+<td>0.0500</td>
+<td>3.0819</td>
+<td>+0.815</td>
+</tr>
+</tbody>
+</table>
+<p>全て吸収された反事実ケースでは通常熱増分 3.662 W/m²、実効放射温度差
++0.967 K。</p>
+<h2 id="代表生物の代謝">代表生物の代謝</h2>
+<p>基準の有効代謝需要 40 W。直接エラ利用 3.4125 W（8.53%）、食物由来
+36.5875 W。</p>
+<table>
+<thead>
+<tr class="header">
+<th>局所流束 W/m²</th>
+<th>直接吸収 W</th>
+<th>有効エラ W</th>
+<th>直接依存度</th>
+<th>食物由来の有効 W</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.00%</td>
+<td>40.000</td>
+</tr>
+<tr class="even">
+<td>0.6</td>
+<td>0.225</td>
+<td>0.146</td>
+<td>0.37%</td>
+<td>39.854</td>
+</tr>
+<tr class="odd">
+<td>2.5</td>
+<td>0.938</td>
+<td>0.609</td>
+<td>1.52%</td>
+<td>39.391</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>1.875</td>
+<td>1.219</td>
+<td>3.05%</td>
+<td>38.781</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>3.000</td>
+<td>1.950</td>
+<td>4.88%</td>
+<td>38.050</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>3.750</td>
+<td>2.438</td>
+<td>6.09%</td>
+<td>37.562</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>5.250</td>
+<td>3.413</td>
+<td>8.53%</td>
+<td>36.587</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>6.750</td>
+<td>4.388</td>
+<td>10.97%</td>
+<td>35.612</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>7.500</td>
+<td>4.875</td>
+<td>12.19%</td>
+<td>35.125</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>9.000</td>
+<td>5.850</td>
+<td>14.63%</td>
+<td>34.150</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>9.231</td>
+<td>6.000</td>
+<td>15.00%</td>
+<td>34.000</td>
+</tr>
+<tr class="even">
+<td>35</td>
+<td>9.231</td>
+<td>6.000</td>
+<td>15.00%</td>
+<td>34.000</td>
+</tr>
+<tr class="odd">
+<td>50</td>
+<td>9.231</td>
+<td>6.000</td>
+<td>15.00%</td>
+<td>34.000</td>
+</tr>
+</tbody>
+</table>
+<p>5–15%対応の線形域流束：8.21–24.62 W/m²。</p>
+<table>
+<thead>
+<tr class="header">
+<th>有効代謝需要 W</th>
+<th>基準流束での直接依存度</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>30</td>
+<td>11.38%</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>8.53%</td>
+</tr>
+<tr class="odd">
+<td>60</td>
+<td>5.69%</td>
+</tr>
+</tbody>
+</table>
+<p>生産者の吸収 1.960 W/m²、粗化学エネルギー生産 0.392 W/m²。</p>
+<h2 id="供給源の寿命例">供給源の寿命例</h2>
+<p>初期貯蔵相当量 1.0e+33 J、一定出力での初期寿命 16.97
+十億年。45億年経過を仮定すると消費 2.652e+32 J、残量 7.348e+32
+J、残存寿命 12.47 十億年。</p>
+<h2 id="周波数と物理量">周波数と物理量</h2>
+<table>
+<thead>
+<tr class="header">
+<th>周波数 Hz</th>
+<th>波長 m</th>
+<th>量子エネルギー eV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.00e+08</td>
+<td>2.998e+00</td>
+<td>4.136e-07</td>
+</tr>
+<tr class="even">
+<td>1.00e+10</td>
+<td>2.998e-02</td>
+<td>4.136e-05</td>
+</tr>
+<tr class="odd">
+<td>2.00e+14</td>
+<td>1.499e-06</td>
+<td>0.8271</td>
+</tr>
+<tr class="even">
+<td>5.00e+14</td>
+<td>5.996e-07</td>
+<td>2.068</td>
+</tr>
+<tr class="odd">
+<td>3.00e+15</td>
+<td>9.993e-08</td>
+<td>12.41</td>
+</tr>
+</tbody>
+</table>
+<p>上半球等方入射を仮定した基準温帯域エネルギー密度 9.340e-08
+J/m³。代謝帯を単一代表周波数で近似した粒子数流束 5.282e+19 m⁻²
+s⁻¹（代謝帯の実際の粒子数とは異なる）。</p>
+<h2 id="発電">発電</h2>
+<p>全球の追加捕集 25.503 TW、電力出力 10.201 TW。基準温帯の電力密度 2.10
+W/m²、高流束域 5.25 W/m²。</p>
+<table>
+<thead>
+<tr class="header">
+<th>電力出力 W</th>
+<th>温帯供給面積 m²</th>
+<th>高流束域供給面積 m²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>2.38</td>
+<td>0.95</td>
+</tr>
+<tr class="even">
+<td>1,000</td>
+<td>476.19</td>
+<td>190.48</td>
+</tr>
+<tr class="odd">
+<td>1,000,000</td>
+<td>476,190.48</td>
+<td>190,476.19</td>
+</tr>
+<tr class="even">
+<td>1,000,000,000</td>
+<td>476,190,476.19</td>
+<td>190,476,190.48</td>
+</tr>
+</tbody>
+</table>
+<p>高流束域のみに全球の採取を割り当てる例では、供給面積 1,943,103
+km²（該当地域の 12.70%）。実際の設置可否は未検証。</p>
+</article><footer>Markdown・JSON を原本とする生成閲覧版。図と表は計算モデルから生成。外部リソース不要。</footer></main></body></html>

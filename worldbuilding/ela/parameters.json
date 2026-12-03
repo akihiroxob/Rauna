@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.1",
+  "revision_date": "2026-12-03",
+  "status": "provisional_balance_model",
+  "agreed_principle": "Ela enriches life and civilization, but is not omnipotent; typical sapient direct metabolic share in its normal habitat is 0.05–0.15.",
+  "references": {
+    "planet_parameters": "../planet_parameters.json",
+    "earth_absorbed_solar_W_m2": 240,
+    "earth_geothermal_W": 4.7e13,
+    "earth_geothermal_uncertainty_W": 2e12,
+    "c_m_s": 299792458,
+    "h_J_s": 6.62607015e-34,
+    "elementary_charge_C": 1.602176634e-19,
+    "stefan_boltzmann_W_m2_K4": 5.670374419e-8,
+    "julian_year_s": 31557600
+  },
+  "planetary": {
+    "zones": [
+      {"id": "ocean", "label_ja": "海洋", "area_fraction": 0.70, "incident_W_m2": 0.6, "natural_absorbed_fraction": 0.15},
+      {"id": "lowland", "label_ja": "低エラ陸域", "area_fraction": 0.14, "incident_W_m2": 2.5, "natural_absorbed_fraction": 0.18},
+      {"id": "temperate", "label_ja": "中高流束の温帯陸域", "area_fraction": 0.13, "incident_W_m2": 14, "natural_absorbed_fraction": 0.20},
+      {"id": "hotspot", "label_ja": "地質的高流束域", "area_fraction": 0.03, "incident_W_m2": 35, "natural_absorbed_fraction": 0.25}
+    ],
+    "hidden_to_ela_efficiency": 0.997,
+    "deep_transmission_efficiency": 0.997,
+    "deep_extra_heat_budget_W_m2": 0.03,
+    "industrial_extra_capture_W_m2_global": 0.05,
+    "accessible_hidden_energy_initial_J": 1e33,
+    "elapsed_years_example": 4.5e9,
+    "efficiency_sweep": [0.95, 0.98, 0.99, 0.995, 0.997, 0.999],
+    "natural_absorption_multiplier_sweep": [0.5, 1, 1.5, 4]
+  },
+  "spectrum": {
+    "metabolic_fraction_by_energy": 0.75,
+    "metabolic_band_Hz": [2e14, 5e14],
+    "representative_metabolic_frequency_Hz": 3e14,
+    "signal_band_Hz": [1e8, 1e10],
+    "high_energy_band_lower_Hz": 3e15,
+    "ambient_high_energy_fraction_cap": 0.001
+  },
+  "biology": {
+    "reference_body_height_m": [0.8, 1.1],
+    "useful_metabolic_requirement_W": 40,
+    "effective_ela_capture_area_m2": 0.5,
+    "biochemical_efficiency": 0.65,
+    "target_direct_share": [0.05, 0.15],
+    "regulated_direct_share_cap": 0.15,
+    "flux_sweep_W_m2": [0, 0.6, 2.5, 5, 8, 10, 14, 18, 20, 24, 25, 35, 50],
+    "useful_requirement_sweep_W": [30, 40, 60],
+    "temperate_flux_reference_W_m2": 14,
+    "plant_share_of_natural_absorption": 0.70,
+    "plant_gross_chemical_efficiency": 0.20
+  },
+  "technology": {
+    "harvest_band_capture_fraction_of_incident_at_site": 0.50,
+    "electric_conversion_efficiency": 0.40,
+    "power_examples_W": [5, 1000, 1000000, 1000000000]
+  }
+}

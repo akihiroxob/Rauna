@@ -1,0 +1,471 @@
+{
+  "schema_version": "0.1",
+  "planet_area_m2": 510064471909788.25,
+  "earth_comparison": {
+    "geothermal_W_m2": 0.09214521416091215,
+    "absorbed_solar_W_m2": 240,
+    "baseline_effective_radiating_temperature_K": 255.08889578675144
+  },
+  "zones": [
+    {
+      "id": "ocean",
+      "label_ja": "海洋",
+      "area_fraction": 0.7,
+      "incident_W_m2": 0.6,
+      "natural_absorbed_fraction": 0.15,
+      "natural_absorbed_W_m2_local": 0.09,
+      "area_weighted_incident_W_m2": 0.42
+    },
+    {
+      "id": "lowland",
+      "label_ja": "低エラ陸域",
+      "area_fraction": 0.14,
+      "incident_W_m2": 2.5,
+      "natural_absorbed_fraction": 0.18,
+      "natural_absorbed_W_m2_local": 0.44999999999999996,
+      "area_weighted_incident_W_m2": 0.35000000000000003
+    },
+    {
+      "id": "temperate",
+      "label_ja": "中高流束の温帯陸域",
+      "area_fraction": 0.13,
+      "incident_W_m2": 14,
+      "natural_absorbed_fraction": 0.2,
+      "natural_absorbed_W_m2_local": 2.8000000000000003,
+      "area_weighted_incident_W_m2": 1.82
+    },
+    {
+      "id": "hotspot",
+      "label_ja": "地質的高流束域",
+      "area_fraction": 0.03,
+      "incident_W_m2": 35,
+      "natural_absorbed_fraction": 0.25,
+      "natural_absorbed_W_m2_local": 8.75,
+      "area_weighted_incident_W_m2": 1.05
+    }
+  ],
+  "planet_energy": {
+    "natural_absorbed_W_m2": 0.7525000000000001,
+    "industrial_absorbed_W_m2": 0.05,
+    "deep_extra_heat_W_m2": 0.021938674599525587,
+    "extra_ordinary_heat_W_m2": 0.8244386745995257,
+    "extra_ordinary_heat_TW": 420.5168771816128,
+    "escape_W_m2": 2.8375000000000004,
+    "heat_fraction_of_solar": 0.0034351611441646905,
+    "delta_effective_radiating_temperature_K": 0.21870236953600397,
+    "hidden_input_W_m2": 3.6619386745995257,
+    "hidden_input_TW": 1867.824816225637,
+    "ela_generated_W_m2": 3.650952858575727,
+    "surface_incident_W_m2": 3.64,
+    "generation_loss_W_m2": 0.010985816023798556,
+    "transmission_loss_W_m2": 0.010952858575727031,
+    "escape_fraction_of_hidden_input": 0.7748627850274726,
+    "deep_extra_heat_TW": 11.190138474007703,
+    "deep_heat_ratio_to_earth_geothermal": 0.2380880526384618,
+    "minimum_equal_efficiency_for_deep_budget": 0.9959044196503092
+  },
+  "efficiency_sweep": [
+    {
+      "each_efficiency": 0.95,
+      "deep_extra_heat_W_m2": 0.39324099722991734,
+      "deep_extra_heat_TW": 200.57826158535627,
+      "ratio_to_earth_geothermal": 4.267622586922474,
+      "within_design_budget": false
+    },
+    {
+      "each_efficiency": 0.98,
+      "deep_extra_heat_W_m2": 0.15008746355685165,
+      "deep_extra_heat_TW": 76.55428283940512,
+      "ratio_to_earth_geothermal": 1.6288145284979816,
+      "within_design_budget": false
+    },
+    {
+      "each_efficiency": 0.99,
+      "deep_extra_heat_W_m2": 0.07390674420977472,
+      "deep_extra_heat_TW": 37.697204455930546,
+      "ratio_to_earth_geothermal": 0.8020681799134158,
+      "within_design_budget": false
+    },
+    {
+      "each_efficiency": 0.995,
+      "deep_extra_heat_W_m2": 0.03667483144365047,
+      "deep_extra_heat_TW": 18.706528532686075,
+      "ratio_to_earth_geothermal": 0.39801124537629945,
+      "within_design_budget": false
+    },
+    {
+      "each_efficiency": 0.997,
+      "deep_extra_heat_W_m2": 0.021938674599525587,
+      "deep_extra_heat_TW": 11.190138474007703,
+      "ratio_to_earth_geothermal": 0.2380880526384618,
+      "within_design_budget": true
+    },
+    {
+      "each_efficiency": 0.999,
+      "deep_extra_heat_W_m2": 0.007290934578221719,
+      "deep_extra_heat_TW": 3.718846695369476,
+      "ratio_to_earth_geothermal": 0.07912439777381865,
+      "within_design_budget": true
+    }
+  ],
+  "absorption_sweep": [
+    {
+      "multiplier": 0.5,
+      "natural_absorbed_W_m2": 0.37625000000000003,
+      "industrial_absorbed_W_m2": 0.05,
+      "deep_extra_heat_W_m2": 0.021938674599525587,
+      "extra_ordinary_heat_W_m2": 0.4481886745995256,
+      "extra_ordinary_heat_TW": 228.60511962555498,
+      "escape_W_m2": 3.21375,
+      "heat_fraction_of_solar": 0.0018674528108313566,
+      "delta_effective_radiating_temperature_K": 0.11896266795741894
+    },
+    {
+      "multiplier": 1,
+      "natural_absorbed_W_m2": 0.7525000000000001,
+      "industrial_absorbed_W_m2": 0.05,
+      "deep_extra_heat_W_m2": 0.021938674599525587,
+      "extra_ordinary_heat_W_m2": 0.8244386745995257,
+      "extra_ordinary_heat_TW": 420.5168771816128,
+      "escape_W_m2": 2.8375000000000004,
+      "heat_fraction_of_solar": 0.0034351611441646905,
+      "delta_effective_radiating_temperature_K": 0.21870236953600397
+    },
+    {
+      "multiplier": 1.5,
+      "natural_absorbed_W_m2": 1.1287500000000001,
+      "industrial_absorbed_W_m2": 0.05,
+      "deep_extra_heat_W_m2": 0.021938674599525587,
+      "extra_ordinary_heat_W_m2": 1.2006886745995258,
+      "extra_ordinary_heat_TW": 612.4286347376708,
+      "escape_W_m2": 2.46125,
+      "heat_fraction_of_solar": 0.005002869477498024,
+      "delta_effective_radiating_temperature_K": 0.31832531354095295
+    },
+    {
+      "multiplier": 4,
+      "natural_absorbed_W_m2": 3.0100000000000002,
+      "industrial_absorbed_W_m2": 0.05,
+      "deep_extra_heat_W_m2": 0.021938674599525587,
+      "extra_ordinary_heat_W_m2": 3.0819386745995256,
+      "extra_ordinary_heat_TW": 1571.9874225179597,
+      "escape_W_m2": 0.5799999999999998,
+      "heat_fraction_of_solar": 0.01284141114416469,
+      "delta_effective_radiating_temperature_K": 0.8146997671730105
+    }
+  ],
+  "all_absorbed_counterfactual": {
+    "natural_absorbed_W_m2": 3.64,
+    "industrial_absorbed_W_m2": 0,
+    "deep_extra_heat_W_m2": 0.021938674599525587,
+    "extra_ordinary_heat_W_m2": 3.6619386745995257,
+    "extra_ordinary_heat_TW": 1867.824816225637,
+    "escape_W_m2": 0.0,
+    "heat_fraction_of_solar": 0.015258077810831357,
+    "delta_effective_radiating_temperature_K": 0.9671538381784899
+  },
+  "reservoir": {
+    "constant_output_initial_lifetime_years": 16965235464.67377,
+    "consumed_J_example": 2.6524830789234975e+32,
+    "remaining_J_example": 7.347516921076502e+32,
+    "remaining_lifetime_years_example": 12465235464.673773,
+    "initial_energy_mass_equivalent_kg": 1.1126500560536184e+16
+  },
+  "biology": {
+    "reference": {
+      "incident_W_m2": 14,
+      "useful_requirement_W": 40,
+      "potential_intercept_W": 5.25,
+      "absorbed_W": 5.25,
+      "useful_ela_W": 3.4125,
+      "immediate_heat_W": 1.8375,
+      "transmitted_or_reflected_unabsorbed_W": 0.0,
+      "food_derived_useful_power_W": 36.5875,
+      "direct_ela_share": 0.0853125
+    },
+    "useful_flux_coefficient_m2": 0.24375000000000002,
+    "target_linear_flux_W_m2": [
+      8.205128205128204,
+      24.615384615384613
+    ],
+    "flux_sweep": [
+      {
+        "incident_W_m2": 0,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 0.0,
+        "absorbed_W": 0.0,
+        "useful_ela_W": 0.0,
+        "immediate_heat_W": 0.0,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 40.0,
+        "direct_ela_share": 0.0
+      },
+      {
+        "incident_W_m2": 0.6,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 0.22499999999999998,
+        "absorbed_W": 0.22499999999999998,
+        "useful_ela_W": 0.14625,
+        "immediate_heat_W": 0.07874999999999999,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 39.85375,
+        "direct_ela_share": 0.0036562499999999998
+      },
+      {
+        "incident_W_m2": 2.5,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 0.9375,
+        "absorbed_W": 0.9375,
+        "useful_ela_W": 0.609375,
+        "immediate_heat_W": 0.328125,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 39.390625,
+        "direct_ela_share": 0.015234375
+      },
+      {
+        "incident_W_m2": 5,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 1.875,
+        "absorbed_W": 1.875,
+        "useful_ela_W": 1.21875,
+        "immediate_heat_W": 0.65625,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 38.78125,
+        "direct_ela_share": 0.03046875
+      },
+      {
+        "incident_W_m2": 8,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 3.0,
+        "absorbed_W": 3.0,
+        "useful_ela_W": 1.9500000000000002,
+        "immediate_heat_W": 1.0499999999999998,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 38.05,
+        "direct_ela_share": 0.04875
+      },
+      {
+        "incident_W_m2": 10,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 3.75,
+        "absorbed_W": 3.75,
+        "useful_ela_W": 2.4375,
+        "immediate_heat_W": 1.3125,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 37.5625,
+        "direct_ela_share": 0.0609375
+      },
+      {
+        "incident_W_m2": 14,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 5.25,
+        "absorbed_W": 5.25,
+        "useful_ela_W": 3.4125,
+        "immediate_heat_W": 1.8375,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 36.5875,
+        "direct_ela_share": 0.0853125
+      },
+      {
+        "incident_W_m2": 18,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 6.75,
+        "absorbed_W": 6.75,
+        "useful_ela_W": 4.3875,
+        "immediate_heat_W": 2.3625,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 35.6125,
+        "direct_ela_share": 0.10968750000000001
+      },
+      {
+        "incident_W_m2": 20,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 7.5,
+        "absorbed_W": 7.5,
+        "useful_ela_W": 4.875,
+        "immediate_heat_W": 2.625,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 35.125,
+        "direct_ela_share": 0.121875
+      },
+      {
+        "incident_W_m2": 24,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 9.0,
+        "absorbed_W": 9.0,
+        "useful_ela_W": 5.8500000000000005,
+        "immediate_heat_W": 3.1499999999999995,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 34.15,
+        "direct_ela_share": 0.14625000000000002
+      },
+      {
+        "incident_W_m2": 25,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 9.375,
+        "absorbed_W": 9.23076923076923,
+        "useful_ela_W": 6.0,
+        "immediate_heat_W": 3.23076923076923,
+        "transmitted_or_reflected_unabsorbed_W": 0.14423076923077005,
+        "food_derived_useful_power_W": 34.0,
+        "direct_ela_share": 0.15
+      },
+      {
+        "incident_W_m2": 35,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 13.125,
+        "absorbed_W": 9.23076923076923,
+        "useful_ela_W": 6.0,
+        "immediate_heat_W": 3.23076923076923,
+        "transmitted_or_reflected_unabsorbed_W": 3.89423076923077,
+        "food_derived_useful_power_W": 34.0,
+        "direct_ela_share": 0.15
+      },
+      {
+        "incident_W_m2": 50,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 18.75,
+        "absorbed_W": 9.23076923076923,
+        "useful_ela_W": 6.0,
+        "immediate_heat_W": 3.23076923076923,
+        "transmitted_or_reflected_unabsorbed_W": 9.51923076923077,
+        "food_derived_useful_power_W": 34.0,
+        "direct_ela_share": 0.15
+      }
+    ],
+    "requirement_sweep": [
+      {
+        "incident_W_m2": 14,
+        "useful_requirement_W": 30,
+        "potential_intercept_W": 5.25,
+        "absorbed_W": 5.25,
+        "useful_ela_W": 3.4125,
+        "immediate_heat_W": 1.8375,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 26.5875,
+        "direct_ela_share": 0.11375
+      },
+      {
+        "incident_W_m2": 14,
+        "useful_requirement_W": 40,
+        "potential_intercept_W": 5.25,
+        "absorbed_W": 5.25,
+        "useful_ela_W": 3.4125,
+        "immediate_heat_W": 1.8375,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 36.5875,
+        "direct_ela_share": 0.0853125
+      },
+      {
+        "incident_W_m2": 14,
+        "useful_requirement_W": 60,
+        "potential_intercept_W": 5.25,
+        "absorbed_W": 5.25,
+        "useful_ela_W": 3.4125,
+        "immediate_heat_W": 1.8375,
+        "transmitted_or_reflected_unabsorbed_W": 0.0,
+        "food_derived_useful_power_W": 56.5875,
+        "direct_ela_share": 0.056875
+      }
+    ],
+    "plant_absorbed_W_m2_temperate": 1.96,
+    "plant_gross_chemical_W_m2_temperate": 0.392
+  },
+  "spectrum": {
+    "metabolic_band": [
+      {
+        "frequency_Hz": 200000000000000.0,
+        "wavelength_m": 1.49896229e-06,
+        "quantum_energy_J": 1.32521403e-19,
+        "quantum_energy_eV": 0.8271335393847717
+      },
+      {
+        "frequency_Hz": 500000000000000.0,
+        "wavelength_m": 5.99584916e-07,
+        "quantum_energy_J": 3.313035075e-19,
+        "quantum_energy_eV": 2.0678338484619294
+      }
+    ],
+    "representative": {
+      "frequency_Hz": 300000000000000.0,
+      "wavelength_m": 9.993081933333334e-07,
+      "quantum_energy_J": 1.9878210449999999e-19,
+      "quantum_energy_eV": 1.2407003090771576
+    },
+    "signal_band": [
+      {
+        "frequency_Hz": 100000000.0,
+        "wavelength_m": 2.99792458,
+        "quantum_energy_J": 6.62607015e-26,
+        "quantum_energy_eV": 4.135667696923859e-07
+      },
+      {
+        "frequency_Hz": 10000000000.0,
+        "wavelength_m": 0.0299792458,
+        "quantum_energy_J": 6.626070149999999e-24,
+        "quantum_energy_eV": 4.135667696923858e-05
+      }
+    ],
+    "high_energy_threshold": {
+      "frequency_Hz": 3000000000000000.0,
+      "wavelength_m": 9.993081933333333e-08,
+      "quantum_energy_J": 1.987821045e-18,
+      "quantum_energy_eV": 12.407003090771576
+    },
+    "uniform_upward_hemisphere_energy_density_J_m3_temperate": 9.339794665548258e-08,
+    "monochromatic_harvest_number_flux_m2_s_temperate": 5.282165628747532e+19,
+    "vacuum_delay_s_per_km": 3.3356409519815205e-06
+  },
+  "technology": {
+    "temperate_site": {
+      "incident_W_m2": 14,
+      "ela_capture_W_m2": 5.25,
+      "net_electric_W_m2": 2.1,
+      "catchment_examples": [
+        {
+          "electric_W": 5,
+          "area_m2": 2.380952380952381
+        },
+        {
+          "electric_W": 1000,
+          "area_m2": 476.19047619047615
+        },
+        {
+          "electric_W": 1000000,
+          "area_m2": 476190.47619047615
+        },
+        {
+          "electric_W": 1000000000,
+          "area_m2": 476190476.1904762
+        }
+      ]
+    },
+    "hotspot_site": {
+      "incident_W_m2": 35,
+      "ela_capture_W_m2": 13.125,
+      "net_electric_W_m2": 5.25,
+      "catchment_examples": [
+        {
+          "electric_W": 5,
+          "area_m2": 0.9523809523809523
+        },
+        {
+          "electric_W": 1000,
+          "area_m2": 190.47619047619048
+        },
+        {
+          "electric_W": 1000000,
+          "area_m2": 190476.19047619047
+        },
+        {
+          "electric_W": 1000000000,
+          "area_m2": 190476190.47619048
+        }
+      ]
+    },
+    "global_ela_input_TW": 25.503223595489413,
+    "global_electric_TW": 10.201289438195765,
+    "hotspot_only_catchment_km2_example": 1943102.750132527,
+    "hotspot_area_fraction_example": 0.126984126984127
+  }
+}
