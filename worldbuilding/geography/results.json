@@ -1,0 +1,156 @@
+{
+  "status": "proposed_geography_not_climate_simulation",
+  "daylight": [
+    {
+      "latitude_deg_north": 0,
+      "winter_solstice": {
+        "daylight_hours": 12.0,
+        "daily_mean_TOA_insolation_W_m2": 397.589434
+      },
+      "equinox": {
+        "daylight_hours": 12.0,
+        "daily_mean_TOA_insolation_W_m2": 433.219755
+      },
+      "summer_solstice": {
+        "daylight_hours": 12.0,
+        "daily_mean_TOA_insolation_W_m2": 397.589434
+      }
+    },
+    {
+      "latitude_deg_north": 30,
+      "winter_solstice": {
+        "daylight_hours": 10.070913,
+        "daily_mean_TOA_insolation_W_m2": 219.996421
+      },
+      "equinox": {
+        "daylight_hours": 12.0,
+        "daily_mean_TOA_insolation_W_m2": 375.179313
+      },
+      "summer_solstice": {
+        "daylight_hours": 13.929087,
+        "daily_mean_TOA_insolation_W_m2": 490.255561
+      }
+    },
+    {
+      "latitude_deg_north": 40,
+      "winter_solstice": {
+        "daylight_hours": 9.161151,
+        "daily_mean_TOA_insolation_W_m2": 151.160621
+      },
+      "equinox": {
+        "daylight_hours": 12.0,
+        "daily_mean_TOA_insolation_W_m2": 331.865586
+      },
+      "summer_solstice": {
+        "daylight_hours": 14.838849,
+        "daily_mean_TOA_insolation_W_m2": 498.599073
+      }
+    },
+    {
+      "latitude_deg_north": 47,
+      "winter_solstice": {
+        "daylight_hours": 8.313453,
+        "daily_mean_TOA_insolation_W_m2": 103.258108
+      },
+      "equinox": {
+        "daylight_hours": 12.0,
+        "daily_mean_TOA_insolation_W_m2": 295.455163
+      },
+      "summer_solstice": {
+        "daylight_hours": 15.686547,
+        "daily_mean_TOA_insolation_W_m2": 498.568152
+      }
+    },
+    {
+      "latitude_deg_north": 55,
+      "winter_solstice": {
+        "daylight_hours": 6.910492,
+        "daily_mean_TOA_insolation_W_m2": 51.794657
+      },
+      "equinox": {
+        "daylight_hours": 12.0,
+        "daily_mean_TOA_insolation_W_m2": 248.484643
+      },
+      "summer_solstice": {
+        "daylight_hours": 17.089508,
+        "daily_mean_TOA_insolation_W_m2": 494.561311
+      }
+    },
+    {
+      "latitude_deg_north": 60,
+      "winter_solstice": {
+        "daylight_hours": 5.526763,
+        "daily_mean_TOA_insolation_W_m2": 23.801768
+      },
+      "equinox": {
+        "daylight_hours": 12.0,
+        "daily_mean_TOA_insolation_W_m2": 216.609878
+      },
+      "summer_solstice": {
+        "daylight_hours": 18.473237,
+        "daily_mean_TOA_insolation_W_m2": 491.904329
+      }
+    },
+    {
+      "latitude_deg_north": 66.6,
+      "winter_solstice": {
+        "daylight_hours": 0.0,
+        "daily_mean_TOA_insolation_W_m2": 0.0
+      },
+      "equinox": {
+        "daylight_hours": 12.0,
+        "daily_mean_TOA_insolation_W_m2": 172.052312
+      },
+      "summer_solstice": {
+        "daylight_hours": 24.0,
+        "daily_mean_TOA_insolation_W_m2": 496.063151
+      }
+    }
+  ],
+  "state_local_examples": [
+    {
+      "state": "F",
+      "incident_ela_W_m2": [
+        12,
+        18
+      ],
+      "direct_metabolic_share": [
+        0.073125,
+        0.1096875
+      ]
+    },
+    {
+      "state": "M",
+      "incident_ela_W_m2": [
+        20,
+        35
+      ],
+      "direct_metabolic_share": [
+        0.121875,
+        0.15
+      ]
+    },
+    {
+      "state": "C",
+      "incident_ela_W_m2": [
+        3,
+        12
+      ],
+      "direct_metabolic_share": [
+        0.01828125,
+        0.073125
+      ]
+    },
+    {
+      "state": "W",
+      "incident_ela_W_m2": [
+        5,
+        12
+      ],
+      "direct_metabolic_share": [
+        0.03046875,
+        0.073125
+      ]
+    }
+  ]
+}

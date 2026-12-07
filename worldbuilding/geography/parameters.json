@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1",
+  "status": "proposed_geography_not_climate_simulation",
+  "revision_date": "2026-12-07",
+  "planet_parameters_path": "../planet_parameters.json",
+  "solar_flux_top_of_atmosphere_W_m2_assumed": 1361,
+  "reference_latitudes_deg_north": [0, 30, 40, 47, 55, 60, 66.6],
+  "forest_reference_latitude_deg_north": 47,
+  "forest_climate_design": {
+    "latitude_deg_north_range": [40, 55],
+    "summer_mean_temperature_C_range": [15, 22],
+    "winter_mean_temperature_C_range": [0, 6],
+    "annual_precipitation_mm_range": [1000, 1800],
+    "mature_tree_height_m_range": [30, 60],
+    "exceptional_tree_height_m_range": [80, 100]
+  },
+  "global_ela_zones_reference": "../ela/parameters.json",
+  "representative_sapient_ela_model": {"effective_area_m2": 0.5, "harvest_band_fraction": 0.75, "biochemical_efficiency": 0.65, "useful_metabolic_W": 40, "direct_share_cap": 0.15},
+  "state_local_ela_flux_examples_W_m2": {
+    "F": [12, 18],
+    "M": [20, 35],
+    "C": [3, 12],
+    "W": [5, 12]
+  }
+}

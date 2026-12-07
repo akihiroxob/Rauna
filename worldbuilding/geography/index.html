@@ -1,0 +1,139 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAUNA | 地理・気候 設計案</title><style>
+*{box-sizing:border-box}body{font:16px/1.8 system-ui,sans-serif;color:#183a35;background:#f6f7f1;margin:0}header{padding:2.4rem max(5vw,1rem);background:#244a43;color:white}header h1{font-size:clamp(2rem,5vw,3.5rem);margin:.25rem 0}header a{color:#d5ece1}main{max-width:1200px;margin:auto;padding:1.2rem}section,article{background:white;border:1px solid #d4ded5;border-radius:12px;padding:1.25rem;margin:1rem 0}h2{line-height:1.45;border-bottom:1px solid #d4ded5;padding-bottom:.4rem}a{color:#20786b}label{display:inline-block;margin-right:1rem}input{accent-color:#437b69}.map{overflow:auto;border-radius:6px}.map svg{width:100%;min-width:650px;height:auto;display:block}.note{font-size:.9rem;color:#547069}.barrow{display:grid;grid-template-columns:100px 1fr 85px;gap:10px;align-items:center;margin:.6rem 0}.track{height:16px;background:#314552;border-radius:5px;overflow:hidden}.bar{height:100%;background:#e6bb69}table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{padding:.5rem;border-bottom:1px solid #d4ded5;text-align:left}th{background:#e6eee6}pre{overflow:auto;padding:.8rem;background:#e7eee7;border-radius:6px}@media print{header{background:white;color:#183a35}header a{color:#183a35}section,article{border:0}.map svg{min-width:0}label{display:none}}
+</style></head><body><header><small>RAUNA / GEOGRAPHY &amp; CLIMATE</small><h1>地理・気候・エラ分布</h1><p>設計案 · 自然の法則を基礎に、森林から文明へ</p><a href="../index.html">← 設定資料集</a>　<a href="README.md">原本</a>　<a href="results.json">計算結果</a></header><main><section><h2>既存地図への概念レイヤー</h2><p>表示項目を切り替える。</p><label><input type="checkbox" data-layer="wind" checked>風（白い矢印）</label><label><input type="checkbox" data-layer="ocean">海流（暖流・寒流）</label><label><input type="checkbox" data-layer="tectonics">造山帯・島弧候補</label><label><input type="checkbox" data-layer="ela">エラ流束の例（W/m²）</label><div class="map"><svg viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg" aria-label="既存の概念地図に追加した暫定的な風、海流、地質のレイヤー">
+<defs><marker id="arrowWind" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11Z" fill="#e8f5ff"/></marker><marker id="arrowWarm" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L11 6 L1 11Z" fill="#ff9d76"/></marker><marker id="arrowCold" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L11 6 L1 11Z" fill="#9be1f5"/></marker></defs>
+<image href="../assets/atlas-display.webp" width="1536" height="1024"/>
+<g id="wind" fill="none" stroke="#e8f5ff" stroke-width="7" stroke-dasharray="13 9" stroke-linecap="round" marker-end="url(#arrowWind)">
+<path d="M38 194 Q78 190 130 188"/><path d="M752 196 Q848 190 940 195"/><path d="M1434 247 L1503 247"/><path d="M916 365 Q813 365 730 365"/><path d="M1050 582 Q920 579 798 590"/><path d="M1040 742 Q1146 741 1220 742"/>
+</g><g id="ocean" style="display:none" fill="none" stroke-linecap="round" stroke-width="11">
+<path d="M651 407 Q705 361 700 286 Q729 215 815 217 Q860 207 947 221" stroke="#ff9d76" marker-end="url(#arrowWarm)"/>
+<path d="M956 242 Q929 310 945 366 Q932 405 885 425" stroke="#9be1f5" marker-end="url(#arrowCold)"/>
+<path d="M1484 376 Q1510 306 1497 196 Q1501 165 1530 162" stroke="#ff9d76" marker-end="url(#arrowWarm)"/>
+<path d="M18 163 Q67 163 136 179" stroke="#ff9d76" marker-end="url(#arrowWarm)"/>
+<path d="M130 237 Q101 303 120 355" stroke="#9be1f5" marker-end="url(#arrowCold)"/>
+<path d="M909 434 Q804 432 693 420" stroke="#9be1f5" marker-end="url(#arrowCold)"/>
+</g><g id="tectonics" style="display:none" fill="none" stroke-linecap="round" stroke-width="8" stroke-dasharray="13 10">
+<path d="M285 56 Q310 128 315 200 T337 297 Q337 347 328 379" stroke="#ffd47c"/>
+<path d="M1454 121 Q1494 208 1490 311 Q1477 359 1442 414" stroke="#ef9263"/>
+<path d="M1230 594 Q1274 622 1261 680 Q1218 721 1178 751" stroke="#ef9263"/>
+<path d="M886 559 Q932 615 957 705 Q944 788 899 834" stroke="#ffd47c"/>
+</g><g id="ela" style="display:none" font-family="system-ui,sans-serif" font-size="23" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="#182d30" stroke-width="5" fill="#f6eaff">
+<text x="206" y="652">F 12–18</text><text x="354" y="625">M 20–35</text><text x="367" y="814">C 3–12</text><text x="228" y="876">W 5–12</text>
+<text x="755" y="289">海洋 0.6</text><text x="456" y="201">低流束域の例 2.5</text><text x="1200" y="392">地質・流束は別レイヤー</text>
+</g></svg></div><p class="note">既存の概念地図を改変せずに重ねた模式図。海流は代表的な表層の方向、橙色の破線は沈み込み候補、黄色は古い造山帯候補。厳密なプレート境界・気候予測・緯経度ではありません。横スクロールで拡大表示できます。</p></section><section><h2>森林州の昼の長さ（北緯47度）</h2><div class="barrow"><b>冬至</b><div class="track"><div class="bar" style="width:34.64%"></div></div><strong>8.31 h</strong></div><div class="barrow"><b>春分・秋分</b><div class="track"><div class="bar" style="width:50.00%"></div></div><strong>12.00 h</strong></div><div class="barrow"><b>夏至</b><div class="track"><div class="bar" style="width:65.36%"></div></div><strong>15.69 h</strong></div><p class="note">大気屈折・地形を無視。気温・降水量の計算ではない。黄：昼、濃紺：夜。</p><h2>エラ流束と直接依存度</h2><table><tr><th>州</th><th>局所流束 W/m²</th><th>代表種族の依存度</th></tr><tr><td>F</td><td>12–18</td><td>7.31–10.97%</td></tr><tr><td>M</td><td>20–35</td><td>12.19–15.00%</td></tr><tr><td>C</td><td>3–12</td><td>1.83–7.31%</td></tr><tr><td>W</td><td>5–12</td><td>3.05–7.31%</td></tr></table><p class="note">州平均ではなく、居住環境の例。代謝モデルと全球熱収支は既存エラ物理学を参照。</p></section><article><h1 id="ラウナ--地理気候エラ分布-v01設計案">ラウナ —
+地理・気候・エラ分布 v0.1（設計案）</h1>
+<p>2026-12-07。既存の <a
+href="../maps/world-atlas-01.png">概念地図</a>、<a
+href="../planet_parameters.json">惑星パラメータ</a>、<a
+href="../ela/README.md">エラ物理学</a>
+の追補。以下は<strong>検討案</strong>であり、海岸線・位置・プレート境界・気候の数値シミュレーションや新しい確定設定ではない。</p>
+<p><a href="index.html">地図レイヤーと閲覧版</a> ／ <a
+href="parameters.json">入力</a> ／ <a href="results.json">計算結果</a>
+／ <a href="model.py">再計算コード</a></p>
+<h2 id="1-大気と海流">1. 大気と海流</h2>
+<p>地球に近い自転・傾斜・大気・海洋、順行自転を仮定すると、大気大循環の基本は地球型になる。熱帯の上昇流と季節移動、亜熱帯高圧帯、中緯度の偏西風、高緯度の寒冷環境を土台とする。北半球の亜熱帯海洋環流は時計回り、南半球は反時計回りを第一近似とする。ただし海盆形状・季節・海水の密度差で変化する。</p>
+<p>リル（N1）の主森林は北緯40–55度の西岸。中緯度西風、海上の熱・水蒸気輸送、内陸山脈の風上斜面の地形性降水により、比較的温和で降水の多い環境を想定する。海盆の西岸ではないので「西岸境界流がリル西海岸に沿って北上する」とはしない。温暖な西岸境界流は大陸の東岸から中緯度の東向き海流へつながる想定。海流図は経度方向の周期境界を含む概念図。低緯度の西岸沿いには冷たい南向きの流れや湧昇が生じ得る。</p>
+<h2 id="2-リルの森林と山脈">2. リルの森林と山脈</h2>
+<p>森林州の低地気候案：夏の平均15–22℃、冬の平均0–6℃、年間降水1000–1800
+mm。30–60 mの大型樹木、良好な立地に限り80–100
+m級の樹木を候補とする。気温・降水・標高は計算結果ではなく景観に合わせる設計値。温帯海洋性気候を中心とし、土壌・水・養分・樹木の水輸送などの制約を保つ。山脈の東側には降水の少ない草原や乾燥した内陸が形成されやすい。北緯47度の天文上の昼の長さは夏至15.69時間、冬至8.31時間（理想水平線、大気屈折なし）。</p>
+<p>西方大陸の縦方向の山脈は過去の大陸衝突・造山帯の候補。山脈があることだけで活火山を意味しない。東方大陸の東沖・南方大陸の沖合の火山島列は、海洋プレートの沈み込みに伴う島弧の候補。プレート数・境界線・速度・過去の超大陸・地震や噴火の頻度は未定。高流束域も火山・断層一帯だけに限らず、特殊構造や透過経路の存在によって広い地域に分布し得る。</p>
+<h2 id="3-国家ごとの地理的特色名称未決">3.
+国家ごとの地理的特色（名称未決）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>識別子</th>
+<th>地理・気候案</th>
+<th>産業・生活の候補</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N1 リル</td>
+<td>北西大陸の西岸、温帯森林・山岳・河口</td>
+<td>林業、教育、研究、貿易、精密工業</td>
+</tr>
+<tr class="even">
+<td>N2</td>
+<td>北西大陸の北部内陸、寒冷な草原・山地、風下乾燥</td>
+<td>牧畜、鉱業、耐寒技術</td>
+</tr>
+<tr class="odd">
+<td>N3</td>
+<td>同大陸の南東部、平原と流域、亜熱帯〜温帯。赤道近くは湿潤になり得る</td>
+<td>農業、工業、河川交易</td>
+</tr>
+<tr class="even">
+<td>N4</td>
+<td>東側大陸北部、温帯・寒冷森林、山岳</td>
+<td>林業、山岳交通、工業</td>
+</tr>
+<tr class="odd">
+<td>N5</td>
+<td>東側大陸南部、亜熱帯〜熱帯、沿岸湿潤・内陸乾燥地域</td>
+<td>海上交易、農業、港湾</td>
+</tr>
+<tr class="even">
+<td>N6</td>
+<td>南方大陸、低緯度の比較的温暖な沿岸、乾燥内陸、南方の寒冷地域</td>
+<td>資源、エラ研究、農牧業、港湾</td>
+</tr>
+</tbody>
+</table>
+<p>全国家数が6であるとは確定しない。国境は地理だけで決まらず、歴史的な合意・対立・交通路なども反映する。地図の各名称、経度、面積・海洋率、国別人口、標高、河川流量は未確定。</p>
+<h2 id="4-リルの四州とエラの地域差">4. リルの四州とエラの地域差</h2>
+<p>エラの全球平均流束モデル（海洋70%／低流束陸域14%／中高流束陸域13%／地質的高流束域3%）は維持する。地図の紫色は強度概念を示すだけでその面積を測定していない。高流束の3%は広い地質的地域を意味し、紫色の点が占める面積ではない。</p>
+<table>
+<thead>
+<tr class="header">
+<th>州</th>
+<th style="text-align: right;">代表的な局所流束の例（W/m²）</th>
+<th>特色</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F 森林州</td>
+<td style="text-align: right;">12–18</td>
+<td>温帯混交林。森林内の吸収・散乱で局所的に低下し得る</td>
+</tr>
+<tr class="even">
+<td>M 山岳州</td>
+<td style="text-align: right;">20–35</td>
+<td>山岳・鉱床。エラ研究・発電。環境保全と災害管理が重要</td>
+</tr>
+<tr class="odd">
+<td>C 地下州</td>
+<td style="text-align: right;">3–12</td>
+<td>洞窟・石灰岩・地下水系。エラは岩石をある程度透過するため光の有無と独立。局地差が大きい</td>
+</tr>
+<tr class="even">
+<td>W 水域州</td>
+<td style="text-align: right;">5–12</td>
+<td>大河・河口・沿岸の農業・物流。水中での吸収・透過は未検証</td>
+</tr>
+</tbody>
+</table>
+<p>値は居住地の局所的な例で州全域の面積平均ではない。代表知的種族の直接依存度はエラ物理学の基準式
+min(15%, F×0.75×0.5×0.65/40)
+で計算。実際の食性・体形・受容器・行動・遮蔽により変動する。エラは高いほど快適とは限らず、危険な帯域・設備出力・採取による生態系への影響を別に扱う。既存の全球熱収支は再配分しておらず、地域の定量地図ができた段階で面積平均・熱収支を再検証する。</p>
+<h2 id="5-計算と未決事項">5. 計算と未決事項</h2>
+<pre><code>python3 worldbuilding/geography/model.py
+python3 worldbuilding/geography/build_report.py
+python3 worldbuilding/geography/model.py --check
+python3 worldbuilding/geography/build_report.py --check</code></pre>
+<p>昼長：H = arccos(−tan φ tan δ)（極昼・極夜は範囲を制限）、昼長 =
+24H/π。太陽定数の候補1361
+W/m²における大気上端の日平均日射も計算。離心率による距離差、大気・雲・地形遮蔽・海流、エラの局地熱輸送は含まない。気温や降水量を求めるものではない。</p>
+<p>次段階：大陸の正式名称・緯経度を確定、プレート・標高・流域を数値化し、海流と気候・エラ分布を再評価する。リルの主要都市と各州のサイズ、人口、交通の設定は後続の歴史・政治との連携事項。</p>
+<p>参考資料（地球の気象・地質の比較）：<a
+href="https://www.noaa.gov/jetstream/global/global-atmospheric-circulations">NOAA
+— Global Atmospheric Circulations</a>、<a
+href="https://oceanservice.noaa.gov/education/tutorial_currents/04currents3.html">NOAA
+— Boundary Currents</a>、<a
+href="https://pubs.usgs.gov/gip/dynamic/understanding.html">USGS —
+Understanding Plate Motions</a>、<a
+href="https://www.usgs.gov/publications/field-trip-guide-mafic-volcanism-cascade-range-central-oregon-a-volcanic-tectonic">USGS
+— Cascade Range rain shadow</a>。</p>
+</article></main><script>for(const input of document.querySelectorAll("input[data-layer]")){input.addEventListener("change",()=>{document.getElementById(input.dataset.layer).style.display=input.checked?"":"none"})}</script></body></html>

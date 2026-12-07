@@ -1,0 +1,41 @@
+{
+  "status": "mean_period_model_and_provisional_calendar",
+  "astronomy": {
+    "outer": {
+      "sidereal_period_days": 28.70854172,
+      "synodic_period_days": 31.157513005443437,
+      "new_to_full_days": 15.578756502721719,
+      "cycles_per_mean_tropical_year": 11.722443955529751,
+      "nominal_angular_diameter_deg": 0.45220459243943306
+    },
+    "inner": {
+      "sidereal_period_days": 10.37758124,
+      "synodic_period_days": 10.68105422550027,
+      "new_to_full_days": 5.340527112750135,
+      "cycles_per_mean_tropical_year": 34.1953324352581,
+      "nominal_angular_diameter_deg": 0.3257256292671048
+    },
+    "mean_mutual_longitude_conjunction_days": 16.25257030619212,
+    "twelve_outer_lunations_days": 373.89015606532126,
+    "twelve_outer_lunations_minus_tropical_year_days": 8.647956065321239,
+    "inner_half_period_days": 5.340527112750135,
+    "outer_quarter_period_days": 7.789378251360859,
+    "near_simultaneous_full_events_in_example": 2194,
+    "example_year_count": 1000,
+    "near_simultaneous_full_events_per_year": 2.194,
+    "both_near_full_fraction_independent_phase_approx": 0.020611280522717632,
+    "both_near_full_days_per_year_independent_phase_approx": 7.5281094429345385
+  },
+  "calendar_candidate": {
+    "common_year_days": 365,
+    "leap_year_days": 366,
+    "leap_days_per_400_years": 97,
+    "days_per_400_years": 146097,
+    "mean_calendar_year_days": 365.2425,
+    "mean_drift_days_per_year": 0.00029999999998153726,
+    "mean_drift_days_per_1000_years": 0.29999999998153726,
+    "week_cycle_repeats_after_400_years": true,
+    "round_trip_dates_tested": 146097,
+    "present_year_candidate_is_leap": true
+  }
+}

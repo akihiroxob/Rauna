@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1",
+  "revision_date": "2026-12-07",
+  "status": "mixed_agreed_and_provisional",
+  "civil_week": {
+    "status": "agreed",
+    "days": 7,
+    "standard_work_or_school_days": 5,
+    "standard_rest_days": 2,
+    "continuous_across_month_and_year_boundaries": true,
+    "earth_weekday_alignment_policy": "align_by_shared_reference_epoch",
+    "earth_reference_epoch": null,
+    "rauna_reference_epoch": null
+  },
+  "historical_week": {
+    "status": "agreed_direction",
+    "ancient_days": 5,
+    "origin": "half of inner moon synodic cycle, rounded; five fingers",
+    "survives_in_traditional_markets_and_festivals": true,
+    "transition_date_unresolved": true
+  },
+  "civil_calendar_candidate": {
+    "status": "working_agreed_direction_exact_epoch_provisional",
+    "regular_month_count": 12,
+    "regular_month_days": 30,
+    "common_year_end_days": 5,
+    "leap_year_end_days": 6,
+    "leap_rule": "divisible_by_4_except_100_unless_400",
+    "assumed_mean_tropical_year_days": 365.2422,
+    "era_name_ja": "共暦",
+    "present_year_candidate": 2460,
+    "new_year_season": "near_northern_winter_solstice",
+    "month_names": {
+      "civil": "numeric_1_to_12",
+      "traditional": "regional_seasonal_names"
+    },
+    "weekday_names": [
+      "Dinahoro",
+      "Dinamaku",
+      "Dinamira",
+      "Dinasera",
+      "Dinatowa",
+      "Dinalowa",
+      "Dinalopi"
+    ],
+    "era_epoch_event": "treaty_for_common_chronology",
+    "year_one_absolute_epoch": null,
+    "year_end_custom": {
+      "ja_working_name": "年渡り",
+      "days_ja": [
+        "振り返りの日",
+        "恵みの日",
+        "団らんの日",
+        "贈り物の日",
+        "迎光の日"
+      ],
+      "leap_day": {
+        "ja": "余白の日",
+        "position": "before_the_five_days"
+      },
+      "all_days_public_holiday": null
+    }
+  },
+  "astronomy": {
+    "planet_parameters_path": "../planet_parameters.json",
+    "phase_model": "constant_mean_synodic_periods_only",
+    "comparison_orbital_period_days": 365.25,
+    "hypothetical_phase_reference": "both_new_at_t0",
+    "full_moon_pair_tolerance_days": 1,
+    "near_full_illumination_fraction": 0.95,
+    "pair_statistics_years": 1000,
+    "names_status": "provisional",
+    "star_candidate": {
+      "roman": "Horo",
+      "ja": "ホロ"
+    },
+    "outer_moon_candidate": {
+      "roman": "Lowa",
+      "ja": "ロワ"
+    },
+    "inner_moon_candidate": {
+      "roman": "Lopi",
+      "ja": "ロピ"
+    }
+  }
+}
