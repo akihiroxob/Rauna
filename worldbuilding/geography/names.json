@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "revision_date": "2026-12-07",
+  "language": "リル語（ラウナの全言語での同一名称は前提にしない）",
+  "status": "agreed_names",
+  "continents": [
+    {"id": "continent_northwest", "name_roman": "Rauhal", "name_ja": "ラウハル", "roots": ["rau", "halu"], "meaning_ja": "風の大地", "note": "古い短縮形という語源案。リル、N2、N3などが位置する。"},
+    {"id": "continent_east", "name_roman": "Luana", "name_ja": "ルアナ", "roots": ["lua", "na"], "meaning_ja": "光の広がり", "note": "リル語圏から見た東方という呼称。N4、N5などが位置する。"},
+    {"id": "continent_south", "name_roman": "Gorana", "name_ja": "ゴラナ", "roots": ["gora", "na"], "meaning_ja": "山々の広がり", "note": "N6などが位置する。"}
+  ],
+  "lil_states": [
+    {"id": "F", "name_roman": "Serana", "name_ja": "セラナ州", "formal_roman": "Tora Serana", "roots": ["sera", "na"], "meaning_ja": "森の広がり", "former_label_ja": "森林州"},
+    {"id": "M", "name_roman": "Gora", "name_ja": "ゴラ州", "formal_roman": "Tora Gora", "roots": ["gora"], "meaning_ja": "山", "former_label_ja": "山岳州"},
+    {"id": "C", "name_roman": "Darunor", "name_ja": "ダルノル州", "formal_roman": "Tora Darunor", "roots": ["daru", "noru"], "meaning_ja": "暗い石", "former_label_ja": "地下州", "note": "古い短縮形という語源案。住民への価値判断ではなく地形由来。"},
+    {"id": "W", "name_roman": "Wedana", "name_ja": "ウェダナ州", "formal_roman": "Tora Wedana", "roots": ["weda", "na"], "meaning_ja": "川の広がり", "former_label_ja": "水域州"}
+  ],
+  "landmarks": [
+    {"id": "mountain_range_lil_east", "name_roman": "Goramalo", "name_ja": "ゴラマロ山脈", "roots": ["gora", "malo"], "meaning_ja": "古き山々", "location": "リル東部"},
+    {"id": "forest_serana", "name_roman": "Taluna", "name_ja": "タルナ大森林", "roots": ["talu", "na"], "meaning_ja": "樹木の広がる地", "location": "セラナ州"},
+    {"id": "river_wedana", "name_roman": "Wedawina", "name_ja": "ウェダウィナ大河", "roots": ["weda", "wina"], "meaning_ja": "大いなる川", "location": "ウェダナ州"}
+  ],
+  "notes": [
+    "名称は合意済み。語源の細かな音変化・成立年代は作業案。",
+    "旧地図のN1〜N6、F・M・C・Wは識別子として保持する。",
+    "惑星名 Rauna と国名 Lil の既存設定を変更しない。他国の国名・現地での自称は未確定。",
+    "個別の緯経度・範囲・首都・都市名は未確定。"
+  ]
+}
