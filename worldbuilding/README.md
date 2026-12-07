@@ -17,6 +17,8 @@
 | [calendar/index.html](calendar/index.html) | 天文・暦の閲覧版と月齢モデル |
 | [geography/README.md](geography/README.md) | 地理・気候・エラ分布の設計案と根拠 |
 | [geography/index.html](geography/index.html) | 地図レイヤー・昼長・地域エラ流束 |
+| [species/README.md](species/README.md) | 知的種族の六系統・共通祖先・身体設計 |
+| [species/index.html](species/index.html) | 知的種族の閲覧版と身長の目安 |
 | [maps/world-atlas-01.png](maps/world-atlas-01.png) | 惑星の概念地図・魔素分布・国家・州 |
 | [sim/README.md](sim/README.md) | 再計算するための方法 |
 | sim/src/ | 実際に使用したC++ソース2本（変更していない） |
@@ -30,6 +32,8 @@
 図は概念図、二重衛星の安定性は限定的な数値検証結果であり、架空物理の実在や数十億年の安定は証明していない。
 
 ## 閲覧版 HTML
+
+知的種族は [species/index.html](species/index.html) で閲覧できます。共通祖先と六つの主要系統（ネコに似た立体森林適応型を含む）の採用、身体設計案と未決事項を記録しました。
 
 地理・気候の設計案は [geography/index.html](geography/index.html) で閲覧できます。元地図を保持し、風・海流・地質・エラ流束の概念レイヤーを追加しました。
 
@@ -61,6 +65,7 @@ python3 worldbuilding/scripts/build_atlas.py
 - ela/：エラ物理学の定量設定、JSON、計算モデル、結果、閲覧版と再生成コード。
 - calendar/：天文・暦の追補、週制度、暫定暦法、計算結果と閲覧版。
 - geography/：地理・気候・エラ分布の設計案、地図レイヤーと簡易計算。
+- species/：知的種族の設定、機械可読台帳、閲覧版と再生成コード。
 - maps/ と assets/：原地図および閲覧用イラスト（構想画）。
 - sim/src/、sim/results/：原コード・計算済みの一次資料。変更した場合は新たな実験の記録として管理し、元のログを消さない。
 - scripts/、site/：HTML生成コード・テンプレート・装飾・操作。

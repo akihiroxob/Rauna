@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-12-07",
+  "status": "six major lineages agreed; traits and dimensions are design estimates",
+  "taxonomy": "Common ancestry is the adopted design; branch order and reproductive compatibility remain open.",
+  "earth_animal_names_are_analogies": true,
+  "lineages": [
+    {"id": "forest_floor", "label_ja": "林床適応型", "analogue_ja": "キツネ系", "adult_height_cm": [80, 110], "ancestral_habitat_ja": "林床・低木"},
+    {"id": "canopy", "label_ja": "樹上適応型", "analogue_ja": "リス系", "adult_height_cm": [65, 90], "ancestral_habitat_ja": "樹冠・細い枝"},
+    {"id": "forest_vertical", "label_ja": "立体森林適応型", "analogue_ja": "ネコ系", "adult_height_cm": [75, 105], "ancestral_habitat_ja": "幹・太い枝・岩場・林床", "diet_design_ja": "肉食寄りの雑食"},
+    {"id": "grassland", "label_ja": "草原適応型", "analogue_ja": "ウサギ系", "adult_height_cm": [90, 120], "ancestral_habitat_ja": "草原"},
+    {"id": "riparian", "label_ja": "水辺適応型", "analogue_ja": "カワウソ系", "adult_height_cm": [80, 110], "ancestral_habitat_ja": "水辺"},
+    {"id": "subterranean", "label_ja": "地下適応型", "analogue_ja": "モグラ系", "adult_height_cm": [70, 100], "ancestral_habitat_ja": "地下"}
+  ],
+  "ela_typical_direct_metabolic_share_target": [0.05, 0.15],
+  "diet_predation": {"natural_predation": true, "between_modern_sapient_lineages": false},
+  "biological_determinism_of_social_role": false,
+  "local_lineage_names": null,
+  "branch_order": null,
+  "reproductive_compatibility": null,
+  "life_span_years_provisional": [60, 70]
+}
