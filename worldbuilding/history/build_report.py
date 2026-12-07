@@ -37,7 +37,7 @@ md = f"""# ラウナ史 — 歴史の大年表
 
 **共暦{year}年版（世界設定・作業版）**
 
-[閲覧版](index.html) ／ [年表・王家データ](history.json) ／ [設定資料集](../README.md)
+[閲覧版](index.html) ／ [年表・王家データ](history.json) ／ [現代の政治制度](governance.md) ／ [設定資料集](../README.md)
 
 ラウナの学校で学ぶ歴史の概説を想定し、農耕の始まりから現代までの大きな流れと、主舞台であるリルの歴史をまとめた。実在世界の歴史ではない。年代・出来事・人名は既存の設計案を集約した作業上の設定で、詳細確定前は修正可能。共暦{year}年を現在の基準年として使用する。共暦に0年は置かない。「頃」は概略の年代である。
 
@@ -102,11 +102,22 @@ article = subprocess.run(["pandoc", "-f", "gfm", "-t", "html5"], input=md, text=
 html = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAUNA | 歴史の大年表</title>
 <style>
 *{{box-sizing:border-box}}body{{margin:0;background:#f6f7f1;color:#183a35;font:16px/1.8 system-ui,sans-serif}}header{{padding:2.4rem max(5vw,1rem);background:#244a43;color:white}}header h1{{font-size:clamp(2rem,5vw,3.4rem);margin:.2rem 0}}header a{{color:#d5ece1}}main{{max-width:1140px;margin:auto;padding:1.2rem}}article{{background:white;border:1px solid #d4ded5;border-radius:12px;padding:clamp(.8rem,3vw,2rem)}}article>h1{{display:none}}h2{{border-bottom:1px solid #d4ded5;padding-bottom:.3rem}}a{{color:#20786b}}table{{display:block;overflow:auto;border-collapse:collapse;width:100%;margin:1rem 0}}th,td{{padding:.65rem;vertical-align:top;border-bottom:1px solid #d4ded5;text-align:left}}th{{background:#e6eee6}}td:first-child{{min-width:100px;font-weight:650}}td:nth-child(4){{min-width:125px}}table:first-of-type td:last-child{{min-width:220px}}tr:nth-child(even){{background:#f6f8f3}}.stats{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin:1rem 0}}.stat{{padding:1rem;border:1px solid #d4ded5;border-radius:10px;background:white}}.stat strong{{display:block;font-size:1.6rem;color:#376457}}.stat small{{color:#547069}}pre{{overflow:auto;background:#e7eee7;padding:.8rem}}@media print{{header{{color:#183a35;background:white}}header a{{color:#183a35}}article{{border:0;padding:0}}table{{display:table;font-size:10pt}}td,th{{min-width:0!important;padding:.35rem}}tr{{break-inside:avoid}}}}
-</style></head><body><header><small>RAUNA / HISTORY OF LIL</small><h1>歴史の大年表</h1><p>農耕の始まりから、共暦{year}年の現代へ</p><a href="../index.html">← 設定資料集</a>　<a href="README.md">年表（Markdown）</a>　<a href="history.json">設定データ</a></header><main><div class="stats"><div class="stat"><small>連邦成立</small><strong>共暦{federation["established_year"]}年</strong></div><div class="stat"><small>普通選挙</small><strong>共暦{federation["universal_suffrage_year"]}年</strong></div><div class="stat"><small>現国王</small><strong>{monarchs[-1]["name_ja"]}</strong>第{current["number"]}代</div></div><article>{article}</article></main></body></html>\n'''
+</style></head><body><header><small>RAUNA / HISTORY OF LIL</small><h1>歴史の大年表</h1><p>農耕の始まりから、共暦{year}年の現代へ</p><a href="../index.html">← 設定資料集</a>　<a href="README.md">年表（Markdown）</a>　<a href="history.json">設定データ</a>　<a href="governance.html">政治制度・法律</a></header><main><div class="stats"><div class="stat"><small>連邦成立</small><strong>共暦{federation["established_year"]}年</strong></div><div class="stat"><small>普通選挙</small><strong>共暦{federation["universal_suffrage_year"]}年</strong></div><div class="stat"><small>現国王</small><strong>{monarchs[-1]["name_ja"]}</strong>第{current["number"]}代</div></div><article>{article}</article></main></body></html>\n'''
+gov = json.loads((root / "governance.json").read_text(encoding="utf-8"))
+assert gov["reference_year_common_era"] == year
+assert gov["constitution_year"] == federation["constitution_year"]
+assert gov["universal_suffrage_year"] == federation["universal_suffrage_year"]
+assert gov["head_of_state"]["name"] == monarchs[-1]["name"]
+upper = gov["legislature"]["upper_house"]
+assert upper["state_count"] == len(data["regions"])
+assert upper["seats_per_state_provisional"] * upper["state_count"] == upper["total_seats_provisional"]
+gov_article = subprocess.run(["pandoc", "-f", "gfm", "-t", "html5"], input=(root / "governance.md").read_text(encoding="utf-8"), text=True, encoding="utf-8", capture_output=True, check=True).stdout
+css = html.split("<style>", 1)[1].split("</style>", 1)[0]
+gov_html = f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAUNA | 政治制度・法律・行政</title><style>{css}</style></head><body><header><small>RAUNA / GOVERNANCE OF LIL</small><h1>政治制度・法律・行政</h1><p>共暦{year}年のリル連邦</p><a href="../index.html">← 設定資料集</a>　<a href="index.html">歴史の大年表</a>　<a href="governance.md">原本</a></header><main><article>{gov_article}</article></main></body></html>\n"""
 parser = argparse.ArgumentParser()
 parser.add_argument("--check", action="store_true")
 args = parser.parse_args()
-for filename, output in (("README.md", md), ("index.html", html)):
+for filename, output in (("README.md", md), ("index.html", html), ("governance.html", gov_html)):
     p = root / filename
     if args.check:
         assert p.read_text(encoding="utf-8") == output, filename

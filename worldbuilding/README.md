@@ -21,6 +21,8 @@
 | [species/index.html](species/index.html) | 知的種族の閲覧版と身長の目安 |
 | [history/README.md](history/README.md) | 歴史の大年表・連邦成立・歴代君主（作業版） |
 | [history/index.html](history/index.html) | 歴史の閲覧版 |
+| [history/governance.md](history/governance.md) | 政治制度・法律・行政 |
+| [history/governance.html](history/governance.html) | 政治制度の閲覧版 |
 | [maps/world-atlas-01.png](maps/world-atlas-01.png) | 惑星の概念地図・魔素分布・国家・州 |
 | [sim/README.md](sim/README.md) | 再計算するための方法 |
 | sim/src/ | 実際に使用したC++ソース2本（変更していない） |
@@ -35,7 +37,7 @@
 
 ## 閲覧版 HTML
 
-歴史の大年表は [history/index.html](history/index.html) で閲覧できます。農耕から共暦2460年の現代、リル連邦の成立、歴代7名の君主と現国王をまとめた作業版です。年表と君主一覧の編集原本は [history/history.json](history/history.json) です。
+歴史の大年表は [history/index.html](history/index.html) で閲覧できます。農耕から共暦2460年の現代、リル連邦の成立、歴代7名の君主と現国王をまとめた作業版です。年表と君主一覧の編集原本は [history/history.json](history/history.json) です。[政治制度・法律・行政](history/governance.html) も追補しています。
 
 知的種族は [species/index.html](species/index.html) で閲覧できます。共通祖先と六つの主要系統（ネコに似た立体森林適応型を含む）の採用、身体設計案と未決事項を記録しました。
 

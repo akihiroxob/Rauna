@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "agreed structure; numerical and legal details provisional",
+  "reference_year_common_era": 2460,
+  "country_ja": "リル連邦",
+  "constitution_year": 2280,
+  "universal_suffrage_year": 2304,
+  "government_form_ja": "連邦立憲君主制・議院内閣制",
+  "sovereignty_ja": "国民",
+  "head_of_state": {"name": "Leiru", "name_ja": "レイル国王", "monarch_number": 7, "political_veto": false, "discretionary_dissolution": false},
+  "head_of_government": {"name": "Sanera", "name_ja": "サネラ首相", "age_years_at_reference_provisional": 46, "state_id": "W", "appearance_ja": "水辺適応型（カワウソ系）に近い", "accession_year": 2458, "policies_ja": ["教育", "科学技術", "環境保護"]},
+  "official_language": "Lil",
+  "voting_age_provisional": 18,
+  "legislature": {
+    "lower_house": {"name_ja": "国民院", "seats_provisional": 120, "representation_ja": "人口に応じた代表", "term_years_provisional": 4, "designates_prime_minister": true},
+    "upper_house": {"name_ja": "州代表院", "seats_per_state_provisional": 6, "state_count": 4, "total_seats_provisional": 24, "term_years_provisional": 6, "representation_ja": "各州の平等な代表"},
+    "ordinary_bill_lower_house_override_allowed_under_conditions": true,
+    "constitutional_and_state_autonomy_amendments_require_stricter_approval": true,
+    "override_threshold": null,
+    "election_system": null
+  },
+  "judiciary": {"independent": true, "supreme_court_ja": "連邦最高裁判所", "constitutional_review": true},
+  "regional_autonomy": true,
+  "municipal_self_government": true,
+  "fiscal_equalization": true,
+  "constitutional_equality": {"no_morphological_lineage_discrimination": true, "public_accessibility": true},
+  "ela_regulation": {"ordinary_biological_absorption_allowed": true, "large_scale_extraction_impact_regulated": true, "technical_frequency_and_power_safety": true, "ordinary_emotional_sensing_allowed": true, "nonconsensual_device_collection_and_misuse_regulated": true}
+}
