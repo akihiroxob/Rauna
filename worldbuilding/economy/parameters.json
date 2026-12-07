@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "reference_year_common_era": 2460,
+  "status": "design baseline, not a demographic or economic simulation",
+  "population": {
+    "planet_provisional": 800000000,
+    "lil_provisional": 12000000,
+    "lil_area_km2_provisional": 180000,
+    "state_population": [
+      {"state_id": "F", "name_ja": "セラナ", "population": 5400000, "historical_industries_ja": "農林業・教育・医療・研究"},
+      {"state_id": "M", "name_ja": "ゴラ", "population": 2000000, "historical_industries_ja": "エラ発電・素材工業"},
+      {"state_id": "C", "name_ja": "ダルノル", "population": 1600000, "historical_industries_ja": "精密機器・機械工学・建築"},
+      {"state_id": "W", "name_ja": "ウェダナ", "population": 3000000, "historical_industries_ja": "商業・金融・物流・食品加工"}
+    ]
+  },
+  "currency": {
+    "name": "Bemi",
+    "name_ja": "ベミ",
+    "minor_unit_bemi": "0.01",
+    "coins_bemi": ["0.1", "0.5", "1", "2", "5"],
+    "notes_bemi": ["10", "20", "50", "100"],
+    "issuer_ja": "リル中央銀行",
+    "type": "fiat",
+    "ela_backing": false,
+    "illustrative_jpy_per_bemi": 100,
+    "cash_rounding": "nearest 0.1 bemi on payment total is a provisional rule; not an exchange rate"
+  },
+  "economy": {
+    "type_ja": "混合経済",
+    "gdp_per_capita_bemi_year_provisional": 40000,
+    "example_gross_monthly_wage_bemi": 2500,
+    "example_take_home_monthly_wage_bemi": 2050
+  },
+  "prices_bemi": [
+    {"item_ja": "果物1個", "min": 1, "max": 2},
+    {"item_ja": "パン", "min": 1, "max": 3},
+    {"item_ja": "お菓子", "min": 1, "max": 3},
+    {"item_ja": "飲み物", "min": 1, "max": 2},
+    {"item_ja": "学校の昼食", "min": 3, "max": 5},
+    {"item_ja": "外食", "min": 7, "max": 15},
+    {"item_ja": "本", "min": 8, "max": 15},
+    {"item_ja": "文房具", "min": 1, "max": 5},
+    {"item_ja": "映画・娯楽施設", "min": 8, "max": 15},
+    {"item_ja": "近距離の公共交通", "min": 1, "max": 3},
+    {"item_ja": "子どもの月のお小遣い", "min": 20, "max": 40},
+    {"item_ja": "単身向け住宅の月額家賃", "min": 450, "max": 750}
+  ]
+}

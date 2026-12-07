@@ -1,0 +1,219 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAUNA | 人口・経済・通貨・物価</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f7f1;color:#183a35;font:16px/1.8 system-ui,sans-serif}header{padding:2rem max(5vw,1rem);background:#244a43;color:white}header h1{font-size:clamp(2rem,5vw,3.4rem);margin:.2rem 0}header a{color:#d5ece1}main{max-width:1100px;margin:auto;padding:1rem}article,section{background:white;border:1px solid #d4ded5;border-radius:12px;padding:1.25rem;margin:1rem 0}article>h1{display:none}h2{border-bottom:1px solid #d4ded5;padding-bottom:.3rem}a{color:#20786b}table{display:block;overflow:auto;border-collapse:collapse;width:100%}th,td{padding:.55rem;text-align:left;border-bottom:1px solid #d4ded5;vertical-align:top}th{background:#e6eee6}pre{overflow:auto;padding:.7rem;background:#edf1e9}.barrow{display:grid;grid-template-columns:5.5rem 1fr 5rem;align-items:center;gap:.7rem;margin:.6rem 0}.track{background:#e2ebe2;height:15px;border-radius:4px;overflow:hidden}.bar{height:100%;background:#618773}.note{font-size:.9rem;color:#547069}@media print{header{background:white;color:#183a35}header a{color:#183a35}article,section{border:0}table{display:table}}</style></head><body><header><small>RAUNA / ECONOMY OF LIL</small><h1>人口・経済・通貨・物価</h1><p>共暦2460年の生活設計</p><a href="../index.html">← 設定資料集</a>　<a href="README.md">設定概要</a>　<a href="parameters.json">設定データ</a></header><main><section><h2>リルの州別人口</h2><div class="barrow"><b>セラナ</b><div class="track"><div class="bar" style="width:45.00%"></div></div><strong>540万人</strong></div><div class="barrow"><b>ゴラ</b><div class="track"><div class="bar" style="width:16.67%"></div></div><strong>200万人</strong></div><div class="barrow"><b>ダルノル</b><div class="track"><div class="bar" style="width:13.33%"></div></div><strong>160万人</strong></div><div class="barrow"><b>ウェダナ</b><div class="track"><div class="bar" style="width:25.00%"></div></div><strong>300万人</strong></div><p class="note">設計上の人口構成。帯は連邦人口に占める割合。</p></section><article><h1 id="ラウナ--人口経済通貨物価">ラウナ — 人口・経済・通貨・物価</h1>
+<p>共暦2460年の設計基準。<a href="index.html">閲覧版</a> ／ <a
+href="parameters.json">設定データ</a> ／ <a
+href="../history/governance.html">政治制度</a></p>
+<p>人口・面積・所得・物価は生活設定を整合させるための暫定基準で、人口史・経済の数値シミュレーション結果や現実の価格統計ではない。</p>
+<h2 id="1-人口と国家規模">1. 人口と国家規模</h2>
+<table>
+<thead>
+<tr class="header">
+<th>指標</th>
+<th style="text-align: right;">設計値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ラウナ総人口</td>
+<td style="text-align: right;">約8億人</td>
+</tr>
+<tr class="even">
+<td>リル連邦の人口</td>
+<td style="text-align: right;">1,200万人</td>
+</tr>
+<tr class="odd">
+<td>リル国土面積</td>
+<td style="text-align: right;">18万 km²</td>
+</tr>
+<tr class="even">
+<td>リル人口密度</td>
+<td style="text-align: right;">66.7人/km²</td>
+</tr>
+</tbody>
+</table>
+<p>国土面積は概念地図から計測したものではない。森林等の保全や地域の歴史的分布を重視し、比較的低い人口密度を設定する。世界人口・国土面積・人口構成は今後詳細地図と人口史で再調整できる。全国家に六形態系統が存在する必要はない。</p>
+<table>
+<thead>
+<tr class="header">
+<th>州</th>
+<th>人口</th>
+<th>比率</th>
+<th>国民院議席案</th>
+<th>州代表院議席案</th>
+<th>歴史的な産業</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>セラナ州</td>
+<td>540万人</td>
+<td>45.0%</td>
+<td>54</td>
+<td>6</td>
+<td>農林業・教育・医療・研究</td>
+</tr>
+<tr class="even">
+<td>ゴラ州</td>
+<td>200万人</td>
+<td>16.7%</td>
+<td>20</td>
+<td>6</td>
+<td>エラ発電・素材工業</td>
+</tr>
+<tr class="odd">
+<td>ダルノル州</td>
+<td>160万人</td>
+<td>13.3%</td>
+<td>16</td>
+<td>6</td>
+<td>精密機器・機械工学・建築</td>
+</tr>
+<tr class="even">
+<td>ウェダナ州</td>
+<td>300万人</td>
+<td>25.0%</td>
+<td>30</td>
+<td>6</td>
+<td>商業・金融・物流・食品加工</td>
+</tr>
+</tbody>
+</table>
+<p>州別人口の合計はリル人口に一致する。国民院の定数120を人口比で割り振った例は54・20・16・30議席、州代表院は各州6の計24。ただし端数処理や実際の選挙制度は未決。産業は地域の歴史的傾向であり、形態系統や州で職業・産業を固定しない。</p>
+<h2 id="2-経済体制">2. 経済体制</h2>
+<p>市場経済を基礎に、教育・医療・社会保障を公共制度が支える混合経済。企業間競争、雇用、所得格差、税金、失業等が存在する。株式会社、証券市場、保険会社、中央銀行と民間銀行、預金・融資・信用創造の仕組みを想定する。所得税・法人税・消費税相当の税、公的医療保険・年金・失業保険、子育て・教育支援、エラ資源利用の税や利用料を設ける。公益性の高いエラ供給網、上下水道等は公的規制を受ける。</p>
+<h2 id="3-通貨">3. 通貨</h2>
+<p>正式単位案は<strong>ベミ（Bemi）</strong>。リル語辞書の一般語
+<code>bemi</code>（通貨・お金）に由来する。通貨名と一般語は文脈で区別する。</p>
+<table>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>設計案</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>通貨単位</td>
+<td>1ベミ</td>
+</tr>
+<tr class="even">
+<td>補助単位</td>
+<td>0.01ベミ（名称未定）</td>
+</tr>
+<tr class="odd">
+<td>硬貨</td>
+<td>0.1、0.5、1、2、5 ベミ</td>
+</tr>
+<tr class="even">
+<td>紙幣</td>
+<td>10、20、50、100 ベミ</td>
+</tr>
+<tr class="odd">
+<td>発行・金融政策</td>
+<td>リル中央銀行</td>
+</tr>
+<tr class="even">
+<td>制度</td>
+<td>信用貨幣。エラで価値を裏付けない</td>
+</tr>
+<tr class="odd">
+<td>決済手段</td>
+<td>現金、口座振替、電子決済</td>
+</tr>
+</tbody>
+</table>
+<p>会話や価格を設計するとき、1ベミを日本円100円程度の購買力のイメージとして扱う。ただし実在の為替レートではない。最小硬貨は0.1ベミなので、0.01ベミ単位の価格は帳簿・電子決済で扱う。現金は合計支払い額を最寄りの0.1ベミに丸める補足案とし、丸めの法的細目は未決。貨幣の正式な図案・肖像・文字は未決。</p>
+<h2 id="4-日常の価格">4. 日常の価格</h2>
+<table>
+<thead>
+<tr class="header">
+<th>商品・サービス</th>
+<th>価格（ベミ）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>果物1個</td>
+<td>1〜2</td>
+</tr>
+<tr class="even">
+<td>パン</td>
+<td>1〜3</td>
+</tr>
+<tr class="odd">
+<td>お菓子</td>
+<td>1〜3</td>
+</tr>
+<tr class="even">
+<td>飲み物</td>
+<td>1〜2</td>
+</tr>
+<tr class="odd">
+<td>学校の昼食</td>
+<td>3〜5</td>
+</tr>
+<tr class="even">
+<td>外食</td>
+<td>7〜15</td>
+</tr>
+<tr class="odd">
+<td>本</td>
+<td>8〜15</td>
+</tr>
+<tr class="even">
+<td>文房具</td>
+<td>1〜5</td>
+</tr>
+<tr class="odd">
+<td>映画・娯楽施設</td>
+<td>8〜15</td>
+</tr>
+<tr class="even">
+<td>近距離の公共交通</td>
+<td>1〜3</td>
+</tr>
+<tr class="odd">
+<td>子どもの月のお小遣い</td>
+<td>20〜40</td>
+</tr>
+<tr class="even">
+<td>単身向け住宅の月額家賃</td>
+<td>450〜750</td>
+</tr>
+</tbody>
+</table>
+<p>例：月30ベミのお小遣いから12ベミの本と2ベミのお菓子を買うと、残り16ベミ。価格とお小遣いは地域、品質、家庭、時期で異なる。給食費は実費と公的補助による負担額を区別して今後設計する。</p>
+<h2 id="5-所得と経済規模">5. 所得と経済規模</h2>
+<table>
+<thead>
+<tr class="header">
+<th>指標</th>
+<th style="text-align: right;">設計値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一人当たり年間GDP</td>
+<td style="text-align: right;">40,000ベミ</td>
+</tr>
+<tr class="even">
+<td>リル年間GDP（人口×一人当たりGDP）</td>
+<td style="text-align: right;">4,800億ベミ</td>
+</tr>
+<tr class="odd">
+<td>常勤職の月給の例（額面）</td>
+<td style="text-align: right;">2,500ベミ</td>
+</tr>
+<tr class="even">
+<td>同（控除後）</td>
+<td style="text-align: right;">2,050ベミ</td>
+</tr>
+</tbody>
+</table>
+<p>月給例は平均や中央値の確定値ではない。税率・社会保険料率や所得分布は未決。住民の体格や食性が地球人と異なるため、食料・衣料・住宅等の消費量と価格を単純に地球から換算しない。</p>
+<h2 id="6-更新方法">6. 更新方法</h2>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> worldbuilding/economy/build_report.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> worldbuilding/economy/build_report.py <span class="at">--check</span></span></code></pre></div>
+<p>原本は <code>parameters.json</code>
+と本生成スクリプト。人口合計、議席配分案、GDPと一人当たりGDPの整合性を検証する。人口動態・国別産業構造・金融政策・税率・物価変動の詳細は今後必要に応じて追加する。</p>
+</article></main></body></html>

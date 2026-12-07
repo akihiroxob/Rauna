@@ -23,6 +23,8 @@
 | [history/index.html](history/index.html) | 歴史の閲覧版 |
 | [history/governance.md](history/governance.md) | 政治制度・法律・行政 |
 | [history/governance.html](history/governance.html) | 政治制度の閲覧版 |
+| [economy/README.md](economy/README.md) | 人口・通貨・所得・物価の基準 |
+| [economy/index.html](economy/index.html) | 経済の閲覧版 |
 | [maps/world-atlas-01.png](maps/world-atlas-01.png) | 惑星の概念地図・魔素分布・国家・州 |
 | [sim/README.md](sim/README.md) | 再計算するための方法 |
 | sim/src/ | 実際に使用したC++ソース2本（変更していない） |
@@ -36,6 +38,8 @@
 図は概念図、二重衛星の安定性は限定的な数値検証結果であり、架空物理の実在や数十億年の安定は証明していない。
 
 ## 閲覧版 HTML
+
+人口・経済・通貨は [economy/index.html](economy/index.html) にまとめました。州別人口、議席の配分案、ベミの単位、日常の価格・所得の設計値を収録します。
 
 歴史の大年表は [history/index.html](history/index.html) で閲覧できます。農耕から共暦2460年の現代、リル連邦の成立、歴代7名の君主と現国王をまとめた作業版です。年表と君主一覧の編集原本は [history/history.json](history/history.json) です。[政治制度・法律・行政](history/governance.html) も追補しています。
 
@@ -73,6 +77,7 @@ python3 worldbuilding/scripts/build_atlas.py
 - geography/：地理・気候・エラ分布の設計案、地図レイヤーと簡易計算。
 - species/：知的種族の設定、機械可読台帳、閲覧版と再生成コード。
 - history/：歴史年表、連邦・王家の設定データ、MarkdownとHTMLの再生成コード。
+- economy/：人口・経済・通貨・物価の設定値と再生成コード。
 - maps/ と assets/：原地図および閲覧用イラスト（構想画）。
 - sim/src/、sim/results/：原コード・計算済みの一次資料。変更した場合は新たな実験の記録として管理し、元のログを消さない。
 - scripts/、site/：HTML生成コード・テンプレート・装飾・操作。
