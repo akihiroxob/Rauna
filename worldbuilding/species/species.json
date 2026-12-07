@@ -1,22 +1,169 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "recorded_date": "2026-12-07",
-  "status": "six major lineages agreed; traits and dimensions are design estimates",
-  "taxonomy": "Common ancestry is the adopted design; branch order and reproductive compatibility remain open.",
+  "status": "six major morphological lineages of one species and cross-lineage families agreed; dimensions and life-history estimates provisional",
+  "taxonomy": "One biological species with six major overlapping morphological lineages. Branch order remains open.",
   "earth_animal_names_are_analogies": true,
   "lineages": [
-    {"id": "forest_floor", "label_ja": "林床適応型", "analogue_ja": "キツネ系", "adult_height_cm": [80, 110], "ancestral_habitat_ja": "林床・低木"},
-    {"id": "canopy", "label_ja": "樹上適応型", "analogue_ja": "リス系", "adult_height_cm": [65, 90], "ancestral_habitat_ja": "樹冠・細い枝"},
-    {"id": "forest_vertical", "label_ja": "立体森林適応型", "analogue_ja": "ネコ系", "adult_height_cm": [75, 105], "ancestral_habitat_ja": "幹・太い枝・岩場・林床", "diet_design_ja": "肉食寄りの雑食"},
-    {"id": "grassland", "label_ja": "草原適応型", "analogue_ja": "ウサギ系", "adult_height_cm": [90, 120], "ancestral_habitat_ja": "草原"},
-    {"id": "riparian", "label_ja": "水辺適応型", "analogue_ja": "カワウソ系", "adult_height_cm": [80, 110], "ancestral_habitat_ja": "水辺"},
-    {"id": "subterranean", "label_ja": "地下適応型", "analogue_ja": "モグラ系", "adult_height_cm": [70, 100], "ancestral_habitat_ja": "地下"}
+    {
+      "id": "forest_floor",
+      "label_ja": "林床適応型",
+      "analogue_ja": "キツネ系",
+      "adult_height_cm": [
+        80,
+        110
+      ],
+      "ancestral_habitat_ja": "林床・低木"
+    },
+    {
+      "id": "canopy",
+      "label_ja": "樹上適応型",
+      "analogue_ja": "リス系",
+      "adult_height_cm": [
+        65,
+        90
+      ],
+      "ancestral_habitat_ja": "樹冠・細い枝"
+    },
+    {
+      "id": "forest_vertical",
+      "label_ja": "立体森林適応型",
+      "analogue_ja": "ネコ系",
+      "adult_height_cm": [
+        75,
+        105
+      ],
+      "ancestral_habitat_ja": "幹・太い枝・岩場・林床",
+      "diet_design_ja": "肉食寄りの雑食"
+    },
+    {
+      "id": "grassland",
+      "label_ja": "草原適応型",
+      "analogue_ja": "ウサギ系",
+      "adult_height_cm": [
+        90,
+        120
+      ],
+      "ancestral_habitat_ja": "草原"
+    },
+    {
+      "id": "riparian",
+      "label_ja": "水辺適応型",
+      "analogue_ja": "カワウソ系",
+      "adult_height_cm": [
+        80,
+        110
+      ],
+      "ancestral_habitat_ja": "水辺"
+    },
+    {
+      "id": "subterranean",
+      "label_ja": "地下適応型",
+      "analogue_ja": "モグラ系",
+      "adult_height_cm": [
+        70,
+        100
+      ],
+      "ancestral_habitat_ja": "地下"
+    }
   ],
-  "ela_typical_direct_metabolic_share_target": [0.05, 0.15],
-  "diet_predation": {"natural_predation": true, "between_modern_sapient_lineages": false},
+  "ela_typical_direct_metabolic_share_target": [
+    0.05,
+    0.15
+  ],
+  "diet_predation": {
+    "natural_predation": true,
+    "between_modern_sapient_lineages": false
+  },
   "biological_determinism_of_social_role": false,
   "local_lineage_names": null,
   "branch_order": null,
-  "reproductive_compatibility": null,
-  "life_span_years_provisional": [60, 70]
+  "reproductive_compatibility": {
+    "between_lineages": true,
+    "fertile_descendants_possible": true,
+    "individual_fertility_not_guaranteed": true
+  },
+  "life_span_years_provisional": [
+    60,
+    70
+  ],
+  "inheritance": {
+    "earthlike_genetics": true,
+    "mixed_traits_possible": true,
+    "trait_probabilities": null
+  },
+  "reproduction_design": {
+    "viviparous": true,
+    "lactation": true,
+    "typical_birth_count": 1,
+    "twins_possible": true,
+    "restricted_breeding_season": false,
+    "gestation_months_provisional": 8
+  },
+  "family_design": {
+    "cross_lineage_families": true,
+    "adoption": true,
+    "optional_supervised_dorm_age_approx": 12,
+    "dorm_living_required": false
+  },
+  "legal_adult_age_provisional": 18,
+  "age_stages_provisional": [
+    {
+      "id": "infancy",
+      "ages_years": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "childhood",
+      "ages_years": [
+        4,
+        11
+      ]
+    },
+    {
+      "id": "youth",
+      "ages_years": [
+        12,
+        17
+      ]
+    },
+    {
+      "id": "adulthood",
+      "ages_years": [
+        18,
+        44
+      ]
+    },
+    {
+      "id": "middle_age",
+      "ages_years": [
+        45,
+        59
+      ]
+    },
+    {
+      "id": "old_age",
+      "ages_years": [
+        60,
+        null
+      ]
+    }
+  ],
+  "population_distribution": {
+    "scope_of_six_lineages": "planetwide",
+    "geographic_isolation_major_factor": true,
+    "all_lineages_required_in_each_country": false,
+    "equal_proportions_assumed": false,
+    "modern_exchange_examples_ja": [
+      "留学",
+      "就労・研究",
+      "移民",
+      "国際結婚"
+    ],
+    "regional_lineage_proportions": null,
+    "migration_rates": null,
+    "lil_civic_rights_dependent_on_morphological_lineage": false
+  }
 }
