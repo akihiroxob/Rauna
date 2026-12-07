@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "working_canon",
+  "recorded_date": "2026-12-07",
+  "reference_year_common_era": 2460,
+  "calendar": {
+    "name_ja": "共暦",
+    "year_zero": false,
+    "origin_ja": "諸国の交易・契約・観測のための共通紀年法制定。リル建国年ではない。"
+  },
+  "regions": [
+    {"state_id": "F", "name_ja": "セラナ", "former_polity_ja": "森林王国", "feature_ja": "王家、農林業、学問。連邦王家の起源。"},
+    {"state_id": "M", "name_ja": "ゴラ", "former_polity_ja": "山岳諸侯連合", "feature_ja": "エラ資源、諸侯の自治。"},
+    {"state_id": "C", "name_ja": "ダルノル", "former_polity_ja": "自治都市連合", "feature_ja": "鉱業、加工技術、商人と職人の自治。"},
+    {"state_id": "W", "name_ja": "ウェダナ", "former_polity_ja": "河川都市国家群", "feature_ja": "水運、商業、金融、対外貿易。"}
+  ],
+  "events": [
+    {"start_year": -8000, "end_year": -8000, "approximate": true, "era_ja": "先史・古代", "scope_ja": "各地", "title_ja": "農耕革命", "summary_ja": "栽培・家畜化・定住が進み、食料の余剰が生まれる。"},
+    {"start_year": -3200, "end_year": -3200, "approximate": true, "era_ja": "先史・古代", "scope_ja": "各地", "title_ja": "文字と都市の成立", "summary_ja": "交易・税・倉庫の記録と行政が発達。初期の都市国家が成立する。"},
+    {"start_year": -1500, "end_year": -1500, "approximate": true, "era_ja": "先史・古代", "scope_ja": "各地", "title_ja": "古代王国の時代", "summary_ja": "土地・水利・エラ資源を管理する権力が集中し、貴族階級が発達する。"},
+    {"start_year": 1, "end_year": 1, "approximate": false, "era_ja": "共暦の時代", "scope_ja": "諸国間", "title_ja": "共通暦の制定", "summary_ja": "複数の国が交易・契約・天文観測に用いる紀年法を統一する。"},
+    {"start_year": 1050, "end_year": 1050, "approximate": true, "era_ja": "共暦の時代", "scope_ja": "セラナ", "title_ja": "セラナ王国の成立", "summary_ja": "森林地域の諸領邦がまとまる。のちの連邦王家につながる。"},
+    {"start_year": 1600, "end_year": 2000, "approximate": true, "era_ja": "学術・産業", "scope_ja": "諸地域", "title_ja": "学術革命", "summary_ja": "エラの測定と周波数・相互作用の研究を中心に、自然科学と工学が発展する。"},
+    {"start_year": 2070, "end_year": 2070, "approximate": true, "era_ja": "学術・産業", "scope_ja": "諸地域", "title_ja": "産業革命", "summary_ja": "エラ変換技術と機械工学の発達により、大量生産と鉄道相当の交通網が普及する。"},
+    {"start_year": 2160, "end_year": 2172, "approximate": true, "era_ja": "連邦への道", "scope_ja": "リルの前身諸地域", "title_ja": "資源・通商を巡る対立", "summary_ja": "エラ資源の利用権、通商税、水利権を巡る紛争と一部の武力衝突により、交易・生活が打撃を受ける。"},
+    {"start_year": 2172, "end_year": 2172, "approximate": true, "era_ja": "連邦への道", "scope_ja": "リルの前身諸地域", "title_ja": "通商・資源協定", "summary_ja": "停戦と利用権・交易の調整を進め、共同の協議機構が成長する。"},
+    {"start_year": 2240, "end_year": 2240, "approximate": true, "era_ja": "連邦への道", "scope_ja": "リルの前身諸地域", "title_ja": "社会改革運動", "summary_ja": "格差、労働条件、資源の独占に対する市民運動。自治と議会による統治を求める声が強まる。"},
+    {"start_year": 2280, "end_year": 2280, "approximate": false, "era_ja": "近現代", "scope_ja": "リル", "title_ja": "リル連邦成立・連邦憲法制定", "summary_ja": "四地域が統合し、王室を国家の象徴として残す連邦立憲君主制と州自治を採用する。"},
+    {"start_year": 2304, "end_year": 2304, "approximate": false, "era_ja": "近現代", "scope_ja": "リル", "title_ja": "普通選挙の実現", "summary_ja": "財産・家柄・性別・形態系統に基づく参政権制限を撤廃。成人市民の平等な参政権を確立する。"},
+    {"start_year": 2375, "end_year": 2375, "approximate": true, "era_ja": "近現代", "scope_ja": "諸地域", "title_ja": "情報革命", "summary_ja": "エラ通信による大規模な情報ネットワークが発達し、学術と生活の情報流通が変わる。"},
+    {"start_year": 2460, "end_year": 2460, "approximate": false, "era_ja": "近現代", "scope_ja": "リル・ラウナ", "title_ja": "現代", "summary_ja": "リルは議会制民主主義・法治・州自治を基盤とし、教育・医療・通信などが高度に発達した社会となる。他国の発展段階は一様ではない。"}
+  ],
+  "federation": {
+    "established_year": 2280,
+    "constitution_year": 2280,
+    "universal_suffrage_year": 2304,
+    "form_ja": "連邦立憲君主制・議会制民主主義",
+    "monarch_role_ja": "国家の象徴・儀礼。制定後は政治的実権を持たず、憲法に従う。",
+    "succession_ja": "性別・外見上の系統を問わない長子優先制を現代の制度案とする。",
+    "regional_autonomy": true
+  },
+  "monarchs": [
+    {"number": 1, "name": "Rauren", "name_ja": "ラウレン王", "start_year": 2280, "end_year": 2300, "era_event_ja": "連邦成立・憲法制定"},
+    {"number": 2, "name": "Mirea", "name_ja": "ミレア女王", "start_year": 2300, "end_year": 2333, "era_event_ja": "普通選挙の実現"},
+    {"number": 3, "name": "Talnel", "name_ja": "タルネル王", "start_year": 2333, "end_year": 2356, "era_event_ja": "公教育・社会保障の拡充"},
+    {"number": 4, "name": "Sario", "name_ja": "サリオ王", "start_year": 2356, "end_year": 2370, "era_event_ja": "交通網・国際交流の拡大"},
+    {"number": 5, "name": "Weruna", "name_ja": "ウェルナ女王", "start_year": 2370, "end_year": 2410, "era_event_ja": "情報革命・環境保護政策"},
+    {"number": 6, "name": "Norel", "name_ja": "ノレル王", "start_year": 2410, "end_year": 2433, "era_event_ja": "国際協調・科学技術の発展"},
+    {"number": 7, "name": "Leiru", "name_ja": "レイル王", "start_year": 2433, "end_year": null, "era_event_ja": "現代のリル"}
+  ],
+  "current_monarch": {
+    "number": 7,
+    "birth_year": 2407,
+    "appearance_ja": "立体森林適応型（ネコ系）に近い",
+    "height_cm": 96,
+    "fur_ja": "灰褐色、口元に白い毛",
+    "hobbies_ja": ["天体観測", "読書"],
+    "family_ja": "王妃と二人の子ども",
+    "duties_ja": "外交儀礼、文化行事、式典、被災地訪問など"
+  },
+  "open_questions_ja": [
+    "共暦元年の条約名と締結日、現在の年月日との対応",
+    "個々の国・地域における農耕、学術、産業の発展時期と詳細史",
+    "資源・通商を巡る対立の名称・原因・経緯・和平条件（年次は新規暫定案）",
+    "連邦成立以前のセラナ王家・各諸侯、連邦君主の具体的な系譜、生没年・即位日・退位理由、王家の名称と婚姻史",
+    "国王の権限の法的細目、選挙法、連邦と州の具体的な権限配分"
+  ]
+}

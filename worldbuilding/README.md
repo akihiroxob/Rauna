@@ -19,6 +19,8 @@
 | [geography/index.html](geography/index.html) | 地図レイヤー・昼長・地域エラ流束 |
 | [species/README.md](species/README.md) | 知的種族の六系統・共通祖先・身体設計 |
 | [species/index.html](species/index.html) | 知的種族の閲覧版と身長の目安 |
+| [history/README.md](history/README.md) | 歴史の大年表・連邦成立・歴代君主（作業版） |
+| [history/index.html](history/index.html) | 歴史の閲覧版 |
 | [maps/world-atlas-01.png](maps/world-atlas-01.png) | 惑星の概念地図・魔素分布・国家・州 |
 | [sim/README.md](sim/README.md) | 再計算するための方法 |
 | sim/src/ | 実際に使用したC++ソース2本（変更していない） |
@@ -32,6 +34,8 @@
 図は概念図、二重衛星の安定性は限定的な数値検証結果であり、架空物理の実在や数十億年の安定は証明していない。
 
 ## 閲覧版 HTML
+
+歴史の大年表は [history/index.html](history/index.html) で閲覧できます。農耕から共暦2460年の現代、リル連邦の成立、歴代7名の君主と現国王をまとめた作業版です。年表と君主一覧の編集原本は [history/history.json](history/history.json) です。
 
 知的種族は [species/index.html](species/index.html) で閲覧できます。共通祖先と六つの主要系統（ネコに似た立体森林適応型を含む）の採用、身体設計案と未決事項を記録しました。
 
@@ -66,6 +70,7 @@ python3 worldbuilding/scripts/build_atlas.py
 - calendar/：天文・暦の追補、週制度、暫定暦法、計算結果と閲覧版。
 - geography/：地理・気候・エラ分布の設計案、地図レイヤーと簡易計算。
 - species/：知的種族の設定、機械可読台帳、閲覧版と再生成コード。
+- history/：歴史年表、連邦・王家の設定データ、MarkdownとHTMLの再生成コード。
 - maps/ と assets/：原地図および閲覧用イラスト（構想画）。
 - sim/src/、sim/results/：原コード・計算済みの一次資料。変更した場合は新たな実験の記録として管理し、元のログを消さない。
 - scripts/、site/：HTML生成コード・テンプレート・装飾・操作。
