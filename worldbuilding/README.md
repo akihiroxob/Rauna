@@ -25,6 +25,8 @@
 | [history/governance.html](history/governance.html) | 政治制度の閲覧版 |
 | [economy/README.md](economy/README.md) | 人口・通貨・所得・物価の基準 |
 | [economy/index.html](economy/index.html) | 経済の閲覧版 |
+| [ミルナとノラセラの暮らし](daily-life/README.md) | 人物、家庭、学校、コンパクトでの交流 |
+| [リル連邦の交通とエラ動力](transport/README.md) | 都市間交通、エネルギー供給、車両・船舶・航空機の設計案 |
 | [maps/world-atlas-01.png](maps/world-atlas-01.png) | 惑星の概念地図・魔素分布・国家・州 |
 | [sim/README.md](sim/README.md) | 再計算するための方法 |
 | sim/src/ | 実際に使用したC++ソース2本（変更していない） |

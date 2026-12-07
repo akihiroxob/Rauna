@@ -189,6 +189,16 @@ def file_link(path: Path, label: str, description: str, mime=None) -> str:
 
 def build() -> None:
     if not shutil.which("pandoc"): raise SystemExit("pandoc is required to regenerate the reading edition.")
+    for folder in ("daily-life", "transport"):
+        source = ROOT / folder / "README.md"
+        title = source.read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
+        body = convert(source.read_text(encoding="utf-8"), folder)
+        page = f'''<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title><link rel="stylesheet" href="../site/style.css">
+<main class="main"><nav><a href="../index.html">ラウナ設定資料集</a> ／ <a href="README.md">編集原本</a></nav>
+{body}</main></html>'''
+        (source.parent / "index.html").write_text(page, encoding="utf-8")
     w_intro,w_ch=chapters(WORLD);s_intro,s_ch=chapters(SCIENCE)
     hero=data_uri(ROOT/"assets/forest-state.webp")
     room=data_uri(ROOT/"assets/student-room.webp")
