@@ -1,0 +1,103 @@
+use minifb::{Key, KeyRepeat, Window, WindowOptions};
+use rauna_renderer::{AlignedAsset, HEIGHT, Renderer, WIDTH};
+use std::time::Instant;
+
+const FOX_BYTES: &[u8; include_bytes!("../../assets/Fox.a3d").len()] =
+    include_bytes!("../../assets/Fox.a3d");
+static FOX: AlignedAsset<{ FOX_BYTES.len() }> = AlignedAsset(*FOX_BYTES);
+
+fn rgb565_to_rgb888(pixel: u16) -> u32 {
+    let r = u32::from((pixel >> 11) & 0x1f) * 255 / 31;
+    let g = u32::from((pixel >> 5) & 0x3f) * 255 / 63;
+    let b = u32::from(pixel & 0x1f) * 255 / 31;
+    (r << 16) | (g << 8) | b
+}
+
+fn within_display(x: usize, y: usize) -> bool {
+    let dx = 2 * x as i32 + 1 - WIDTH as i32;
+    let dy = 2 * y as i32 + 1 - HEIGHT as i32;
+    let diameter = WIDTH.min(HEIGHT) as i32;
+    dx * dx + dy * dy <= diameter * diameter
+}
+
+fn draw_frame(renderer: &mut Renderer, screen: &mut [u32], dt_ms: f32) -> Result<(), &'static str> {
+    renderer.render(dt_ms, |y, rows, pixels| {
+        let tile = &mut screen[y * WIDTH..(y + rows) * WIDTH];
+        for (index, (dst, &src)) in tile.iter_mut().zip(pixels).enumerate() {
+            let x = index % WIDTH;
+            let y = y + index / WIDTH;
+            *dst = if within_display(x, y) {
+                rgb565_to_rgb888(src)
+            } else {
+                0
+            };
+        }
+    })
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut renderer = Renderer::new(&FOX.0)?;
+    let mut window = Window::new("Rauna Simulator", WIDTH, HEIGHT, WindowOptions::default())?;
+    window.set_target_fps(30);
+
+    let mut screen = vec![0; WIDTH * HEIGHT];
+    let mut previous_time = Instant::now();
+    while window.is_open() && !window.is_key_down(Key::Escape) {
+        let now = Instant::now();
+        let dt_ms = (now - previous_time).as_secs_f32() * 1000.0;
+        previous_time = now;
+
+        for (index, key) in [Key::Key1, Key::Key2, Key::Key3].into_iter().enumerate() {
+            if window.is_key_pressed(key, KeyRepeat::No) {
+                renderer.select_clip(index as u32);
+            }
+        }
+
+        let angle = dt_ms * 0.002;
+        let yaw =
+            i32::from(window.is_key_down(Key::Right)) - i32::from(window.is_key_down(Key::Left));
+        let pitch =
+            i32::from(window.is_key_down(Key::Up)) - i32::from(window.is_key_down(Key::Down));
+        if yaw != 0 || pitch != 0 {
+            renderer.orbit(yaw as f32 * angle, pitch as f32 * angle);
+        }
+
+        draw_frame(&mut renderer, &mut screen, dt_ms)?;
+        window.update_with_buffer(&screen, WIDTH, HEIGHT)?;
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fox_renders_and_animates_in_the_circular_display() {
+        let mut renderer = Renderer::new(&FOX.0).unwrap();
+        assert!(renderer.select_clip(0));
+        let mut screen = vec![u32::MAX; WIDTH * HEIGHT];
+
+        draw_frame(&mut renderer, &mut screen, 0.0).unwrap();
+        assert!(!screen.contains(&u32::MAX));
+        assert!(screen.iter().any(|&pixel| pixel != 0));
+        for (index, &pixel) in screen.iter().enumerate() {
+            if !within_display(index % WIDTH, index / WIDTH) {
+                assert_eq!(pixel, 0);
+            }
+        }
+
+        let first_frame = screen.clone();
+        for _ in 0..15 {
+            draw_frame(&mut renderer, &mut screen, 33.0).unwrap();
+        }
+        assert_ne!(screen, first_frame);
+    }
+
+    #[test]
+    fn rgb565_preserves_primary_colors() {
+        assert_eq!(rgb565_to_rgb888(0xf800), 0xff0000);
+        assert_eq!(rgb565_to_rgb888(0x07e0), 0x00ff00);
+        assert_eq!(rgb565_to_rgb888(0x001f), 0x0000ff);
+    }
+}
