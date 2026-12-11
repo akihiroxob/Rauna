@@ -1,4 +1,4 @@
-use crate::wifi_keyboard::Mode;
+use crate::wifi_keyboard::{Mode, PressedKey};
 
 pub const PAGE_SIZE: usize = 4;
 const MAX_NETWORKS: usize = 32;
@@ -100,6 +100,7 @@ pub struct WifiView {
     pub shown_password: String,
     pub revealed: bool,
     pub can_connect: bool,
+    pub pressed_key: Option<PressedKey>,
 }
 
 impl WifiView {
@@ -136,6 +137,7 @@ pub struct Wifi {
     mode: Mode,
     password: String,
     revealed: bool,
+    pressed_key: Option<PressedKey>,
 }
 
 impl Default for Wifi {
@@ -159,6 +161,7 @@ impl Wifi {
             mode: Mode::Lower,
             password: String::new(),
             revealed: false,
+            pressed_key: None,
         }
     }
 
@@ -192,9 +195,17 @@ impl Wifi {
             mode: self.mode,
             shown_password: shown,
             revealed: self.revealed,
+            pressed_key: self.pressed_key,
             can_connect: self.selected.as_ref().is_some_and(|network| {
                 Credentials::valid_password(network.security, &self.password)
             }),
+        }
+    }
+
+    pub(crate) fn set_pressed_key(&mut self, key: Option<PressedKey>) {
+        if self.pressed_key != key {
+            self.pressed_key = key;
+            self.changed();
         }
     }
 

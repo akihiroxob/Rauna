@@ -1,13 +1,14 @@
 use crate::levels::{Level, Levels, SLIDER_END, SLIDER_START};
 
 use crate::wifi::{Credentials, Setup, Wifi};
-use crate::wifi_keyboard::{self, Mode};
+use crate::wifi_keyboard::{self, Mode, PressedKey};
 
 pub const DISPLAY_SIZE: i32 = 466;
 const EDGE_WIDTH: i32 = 56;
 const EDGE_HALF_SPAN: i32 = 104;
 const SWIPE_DISTANCE: u32 = 80;
 const TAP_RADIUS_SQUARED: i32 = 12 * 12;
+const DELETE_TAP_RADIUS_SQUARED: i32 = 26 * 26;
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub enum Screen {
@@ -65,18 +66,18 @@ pub struct Navigation {
 
 struct Gesture {
     start: Point,
-    may_be_tap: bool,
+    furthest_distance_squared: i32,
 }
 
 impl Gesture {
     fn moved_to(&mut self, point: Point) {
         if !point.inside_display() {
-            self.may_be_tap = false;
+            self.furthest_distance_squared = i32::MAX;
             return;
         }
         let dx = point.x - self.start.x;
         let dy = point.y - self.start.y;
-        self.may_be_tap &= dx * dx + dy * dy <= TAP_RADIUS_SQUARED;
+        self.furthest_distance_squared = self.furthest_distance_squared.max(dx * dx + dy * dy);
     }
 }
 
@@ -134,8 +135,15 @@ impl Navigation {
                 }
                 self.gesture = start.inside_display().then_some(Gesture {
                     start,
-                    may_be_tap: true,
+                    furthest_distance_squared: 0,
                 });
+                if self.gesture.is_some()
+                    && self.screen == Screen::WifiSetup
+                    && self.wifi.setup() == Setup::Password
+                {
+                    self.wifi
+                        .set_pressed_key(wifi_keyboard::pressed_key(self.wifi.mode(), start));
+                }
             }
             PointerEvent::Move(point) => {
                 if let Some(level) = self.slider {
@@ -145,6 +153,7 @@ impl Navigation {
                 }
             }
             PointerEvent::Up(end) => {
+                self.wifi.set_pressed_key(None);
                 if let Some(level) = self.slider.take() {
                     self.levels.set_from_x(level, end.x);
                     self.committed_levels = self.levels;
@@ -153,12 +162,12 @@ impl Navigation {
                         return;
                     }
                     gesture.moved_to(end);
-                    if self.handle_wifi_gesture(gesture.start, end, gesture.may_be_tap) {
+                    let is_tap = gesture.furthest_distance_squared <= TAP_RADIUS_SQUARED;
+                    if self.handle_wifi_gesture(&gesture, end, is_tap) {
                         return;
                     }
                     let next = swipe(self.screen, gesture.start, end).or_else(|| {
-                        gesture
-                            .may_be_tap
+                        is_tap
                             .then(|| tap(self.screen, gesture.start, end))
                             .flatten()
                     });
@@ -171,7 +180,8 @@ impl Navigation {
         }
     }
 
-    fn handle_wifi_gesture(&mut self, start: Point, end: Point, tap: bool) -> bool {
+    fn handle_wifi_gesture(&mut self, gesture: &Gesture, end: Point, tap: bool) -> bool {
+        let start = gesture.start;
         let hits = |x: std::ops::Range<i32>, y: std::ops::Range<i32>| {
             [start, end]
                 .iter()
@@ -230,8 +240,13 @@ impl Navigation {
                     Setup::Password if tap && hits(330..377, 120..160) => {
                         self.wifi.toggle_visibility()
                     }
-                    Setup::Password if tap && hits(386..436, 207..260) => {
-                        self.wifi.delete_character()
+                    Setup::Password
+                        if wifi_keyboard::pressed_key(self.wifi.mode(), start)
+                            == Some(PressedKey::Delete) =>
+                    {
+                        if gesture.furthest_distance_squared <= DELETE_TAP_RADIUS_SQUARED {
+                            self.wifi.delete_character();
+                        }
                     }
                     Setup::Password | Setup::Failed if tap && hits(125..341, 372..418) => {
                         if self.wifi.setup() == Setup::Failed {
@@ -262,6 +277,7 @@ impl Navigation {
 
     fn cancel_pointer(&mut self) {
         self.gesture = None;
+        self.wifi.set_pressed_key(None);
         if self.slider.take().is_some() {
             self.levels = self.committed_levels;
         }
@@ -361,6 +377,38 @@ fn setting_at(point: Point) -> Option<Setting> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn password_delete_accepts_edge_drift_without_stealing_neighboring_keys() {
+        let mut nav = Navigation {
+            screen: Screen::WifiSetup,
+            ..Navigation::default()
+        };
+        nav.wifi.type_character('a');
+        nav.wifi.type_character('b');
+
+        nav.handle(PointerEvent::Down(Point { x: 377, y: 201 }));
+        assert!(nav.wifi.view().pressed_key == Some(PressedKey::Delete));
+        assert_eq!(nav.wifi.view().shown_password, "**");
+        nav.handle(PointerEvent::Up(Point { x: 365, y: 214 }));
+        assert!(nav.wifi.view().pressed_key.is_none());
+        assert_eq!(nav.wifi.view().shown_password, "*");
+        gesture(&mut nav, (420, 235), (440, 235));
+        assert!(nav.wifi.view().shown_password.is_empty());
+
+        gesture(&mut nav, (367, 228), (377, 232));
+        assert_eq!(nav.wifi.view().shown_password, "*");
+        nav.handle(PointerEvent::Down(Point { x: 412, y: 233 }));
+        nav.handle(PointerEvent::Move(Point { x: 345, y: 233 }));
+        nav.handle(PointerEvent::Up(Point { x: 412, y: 233 }));
+        assert_eq!(nav.wifi.view().shown_password, "*");
+
+        nav.handle(PointerEvent::Down(Point { x: 137, y: 226 }));
+        assert!(nav.wifi.view().pressed_key == Some(PressedKey::Character(0)));
+        nav.handle(PointerEvent::Cancel);
+        assert!(nav.wifi.view().pressed_key.is_none());
+        assert_eq!(nav.wifi.view().shown_password, "*");
+    }
 
     fn gesture(nav: &mut Navigation, start: (i32, i32), end: (i32, i32)) {
         nav.handle(PointerEvent::Down(Point {

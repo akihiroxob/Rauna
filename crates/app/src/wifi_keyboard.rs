@@ -34,6 +34,20 @@ impl Mode {
     }
 }
 
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub enum PressedKey {
+    Character(usize),
+    Delete,
+}
+
+pub(crate) fn pressed_key(mode: Mode, point: Point) -> Option<PressedKey> {
+    if (374..454).contains(&point.x) && (190..276).contains(&point.y) {
+        Some(PressedKey::Delete)
+    } else {
+        key_at(mode, point).map(PressedKey::Character)
+    }
+}
+
 fn key_at(mode: Mode, point: Point) -> Option<usize> {
     // The round screen leaves room beside the connect button to catch a
     // numeric flick started just outside the bottom-right key.

@@ -3,6 +3,7 @@ use miniz_oxide::inflate::decompress_to_vec_zlib_with_limit;
 use crate::levels::{Level, Levels, STEP};
 use crate::ui::{DISPLAY_SIZE, Screen, Setting};
 use crate::wifi::{Scan, Security, Setup, WifiView};
+use crate::wifi_keyboard::PressedKey;
 
 const ROW_BYTES: usize = DISPLAY_SIZE as usize * 2;
 const FRAME_BYTES: usize = ROW_BYTES * DISPLAY_SIZE as usize;
@@ -113,6 +114,9 @@ pub fn decode(screen: Screen, levels: Levels, wifi: &WifiView) -> Result<Vec<u8>
                 for (index, characters) in wifi.mode.keys().into_iter().enumerate() {
                     let x = 96 + index % 3 * 94;
                     let y = 203 + index / 3 * 54;
+                    if wifi.pressed_key == Some(PressedKey::Character(index)) {
+                        key_outline(&mut rgb565, x + 3, y + 3, 80, 44);
+                    }
                     if characters == " " {
                         draw_network_text(&mut rgb565, x + 13, y + 14, "Space");
                     } else {
@@ -126,6 +130,9 @@ pub fn decode(screen: Screen, levels: Levels, wifi: &WifiView) -> Result<Vec<u8>
                             );
                         }
                     }
+                }
+                if wifi.pressed_key == Some(PressedKey::Delete) {
+                    key_outline(&mut rgb565, 378, 201, 60, 64);
                 }
             }
         }
@@ -195,6 +202,13 @@ fn draw_lock(frame: &mut [u8], x: usize, y: usize) {
     rectangle(frame, x + 2, y + 2, 2, 4);
     rectangle(frame, x + 7, y + 2, 2, 4);
     rectangle(frame, x, y + 6, 11, 8);
+}
+
+fn key_outline(frame: &mut [u8], x: usize, y: usize, w: usize, h: usize) {
+    rectangle(frame, x + 4, y, w - 8, 3);
+    rectangle(frame, x + 4, y + h - 3, w - 8, 3);
+    rectangle(frame, x, y + 4, 3, h - 8);
+    rectangle(frame, x + w - 3, y + 4, 3, h - 8);
 }
 
 fn rectangle(frame: &mut [u8], x: usize, y: usize, w: usize, h: usize) {

@@ -266,9 +266,9 @@ for ready in [false, true] {
     </g>
     \(modeTabs)
     \(keyBoxes)
-    <rect x="386" y="207" width="50" height="53" rx="12" fill="#3b5547"/>
-    <path d="M397 233 l8 -7 h17 v14 h-17z m11 -4 l7 8 m0 -8 l-7 8"
-          fill="none" stroke="#eddfb9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="374" y="197" width="68" height="72" rx="13" fill="#3b5547" stroke="#baa77e" stroke-opacity=".6"/>
+    <path d="M387 233 l11 -11 h25 v22 h-25z m16 -16 l11 10 m0 -10 l-11 10"
+          fill="none" stroke="#eddfb9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="125" y="372" width="216" height="46" rx="12" fill="\(ready ? "#c8b58a" : "#3b5547")"/>
     <text x="233" y="402" text-anchor="middle" font-size="18" fill="\(ready ? "#192e25" : "#a5c4b0")">接続する</text>
     """
