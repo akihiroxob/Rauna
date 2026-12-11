@@ -84,17 +84,17 @@ pub fn decode(screen: Screen, levels: Levels, wifi: &WifiView) -> Result<Vec<u8>
             let (page, total, networks) = wifi.page();
             for (index, network) in networks.iter().enumerate() {
                 let y = 128 + index * 48;
-                draw_network_text(&mut rgb565, 101, y, &truncate(&network.name, 20));
+                draw_text(&mut rgb565, 101, y, &truncate(&network.name, 20));
                 if wifi.connected.as_ref() == Some(network) {
-                    draw_network_text(&mut rgb565, 352, y, "+");
+                    draw_text(&mut rgb565, 352, y, "+");
                 } else if wifi.saved.as_ref() == Some(network) {
-                    draw_network_text(&mut rgb565, 352, y, "*");
+                    draw_text(&mut rgb565, 352, y, "*");
                 } else if network.security != Security::Open {
                     draw_lock(&mut rgb565, 352, y + 4);
                 }
             }
             if total > 1 {
-                draw_network_text(&mut rgb565, 215, 319, &format!("{}/{total}", page + 1));
+                draw_text(&mut rgb565, 215, 319, &format!("{}/{total}", page + 1));
             }
         }
         Screen::WifiSetup => {
@@ -104,9 +104,9 @@ pub fn decode(screen: Screen, levels: Levels, wifi: &WifiView) -> Result<Vec<u8>
             if wifi.setup == Setup::Password {
                 let length = wifi.shown_password.len();
                 let text = &wifi.shown_password[length.saturating_sub(15)..];
-                draw_network_text(&mut rgb565, 101, 129, text);
+                draw_text(&mut rgb565, 101, 129, text);
                 if length > 0 {
-                    draw_network_text(&mut rgb565, 296, 129, &length.to_string());
+                    draw_text(&mut rgb565, 296, 129, &length.to_string());
                 }
                 let tab = 106 + wifi.mode.tab() * 67;
                 rectangle(&mut rgb565, tab, 192, 53, 2);
@@ -122,11 +122,11 @@ pub fn decode(screen: Screen, levels: Levels, wifi: &WifiView) -> Result<Vec<u8>
                         key_outline(&mut rgb565, x + 3, y + 3, 80, 44);
                     }
                     if characters == " " {
-                        draw_network_text(&mut rgb565, x + 13, y + 14, "Space");
+                        draw_text(&mut rgb565, x + 13, y + 14, "Space");
                     } else {
                         let offsets = [(37, 14), (12, 14), (37, -2), (62, 14), (37, 30)];
                         for (character, (dx, dy)) in characters.chars().zip(offsets) {
-                            draw_network_text(
+                            draw_text(
                                 &mut rgb565,
                                 x + dx,
                                 (y as i32 + dy) as usize,
@@ -159,7 +159,7 @@ fn decode_background(source: &[u8]) -> Result<Vec<u8>, &'static str> {
     Ok(rgb565)
 }
 
-fn draw_network_text(frame: &mut [u8], start_x: usize, start_y: usize, text: &str) {
+pub(crate) fn draw_text(frame: &mut [u8], start_x: usize, start_y: usize, text: &str) {
     const GLYPHS: &[u8; 95 * 12 * 22] = include_bytes!("../../../assets/ui/ssid-glyphs.bin");
     for (column, character) in text.chars().enumerate() {
         let code = if (' '..='~').contains(&character) {
@@ -206,7 +206,7 @@ fn truncate(text: &str, max: usize) -> String {
 }
 
 pub(crate) fn centered(frame: &mut [u8], y: usize, text: &str) {
-    draw_network_text(
+    draw_text(
         frame,
         (DISPLAY_SIZE as usize - text.chars().count() * 12) / 2,
         y,

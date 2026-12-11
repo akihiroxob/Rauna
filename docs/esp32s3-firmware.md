@@ -46,7 +46,9 @@ Fox の画面で上端から下へスワイプすると時計、下端から上�
 
 ## 時計を見る
 
-Fox の画面の上端から下へスワイプすると、日本時刻・日付・曜日と Wi-Fi の状態が表示される。実機は IPv4 アドレスを取得したあと、`0.pool.ntp.org` と SNTP で時刻を同期する。起動後、最初の同期までは `--:--` と表示する。一度同期すれば、その起動中は Wi-Fi をオフにしても時計は進む。同期の確認にはシリアルログの `Clock synchronized via SNTP` を使う。ラウナの時刻は暦の起点が決まってから表示する。[Espressif のシステム時刻の資料](https://docs.espressif.com/projects/esp-idf/en/v5.5.3/esp32s3/api-reference/system/system_time.html)
+Fox の画面の上端から下へスワイプすると、ラウナと日本の時刻・日付・曜日、Wi-Fi の状態が表示される。両方の年は日本時間の1月1日 00:00に切り替わる。[ラウナ暦の換算](architecture.md#ラウナ暦の換算)
+
+実機は IPv4 アドレスを取得したあと、`0.pool.ntp.org` と SNTP で時刻を同期する。起動後、最初の同期までは `--:--` と表示する。一度同期すれば、その起動中は Wi-Fi をオフにしても時計は進む。同期の確認にはシリアルログの `Clock synchronized via SNTP` を使う。[Espressif のシステム時刻の資料](https://docs.espressif.com/projects/esp-idf/en/v5.5.3/esp32s3/api-reference/system/system_time.html)
 
 ## 実機での確認
 

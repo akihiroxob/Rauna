@@ -1,8 +1,8 @@
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use chrono::{DateTime, Datelike, FixedOffset, Timelike};
+use chrono::{DateTime, Datelike, FixedOffset, NaiveDate, Timelike};
 
-use crate::preview::{centered, draw_mask};
+use crate::preview::{centered, draw_mask, draw_text};
 use crate::ui::DISPLAY_SIZE;
 use crate::wifi::Wifi;
 
@@ -14,6 +14,38 @@ const DIGITS: &[u8; 12 * DIGIT_WIDTH * DIGIT_HEIGHT] =
     include_bytes!("../../../assets/ui/clock-digits.bin");
 const WEEKDAYS: &[u8; 7 * WEEKDAY_WIDTH * WEEKDAY_HEIGHT] =
     include_bytes!("../../../assets/ui/clock-weekdays.bin");
+const YEAR_END_LABELS: &[u8; 2 * WEEKDAY_WIDTH * WEEKDAY_HEIGHT] =
+    include_bytes!("../../../assets/ui/clock-year-end.bin");
+
+const JAPAN_ANCHOR_YEAR: i32 = 2026;
+const RAUNA_ANCHOR_YEAR: i32 = 2460;
+const DAYS_PER_MONTH: u32 = 30;
+const DAYS_IN_MONTHS: u32 = 12 * DAYS_PER_MONTH;
+const RAUNA_WEEKDAYS: [&str; 7] = ["Hor", "Mak", "Mir", "Ser", "Tow", "Low", "Lop"];
+
+#[derive(Debug, PartialEq, Eq)]
+enum RaunaDay {
+    Month { month: u32, day: u32 },
+    YearEnd(u32),
+    ExtraDay,
+}
+
+fn rauna_date(japan: NaiveDate) -> (i32, RaunaDay) {
+    let year = RAUNA_ANCHOR_YEAR + (japan.year() - JAPAN_ANCHOR_YEAR);
+    let offset = japan.ordinal0();
+    let leap = u32::from(japan.leap_year());
+    let day = if offset < DAYS_IN_MONTHS {
+        RaunaDay::Month {
+            month: offset / DAYS_PER_MONTH + 1,
+            day: offset % DAYS_PER_MONTH + 1,
+        }
+    } else if offset == DAYS_IN_MONTHS && leap == 1 {
+        RaunaDay::ExtraDay
+    } else {
+        RaunaDay::YearEnd(offset - DAYS_IN_MONTHS + 1 - leap)
+    };
+    (year, day)
+}
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub struct Face {
@@ -59,14 +91,31 @@ impl Face {
                 b'-' => 11,
                 digit => usize::from(digit - b'0'),
             };
-            draw_mask::<DIGIT_WIDTH>(
-                frame,
-                x + column * DIGIT_WIDTH,
-                274,
-                &DIGITS[index * digit_size..(index + 1) * digit_size],
-            );
+            let mask = &DIGITS[index * digit_size..(index + 1) * digit_size];
+            for y in [98, 274] {
+                draw_mask::<DIGIT_WIDTH>(frame, x + column * DIGIT_WIDTH, y, mask);
+            }
         }
         if let Some(date) = local {
+            let weekday = date.weekday().num_days_from_monday() as usize;
+            let (year, day) = rauna_date(date.date_naive());
+            let size = WEEKDAY_WIDTH * WEEKDAY_HEIGHT;
+            match day {
+                RaunaDay::Month { month, day } => {
+                    centered(frame, 167, &format!("{year:04} / {month:02} / {day:02}"));
+                }
+                RaunaDay::YearEnd(day) => {
+                    draw_text(frame, 159, 167, &format!("{year:04}"));
+                    draw_mask::<WEEKDAY_WIDTH>(frame, 207, 167, &YEAR_END_LABELS[..size]);
+                    draw_text(frame, 271, 167, &format!("{day}"));
+                }
+                RaunaDay::ExtraDay => {
+                    draw_text(frame, 177, 167, &format!("{year:04}"));
+                    draw_mask::<WEEKDAY_WIDTH>(frame, 225, 167, &YEAR_END_LABELS[size..]);
+                }
+            }
+            centered(frame, 193, RAUNA_WEEKDAYS[weekday]);
+
             centered(
                 frame,
                 344,
@@ -77,8 +126,6 @@ impl Face {
                     date.day()
                 ),
             );
-            let weekday = date.weekday().num_days_from_monday() as usize;
-            let size = WEEKDAY_WIDTH * WEEKDAY_HEIGHT;
             draw_mask::<WEEKDAY_WIDTH>(
                 frame,
                 (DISPLAY_SIZE as usize - WEEKDAY_WIDTH) / 2,
@@ -123,5 +170,43 @@ mod tests {
         );
         assert_eq!((after.month(), after.day()), (3, 1));
         assert!(Face::new(None, &wifi).japan_time().is_none());
+    }
+
+    #[test]
+    fn both_years_roll_over_at_jst_new_year() {
+        let wifi = Wifi::default();
+        let utc = DateTime::parse_from_rfc3339("2026-12-31T14:59:59Z").unwrap();
+        let instant = UNIX_EPOCH + Duration::from_secs(utc.timestamp() as u64);
+        let before = Face::new(Some(instant), &wifi).japan_time().unwrap();
+        let after = Face::new(Some(instant + Duration::from_secs(1)), &wifi)
+            .japan_time()
+            .unwrap();
+        assert_eq!(
+            rauna_date(before.date_naive()),
+            (2460, RaunaDay::YearEnd(5))
+        );
+        assert_eq!(
+            rauna_date(after.date_naive()),
+            (2461, RaunaDay::Month { month: 1, day: 1 })
+        );
+        assert_eq!((after.year(), after.hour(), after.minute()), (2027, 0, 0));
+        assert_eq!(before.weekday().succ(), after.weekday());
+    }
+
+    #[test]
+    fn end_of_year_uses_the_japan_year_length() {
+        let date = |year, day| rauna_date(NaiveDate::from_ymd_opt(year, 12, day).unwrap());
+        assert_eq!(
+            date(2026, 26),
+            (2460, RaunaDay::Month { month: 12, day: 30 })
+        );
+        assert_eq!(date(2026, 27), (2460, RaunaDay::YearEnd(1)));
+        assert_eq!(
+            date(2028, 25),
+            (2462, RaunaDay::Month { month: 12, day: 30 })
+        );
+        assert_eq!(date(2028, 26), (2462, RaunaDay::ExtraDay));
+        assert_eq!(date(2028, 27), (2462, RaunaDay::YearEnd(1)));
+        assert_eq!(date(2028, 31), (2462, RaunaDay::YearEnd(5)));
     }
 }

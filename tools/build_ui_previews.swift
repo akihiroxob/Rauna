@@ -107,8 +107,6 @@ try writePreview("clock", svg: """
 \(frame)
 <g font-family="sans-serif" text-anchor="middle">
     <text x="233" y="84" font-size="17" letter-spacing="3" fill="#b7cbb9">LIL</text>
-    <text x="233" y="151" font-size="60" fill="#eddfb9">--:--</text>
-    <text x="233" y="192" font-size="15" fill="#a5c4b0">暦の起点未設定</text>
     <path d="M69 238 H219 M247 238 H397" fill="none" stroke="#b6a67c" stroke-width=".8"/>
     <path d="M233 233 L238 238 L233 243 L228 238Z" fill="#ceba8b"/>
     <text x="233" y="266" font-size="14" letter-spacing="3" fill="#aebfb5">JAPAN</text>
@@ -275,6 +273,8 @@ try writeMasks("clock-digits", labels: Array("0123456789:-").map(String.init),
                cellWidth: 40, cellHeight: 64, columns: 10, font: "Menlo", fontSize: 62, baseline: 54)
 try writeMasks("clock-weekdays", labels: Array("月火水木金土日").map { "\($0)曜日" },
                cellWidth: 64, cellHeight: 24, columns: 7, font: "sans-serif", fontSize: 15, baseline: 17)
+try writeMasks("clock-year-end", labels: ["年渡り", "余白の日"],
+               cellWidth: 64, cellHeight: 24, columns: 2, font: "sans-serif", fontSize: 15, baseline: 17)
 
 let keyBoxes = (0..<9).map { index in
     let x = 96 + index % 3 * 94
