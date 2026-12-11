@@ -1,3 +1,4 @@
+mod battery;
 mod display;
 mod settings;
 mod touch;
@@ -72,7 +73,21 @@ fn main() {
             false
         }
     };
-    match touch::start(peripherals.i2c0, peripherals.pins, Arc::clone(&navigation)) {
+    let pins = peripherals.pins;
+    let mut battery = match battery::Battery::new(peripherals.adc1, pins.gpio4) {
+        Ok(battery) => Some(battery),
+        Err(error) => {
+            println!("Battery monitor setup failed: {error}");
+            None
+        }
+    };
+    match touch::start(
+        peripherals.i2c0,
+        pins.gpio7,
+        pins.gpio47,
+        pins.gpio48,
+        Arc::clone(&navigation),
+    ) {
         Ok(()) => println!("Touch initialized"),
         Err(error) => println!("Touch initialization failed: {error}"),
     }
@@ -94,6 +109,7 @@ fn main() {
         let dt_ms = (now - previous_time).as_secs_f32() * 1000.0;
 
         previous_time = now;
+        let battery_percent = battery.as_mut().and_then(|sensor| sensor.update(now));
 
         let (screen, levels, committed, wifi_enabled, wifi_view, clock) = {
             let mut nav = navigation.lock().unwrap();
@@ -109,7 +125,7 @@ fn main() {
             let wifi = nav.wifi();
             let clock = (screen == Screen::Clock).then(|| {
                 let time = clock_synced.load(Ordering::Relaxed).then(SystemTime::now);
-                Face::new(time, wifi)
+                Face::new(time, wifi).with_battery(battery_percent)
             });
             let redraw = (screen != previous_screen && clock.is_none())
                 || (matches!(

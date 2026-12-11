@@ -159,7 +159,7 @@ fn decode_background(source: &[u8]) -> Result<Vec<u8>, &'static str> {
     Ok(rgb565)
 }
 
-pub(crate) fn draw_text(frame: &mut [u8], start_x: usize, start_y: usize, text: &str) {
+fn draw_text(frame: &mut [u8], start_x: usize, start_y: usize, text: &str) {
     const GLYPHS: &[u8; 95 * 12 * 22] = include_bytes!("../../../assets/ui/ssid-glyphs.bin");
     for (column, character) in text.chars().enumerate() {
         let code = if (' '..='~').contains(&character) {
@@ -177,7 +177,17 @@ pub(crate) fn draw_text(frame: &mut [u8], start_x: usize, start_y: usize, text: 
     }
 }
 
-pub(crate) fn draw_mask<const WIDTH: usize>(frame: &mut [u8], x: usize, y: usize, mask: &[u8]) {
+fn draw_mask<const WIDTH: usize>(frame: &mut [u8], x: usize, y: usize, mask: &[u8]) {
+    draw_tinted_mask::<WIDTH>(frame, x, y, mask, (29 << 11) | (55 << 5) | 23);
+}
+
+pub(crate) fn draw_tinted_mask<const WIDTH: usize>(
+    frame: &mut [u8],
+    x: usize,
+    y: usize,
+    mask: &[u8],
+    color: u16,
+) {
     for (row, pixels) in mask.as_chunks::<WIDTH>().0.iter().enumerate() {
         for (column, &opacity) in pixels.iter().enumerate() {
             let opacity = u16::from(opacity);
@@ -187,9 +197,9 @@ pub(crate) fn draw_mask<const WIDTH: usize>(frame: &mut [u8], x: usize, y: usize
             let at = (y + row) * ROW_BYTES + (x + column) * 2;
             let bg = u16::from_le_bytes([frame[at], frame[at + 1]]);
             let blend = |back, ink| (back * (31 - opacity) + ink * opacity + 15) / 31;
-            let r = blend(bg >> 11, 29);
-            let g = blend((bg >> 5) & 63, 55);
-            let b = blend(bg & 31, 23);
+            let r = blend(bg >> 11, color >> 11);
+            let g = blend((bg >> 5) & 63, (color >> 5) & 63);
+            let b = blend(bg & 31, color & 31);
             frame[at..at + 2].copy_from_slice(&((r << 11) | (g << 5) | b).to_le_bytes());
         }
     }
@@ -205,7 +215,7 @@ fn truncate(text: &str, max: usize) -> String {
     }
 }
 
-pub(crate) fn centered(frame: &mut [u8], y: usize, text: &str) {
+fn centered(frame: &mut [u8], y: usize, text: &str) {
     draw_text(
         frame,
         (DISPLAY_SIZE as usize - text.chars().count() * 12) / 2,

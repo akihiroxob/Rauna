@@ -106,10 +106,11 @@ try writePreview("clock", svg: """
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="466" height="466" viewBox="0 0 466 466">
 \(frame)
 <g font-family="sans-serif" text-anchor="middle">
-    <text x="233" y="84" font-size="17" letter-spacing="3" fill="#b7cbb9">LIL</text>
     <path d="M69 238 H219 M247 238 H397" fill="none" stroke="#b6a67c" stroke-width=".8"/>
     <path d="M233 233 L238 238 L233 243 L228 238Z" fill="#ceba8b"/>
     <text x="233" y="266" font-size="14" letter-spacing="3" fill="#aebfb5">JAPAN</text>
+    <text x="345" y="386" font-size="11" fill="#bbc9bc">Moon</text>
+    <path d="M233 421 L237 425 L233 429 L229 425Z" fill="#ab9b74"/>
 </g>
 </svg>
 """)
@@ -242,24 +243,37 @@ for (name, label) in [("networks", ""), ("networks_searching", "検索中…"),
 // Each cell is stored in display row order using 5-bit opacity.
 func writeMasks(
     _ name: String, labels: [String], cellWidth: Int, cellHeight: Int, columns: Int,
-    font: String, fontSize: Int, baseline: Int
+    font: String, fontSize: Int, baseline: Int, weight: Int = 400
 ) throws {
-    let glyphs = labels.enumerated().map { index, label in
+    try writeMaskAtlas(name, count: labels.count, width: cellWidth, height: cellHeight, columns: columns) { index in
+        let label = labels[index]
         let text = label.replacingOccurrences(of: "&", with: "&amp;")
             .replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
-        let x = index % columns * cellWidth + cellWidth / 2
-        let y = index / columns * cellHeight + baseline
-        return "<text x=\"\(x)\" y=\"\(y)\">\(text)</text>"
+        return """
+        <text x="\(cellWidth / 2)" y="\(baseline)" font-family="\(font)" font-size="\(fontSize)"
+              font-weight="\(weight)" text-anchor="middle" fill="white">\(text)</text>
+        """
+    }
+}
+
+func writeMaskAtlas(
+    _ name: String, count: Int, width: Int, height: Int, columns: Int,
+    cell: (Int) -> String
+) throws {
+    let glyphs = (0..<count).map { index in
+        """
+        <g transform="translate(\(index % columns * width) \(index / columns * height))">\(cell(index))</g>
+        """
     }.joined()
     let glyphFrame = try renderRGB565("""
     <svg xmlns="http://www.w3.org/2000/svg" width="466" height="466" viewBox="0 0 466 466">
-    <g font-family="\(font)" font-size="\(fontSize)" text-anchor="middle" fill="white">\(glyphs)</g></svg>
+    \(glyphs)</svg>
     """)
     var masks = Data()
-    for index in labels.indices {
-        for y in 0..<cellHeight {
-            let start = (((index / columns * cellHeight + y) * size) + index % columns * cellWidth) * 2
-            for x in 0..<cellWidth {
+    for index in 0..<count {
+        for y in 0..<height {
+            let start = (((index / columns * height + y) * size) + index % columns * width) * 2
+            for x in 0..<width {
                 masks.append(glyphFrame[start + x * 2 + 1] >> 3)
             }
         }
@@ -270,11 +284,75 @@ func writeMasks(
 try writeMasks("ssid-glyphs", labels: (32...126).map { String(UnicodeScalar($0)!) },
                cellWidth: 12, cellHeight: 22, columns: 16, font: "Menlo", fontSize: 17, baseline: 17)
 try writeMasks("clock-digits", labels: Array("0123456789:-").map(String.init),
-               cellWidth: 40, cellHeight: 64, columns: 10, font: "Menlo", fontSize: 62, baseline: 54)
+               cellWidth: 42, cellHeight: 68, columns: 10,
+               font: "Helvetica Neue", fontSize: 69, baseline: 58, weight: 300)
+try writeMasks("clock-date", labels: Array("0123456789·").map(String.init),
+               cellWidth: 12, cellHeight: 22, columns: 11,
+               font: "Helvetica Neue", fontSize: 18, baseline: 17)
+try writeMasks("clock-percent", labels: Array("0123456789%-").map(String.init),
+               cellWidth: 8, cellHeight: 16, columns: 12,
+               font: "Helvetica Neue", fontSize: 11, baseline: 11)
 try writeMasks("clock-weekdays", labels: Array("月火水木金土日").map { "\($0)曜日" },
                cellWidth: 64, cellHeight: 24, columns: 7, font: "sans-serif", fontSize: 15, baseline: 17)
 try writeMasks("clock-year-end", labels: ["年渡り", "余白の日"],
                cellWidth: 64, cellHeight: 24, columns: 2, font: "sans-serif", fontSize: 15, baseline: 17)
+
+struct ElaSource: Decodable {
+    struct Glyph: Decodable {
+        let latin: String
+        let path: String
+    }
+    let glyphs: [Glyph]
+}
+
+let elaSource = root.appendingPathComponent("worldbuilding/language/script/glyphs.json")
+let ela = try JSONDecoder().decode(ElaSource.self, from: Data(contentsOf: elaSource))
+let elaPaths = Dictionary(uniqueKeysWithValues: ela.glyphs.map { ($0.latin, $0.path) })
+
+func elaWord(_ text: String, center: Double, height: Double, advance: Double, scale: Double) -> String {
+    let start = center - Double(text.count - 1) * advance / 2
+    return text.enumerated().map { index, char in
+        let x = start + Double(index) * advance
+        if char == ":" || char == "-" || char == "·" {
+            let r = scale * 1.6
+            return switch char {
+            case ":": "<circle cx=\"\(x)\" cy=\"\(height * 0.36)\" r=\"\(r)\" fill=\"white\"/><circle cx=\"\(x)\" cy=\"\(height * 0.64)\" r=\"\(r)\" fill=\"white\"/>"
+            case "·": "<circle cx=\"\(x)\" cy=\"\(height / 2)\" r=\"\(r)\" fill=\"white\"/>"
+            default: "<path d=\"M\(x - advance / 4) \(height / 2) h\(advance / 2)\" stroke=\"white\" stroke-width=\"\(2.7 * scale)\" stroke-linecap=\"round\"/>"
+            }
+        }
+        let scaleX = scale * 0.70 * 0.80
+        let path = elaPaths[String(char)]!
+        return """
+        <path d="\(path)" transform="translate(\(x - 24 * scaleX) \(height / 2 - 24 * scale)) scale(\(scaleX) \(scale))"
+              fill="none" stroke="white" stroke-width="\(max(1.5, 2.7 * scale))" vector-effect="non-scaling-stroke"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        """
+    }.joined()
+}
+
+let elaTime = Array("0123456789:-")
+try writeMaskAtlas("clock-ela-time", count: elaTime.count, width: 36, height: 64, columns: 12) {
+    elaWord(String(elaTime[$0]), center: 18, height: 64, advance: 36, scale: 1.6)
+}
+let elaDate = Array("0123456789·")
+try writeMaskAtlas("clock-ela-date", count: elaDate.count, width: 12, height: 22, columns: 11) {
+    elaWord(String(elaDate[$0]), center: 6, height: 22, advance: 12, scale: 0.57)
+}
+let elaLabels = ["hor", "mak", "mir", "ser", "tow", "low", "lop", "lil", "lowa", "lopi"]
+try writeMaskAtlas("clock-ela-labels", count: elaLabels.count, width: 64, height: 26, columns: 7) {
+    let scale = $0 == 7 ? 0.66 : 0.47
+    return elaWord(elaLabels[$0], center: 32, height: 26, advance: 31 * scale * 0.56, scale: scale)
+}
+
+let statusIcons = [
+    #"<path d="M5 10 Q16 0 27 10 M9 15 Q16 8 23 15 M13 20 Q16 17 19 20"/><circle cx="16" cy="24" r="1.2" fill="white" stroke="none"/>"#,
+    #"<path d="M5 4 L27 25" stroke-width="2"/>"#,
+    #"<rect x="1" y="9" width="27" height="12" rx="5"/><path d="M30 12 V18"/>"#,
+]
+try writeMaskAtlas("clock-status", count: statusIcons.count, width: 32, height: 28, columns: 3) {
+    #"<g stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round">\#(statusIcons[$0])</g>"#
+}
 
 let keyBoxes = (0..<9).map { index in
     let x = 96 + index % 3 * 94

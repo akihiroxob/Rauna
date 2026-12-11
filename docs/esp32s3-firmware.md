@@ -50,6 +50,8 @@ Fox の画面の上端から下へスワイプすると、ラウナと日本の�
 
 実機は IPv4 アドレスを取得したあと、`0.pool.ntp.org` と SNTP で時刻を同期する。起動後、最初の同期までは `--:--` と表示する。一度同期すれば、その起動中は Wi-Fi をオフにしても時計は進む。同期の確認にはシリアルログの `Clock synchronized via SNTP` を使う。[Espressif のシステム時刻の資料](https://docs.espressif.com/projects/esp-idf/en/v5.5.3/esp32s3/api-reference/system/system_time.html)
 
+日付の右には月相の概算を表示する。画面下の Wi-Fi アイコンに斜線が入っていれば未接続。電池残量は GPIO4 の電圧から5%刻みで概算する。電圧を読めないときや値が大きく変動するときは `--%` を表示する。充電中や負荷が変わるときは表示値が変動することがある。USB 給電中に電池の有無を判定できるかは未検証。[Waveshare の回路図](https://files.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.32/ESP32-S3-Touch-AMOLED-1.32-schematic.pdf)
+
 ## 実機での確認
 
 2026年12月11日、リリースビルドを USB 経由で実機に書き込み、Fox のアニメーションと色を目視で確認した。起動後のシリアルログでは 11.8〜12.0 fps で、内部 SRAM の空きは 286 KiB、PSRAM の空きは 8,104 KiB だった。

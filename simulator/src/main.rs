@@ -72,6 +72,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut mouse = ui::MouseInput::default();
     let mut previous_screen = Screen::Main;
     let mut previous_clock = None;
+    let battery_levels = [Some(80), Some(15), None];
+    let mut battery_index = 0;
     let mut previous_time = Instant::now();
     while window.is_open() && !window.is_key_down(Key::Escape) {
         let now = Instant::now();
@@ -116,7 +118,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         let wifi = navigation.wifi();
         let current = navigation.screen();
-        let clock = (current == Screen::Clock).then(|| Face::new(Some(SystemTime::now()), wifi));
+        if current == Screen::Clock && window.is_key_pressed(Key::B, KeyRepeat::No) {
+            battery_index = (battery_index + 1) % battery_levels.len();
+        }
+        let clock = (current == Screen::Clock).then(|| {
+            Face::new(Some(SystemTime::now()), wifi).with_battery(battery_levels[battery_index])
+        });
         let levels = navigation.levels();
         let committed = navigation.committed_levels();
         if committed != previous_committed || wifi.enabled() != previous_wifi {

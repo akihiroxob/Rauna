@@ -3,7 +3,7 @@ use std::thread;
 use std::time::Duration;
 
 use esp_idf_svc::hal::delay::TickType;
-use esp_idf_svc::hal::gpio::{PinDriver, Pins};
+use esp_idf_svc::hal::gpio::{Gpio7, Gpio47, Gpio48, PinDriver};
 use esp_idf_svc::hal::i2c::{I2C0, I2cConfig, I2cDriver};
 use esp_idf_svc::hal::units::Hertz;
 use esp_idf_svc::sys::EspError;
@@ -14,10 +14,12 @@ const TOUCH_STATUS: u8 = 0x02;
 
 pub fn start(
     i2c0: I2C0<'static>,
-    pins: Pins,
+    reset: Gpio7<'static>,
+    sda: Gpio47<'static>,
+    scl: Gpio48<'static>,
     navigation: Arc<Mutex<Navigation>>,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    let mut reset = PinDriver::output(pins.gpio7)?;
+    let mut reset = PinDriver::output(reset)?;
     reset.set_high()?;
     thread::sleep(Duration::from_millis(200));
     reset.set_low()?;
@@ -25,12 +27,7 @@ pub fn start(
     reset.set_high()?;
     thread::sleep(Duration::from_millis(200));
 
-    let mut i2c = I2cDriver::new(
-        i2c0,
-        pins.gpio47,
-        pins.gpio48,
-        &I2cConfig::new().baudrate(Hertz(300_000)),
-    )?;
+    let mut i2c = I2cDriver::new(i2c0, sda, scl, &I2cConfig::new().baudrate(Hertz(300_000)))?;
     read_contact(&mut i2c)?;
 
     thread::Builder::new()
