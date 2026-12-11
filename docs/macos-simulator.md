@@ -34,12 +34,12 @@ cargo test --locked --workspace
 
 `crates/renderer/` は A3D の描画結果を RGB565 で最大16行ずつ渡す。`simulator/` はその行をウィンドウ表示用に変換し、円の外側を黒く塗る。A3D のヘッダーとライセンスは `rauna-3d-lab` で使用していたリビジョン `c007e425c5d11988c163e188466821d7106d9894` から収録した。Fox の素材も同じサンプルから取り込んだ。[A3D のソース](https://github.com/0015/a3d/tree/c007e425c5d11988c163e188466821d7106d9894)・[Fox の出典](../assets/ATTRIBUTION.md)
 
-`crates/app/src/ui.rs` で円の内外、スワイプ、詳細画面の戻る操作を判定する。Mac 側はマウス座標をこのモジュールに渡す。スワイプの開始領域は各端から56px以内で、端の中央から左右または上下104px以内。主方向に80px以上動かすとスワイプになる。判定のしきい値は実機でのタッチ操作を確認して調整する。
+`crates/app/src/ui.rs` で円の内外、スワイプ、詳細画面の戻る操作を判定する。Mac はマウス座標を、ESP32-S3 はタッチ座標をこのモジュールに渡す。スワイプの開始領域は各端から56px以内で、端の中央から左右または上下104px以内。主方向に80px以上動かすとスワイプになる。
 
-プレビュー画像は `simulator/assets/ui/` に収録している。引き継ぎの SVG を更新したときは、Xcode Command Line Tools のある Mac でリポジトリのルートから再生成する。
+両環境が使うプレビュー画像は `assets/ui/` に収録している。引き継ぎの SVG を更新したときは、Xcode Command Line Tools のある Mac でリポジトリのルートから再生成する。
 
 ```sh
 swift tools/build_ui_previews.swift
 ```
 
-ESP32-S3 でも Fox の描画を確認した。共通ジェスチャーと設定画面を実機に接続する工程が残っている。[V1 基本設計](architecture.md)・[ESP32-S3 の実機手順](esp32s3-firmware.md)
+[V1 基本設計](architecture.md)・[ESP32-S3 の実機手順](esp32s3-firmware.md)

@@ -366,6 +366,9 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 [[package]]
 name = "rauna-app"
 version = "0.1.0"
+dependencies = [
+ "miniz_oxide",
+]
 
 [[package]]
 name = "rauna-renderer"
@@ -379,7 +382,6 @@ name = "rauna-simulator"
 version = "0.1.0"
 dependencies = [
  "minifb",
- "miniz_oxide",
  "rauna-app",
  "rauna-renderer",
 ]

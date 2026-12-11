@@ -1,6 +1,8 @@
 mod display;
+mod touch;
 
 use display::Display;
+use rauna_app::ui::Screen;
 use rauna_renderer::{AlignedAsset, Renderer};
 
 use esp_idf_svc::sys::{
@@ -24,6 +26,18 @@ fn main() {
     println!("Renderer initialized");
     println!("Model size: {} bytes", FOX.0.len());
 
+    let touch = match touch::start() {
+        Ok(touch) => {
+            println!("Touch initialized");
+            Some(touch)
+        }
+        Err(error) => {
+            println!("Touch initialization failed: {error}");
+            None
+        }
+    };
+    let mut previous_screen = Screen::Main;
+
     let mut previous_time = Instant::now();
     let mut stats_time = Instant::now();
     let mut frames = 0u32;
@@ -35,17 +49,33 @@ fn main() {
 
         previous_time = now;
 
-        renderer
-            .render(dt_ms, |y, rows, pixels| {
-                display.draw_rows(y, rows, pixels);
-            })
-            .expect("Rendering failed");
+        let screen = touch
+            .as_ref()
+            .map_or(Screen::Main, |screen| *screen.lock().unwrap());
+        if screen == Screen::Main {
+            renderer
+                .render(dt_ms, |y, rows, pixels| {
+                    display.draw_rows(y, rows, pixels);
+                })
+                .expect("Rendering failed");
 
-        frames += 1;
+            frames += 1;
+        } else if screen != previous_screen {
+            display
+                .draw_preview(screen)
+                .expect("Drawing UI preview failed");
+        }
+
+        if screen != previous_screen {
+            println!("Screen: {screen:?}");
+            previous_screen = screen;
+            frames = 0;
+            stats_time = Instant::now();
+        }
 
         let elapsed = stats_time.elapsed().as_secs_f32();
 
-        if elapsed >= 1.0 {
+        if screen == Screen::Main && elapsed >= 1.0 {
             let fps = frames as f32 / elapsed;
 
             let internal =
@@ -64,6 +94,10 @@ fn main() {
             stats_time = Instant::now();
         }
 
-        thread::sleep(Duration::from_millis(1));
+        thread::sleep(Duration::from_millis(if screen == Screen::Main {
+            1
+        } else {
+            10
+        }));
     }
 }

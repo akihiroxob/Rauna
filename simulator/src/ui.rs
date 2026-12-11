@@ -1,6 +1,5 @@
 use minifb::{MouseButton, MouseMode, Window};
-use miniz_oxide::inflate::decompress_to_vec_zlib_with_limit;
-use rauna_app::ui::{Navigation, Point, PointerEvent, Screen, Setting};
+use rauna_app::ui::{Navigation, Point, PointerEvent, Screen};
 use rauna_renderer::{HEIGHT, WIDTH};
 
 use crate::rgb565_to_rgb888;
@@ -29,29 +28,9 @@ impl MouseInput {
 }
 
 pub fn draw_preview(screen: Screen, pixels: &mut [u32]) -> Result<(), &'static str> {
-    let source = match screen {
-        Screen::Main => return Err("The main screen requires the 3D renderer"),
-        Screen::Clock => include_bytes!("../assets/ui/clock.rgb565.zlib").as_slice(),
-        Screen::Settings => include_bytes!("../assets/ui/settings.rgb565.zlib").as_slice(),
-        Screen::Messages => include_bytes!("../assets/ui/messages.rgb565.zlib").as_slice(),
-        Screen::Setting(Setting::Wifi) => {
-            include_bytes!("../assets/ui/wifi_off.rgb565.zlib").as_slice()
-        }
-        Screen::Setting(Setting::Brightness) => {
-            include_bytes!("../assets/ui/brightness.rgb565.zlib").as_slice()
-        }
-        Screen::Setting(Setting::Volume) => {
-            include_bytes!("../assets/ui/volume.rgb565.zlib").as_slice()
-        }
-        Screen::Setting(Setting::DeviceInfo) => {
-            include_bytes!("../assets/ui/device_info.rgb565.zlib").as_slice()
-        }
-    };
-
-    let rgb565 = decompress_to_vec_zlib_with_limit(source, WIDTH * HEIGHT * 2)
-        .map_err(|_| "Failed to decode UI preview")?;
-    if rgb565.len() != WIDTH * HEIGHT * 2 || pixels.len() != WIDTH * HEIGHT {
-        return Err("Invalid UI preview dimensions");
+    let rgb565 = rauna_app::preview::decode(screen)?;
+    if pixels.len() != WIDTH * HEIGHT {
+        return Err("Invalid window buffer dimensions");
     }
     for (pixel, &bytes) in pixels.iter_mut().zip(rgb565.as_chunks::<2>().0) {
         *pixel = rgb565_to_rgb888(u16::from_le_bytes(bytes));
@@ -62,6 +41,7 @@ pub fn draw_preview(screen: Screen, pixels: &mut [u32]) -> Result<(), &'static s
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rauna_app::ui::Setting;
 
     #[test]
     fn all_previews_fill_the_circular_display() {

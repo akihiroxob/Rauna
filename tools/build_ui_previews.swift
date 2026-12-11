@@ -3,7 +3,7 @@ import zlib
 
 let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
 let source = root.appendingPathComponent("handover_from_gpt/rauna_codex_handover/svg")
-let output = root.appendingPathComponent("simulator/assets/ui")
+let output = root.appendingPathComponent("assets/ui")
 let size = 466
 
 func readSvg(_ name: String) throws -> String {

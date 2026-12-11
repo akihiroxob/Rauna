@@ -11,6 +11,7 @@ opt-level = "z"
 
 [dependencies]
 esp-idf-svc = { version = "0.54", default-features = false, features = ["std", "binstart"] }
+rauna-app = { path = "../crates/app" }
 rauna-renderer = { path = "../crates/renderer" }
 
 [build-dependencies]

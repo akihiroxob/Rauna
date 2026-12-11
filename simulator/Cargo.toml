@@ -4,7 +4,6 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-miniz_oxide = "0.8"
 rauna-app = { path = "../crates/app" }
 minifb = "0.29"
 rauna-renderer = { path = "../crates/renderer" }
