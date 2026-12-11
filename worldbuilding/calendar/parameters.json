@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "revision_date": "2026-12-07",
+  "revision_date": "2026-12-09",
   "status": "mixed_agreed_and_provisional",
   "civil_week": {
     "status": "agreed",
@@ -20,7 +20,7 @@
     "transition_date_unresolved": true
   },
   "civil_calendar_candidate": {
-    "status": "working_agreed_direction_exact_epoch_provisional",
+    "status": "agreed_structure_exact_epoch_unresolved",
     "regular_month_count": 12,
     "regular_month_days": 30,
     "common_year_end_days": 5,
@@ -69,18 +69,26 @@
     "full_moon_pair_tolerance_days": 1,
     "near_full_illumination_fraction": 0.95,
     "pair_statistics_years": 1000,
-    "names_status": "provisional",
+    "names_status": "agreed",
     "star_candidate": {
       "roman": "Horo",
       "ja": "ホロ"
     },
     "outer_moon_candidate": {
       "roman": "Lowa",
-      "ja": "ロワ"
+      "ja": "ロワ",
+      "color_ja": "淡い乳白色"
     },
     "inner_moon_candidate": {
       "roman": "Lopi",
-      "ja": "ロピ"
+      "ja": "ロピ",
+      "color_ja": "青みがかった灰色"
     }
+  },
+  "civil_time": {
+    "status": "agreed",
+    "hours_per_day": 24,
+    "minutes_per_hour": 60,
+    "seconds_per_minute": 60
   }
 }

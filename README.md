@@ -1,5 +1,10 @@
 # Rauna
+
 magical pet for my daughter
+
+## ファイル構成
+
+handover_from_gptディレクトリはGPTと議論した結果をCodex向けにまとめたもの
 
 ## 世界設定資料
 

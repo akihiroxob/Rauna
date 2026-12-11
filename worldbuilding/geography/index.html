@@ -1,6 +1,11 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAUNA | 地理・気候 設計案</title><style>
-*{box-sizing:border-box}body{font:16px/1.8 system-ui,sans-serif;color:#183a35;background:#f6f7f1;margin:0}header{padding:2.4rem max(5vw,1rem);background:#244a43;color:white}header h1{font-size:clamp(2rem,5vw,3.5rem);margin:.25rem 0}header a{color:#d5ece1}main{max-width:1200px;margin:auto;padding:1.2rem}section,article{background:white;border:1px solid #d4ded5;border-radius:12px;padding:1.25rem;margin:1rem 0}h2{line-height:1.45;border-bottom:1px solid #d4ded5;padding-bottom:.4rem}a{color:#20786b}label{display:inline-block;margin-right:1rem}input{accent-color:#437b69}.map{overflow:auto;border-radius:6px}.map svg{width:100%;min-width:650px;height:auto;display:block}.note{font-size:.9rem;color:#547069}.barrow{display:grid;grid-template-columns:100px 1fr 85px;gap:10px;align-items:center;margin:.6rem 0}.track{height:16px;background:#314552;border-radius:5px;overflow:hidden}.bar{height:100%;background:#e6bb69}table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{padding:.5rem;border-bottom:1px solid #d4ded5;text-align:left}th{background:#e6eee6}pre{overflow:auto;padding:.8rem;background:#e7eee7;border-radius:6px}@media print{header{background:white;color:#183a35}header a{color:#183a35}section,article{border:0}.map svg{min-width:0}label{display:none}}
-</style></head><body><header><small>RAUNA / GEOGRAPHY &amp; CLIMATE</small><h1>地理・気候・エラ分布</h1><p>設計案 · 自然の法則を基礎に、森林から文明へ</p><a href="../index.html">← 設定資料集</a>　<a href="README.md">原本</a>　<a href="results.json">計算結果</a>　<a href="names.json">名称台帳</a></header><main><section><h2>既存地図への概念レイヤー</h2><p>表示項目を切り替える。</p><label><input type="checkbox" data-layer="names" checked>地名</label><label><input type="checkbox" data-layer="wind">風（白い矢印）</label><label><input type="checkbox" data-layer="ocean">海流（暖流・寒流）</label><label><input type="checkbox" data-layer="tectonics">造山帯・島弧候補</label><label><input type="checkbox" data-layer="ela">エラ流束の例（W/m²）</label><div class="map"><svg viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg" aria-label="既存の概念地図に追加した暫定的な風、海流、地質のレイヤー">
+*{box-sizing:border-box}body{font:16px/1.8 system-ui,sans-serif;color:#183a35;background:#f6f7f1;margin:0}header{padding:2.4rem max(5vw,1rem);background:#244a43;color:white}header h1{font-size:clamp(2rem,5vw,3.5rem);margin:.25rem 0}header a{color:#d5ece1}main{max-width:1200px;margin:auto;padding:1.2rem}section,article{background:white;border:1px solid #d4ded5;border-radius:12px;padding:1.25rem;margin:1rem 0}h2{line-height:1.45;border-bottom:1px solid #d4ded5;padding-bottom:.4rem}a{color:#20786b}label{display:inline-block;margin-right:1rem}input{accent-color:#437b69}.route-key{display:inline-flex;vertical-align:middle;background:#152b34;border-radius:4px;margin:0 .3rem}.transport-controls{margin:.5rem 0}.map a:focus polyline:last-child,.map a:hover polyline:last-child{stroke:white;stroke-width:8}tr:target{background:#ffefb9}.map{overflow:auto;border-radius:6px}.map svg{width:100%;min-width:650px;height:auto;display:block}.lil-map{max-width:800px;margin:auto}.lil-map svg{min-width:460px}.lil-map a:hover polyline:last-child,.lil-map a:focus polyline:last-child{stroke-width:3.3}.lil-markers{font:700 9px system-ui,sans-serif;fill:white;stroke:#152b34;stroke-width:2.5;stroke-linejoin:round;paint-order:stroke}.lil-markers a:hover,.lil-markers a:focus{fill:#ffd47c}.note{font-size:.9rem;color:#547069}.barrow{display:grid;grid-template-columns:100px 1fr 85px;gap:10px;align-items:center;margin:.6rem 0}.track{height:16px;background:#314552;border-radius:5px;overflow:hidden}.bar{height:100%;background:#e6bb69}table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{padding:.5rem;border-bottom:1px solid #d4ded5;text-align:left}th{background:#e6eee6}pre{overflow:auto;padding:.8rem;background:#e7eee7;border-radius:6px}@media print{header{background:white;color:#183a35}header a{color:#183a35}section,article{border:0}.map svg{min-width:0}label{display:none}}
+</style></head><body>
+<header><small>RAUNA / GEOGRAPHY &amp; CLIMATE</small><h1>地理・気候・エラ分布</h1><p>設計案 · 自然の法則を基礎に、森林から文明へ</p><a href="../index.html">← 設定資料集</a>　<a href="README.md">原本</a>　<a href="results.json">計算結果</a>　<a href="names.json">名称台帳</a></header>
+<main>
+<section id="world-map"><h2>既存地図への概念レイヤー</h2><p>表示項目を切り替える。<a href="#lil-transport">リル連邦の拡大図へ</a></p><label><input type="checkbox" data-layer="names" checked>地名</label><label><input type="checkbox" data-layer="rivers">河川（太線は本流・細線は支流）</label><label><input type="checkbox" data-layer="wind">風（白い矢印）</label><label><input type="checkbox" data-layer="ocean">海流（暖流・寒流）</label><label><input type="checkbox" data-layer="tectonics">造山帯・島弧候補</label><label><input type="checkbox" data-layer="ela">エラ流束の例（W/m²）</label>
+<div class="transport-controls" role="group" aria-label="国際交通網の表示"><label><input type="checkbox" data-layer="transport-sea" checked><span class="route-key"><svg width="32" height="12" aria-hidden="true"><path d="M2 6H30" stroke="#6ee7ff" stroke-width="4" stroke-linecap="round" stroke-dasharray=""/></svg></span>国際航路</label><label><input type="checkbox" data-layer="transport-air" checked><span class="route-key"><svg width="32" height="12" aria-hidden="true"><path d="M2 6H30" stroke="#ffd3f4" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 12"/></svg></span>国際航空路</label><label><input type="checkbox" data-layer="transport-land" checked><span class="route-key"><svg width="32" height="12" aria-hidden="true"><path d="M2 6H30" stroke="#ffdd7d" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 7"/></svg></span>陸上回廊</label></div>
+<div class="map"><svg viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg" aria-label="地名、河川、自然環境と国際交通網を重ねたラウナの概念地図">
 <defs><marker id="arrowWind" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11Z" fill="#e8f5ff"/></marker><marker id="arrowWarm" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L11 6 L1 11Z" fill="#ff9d76"/></marker><marker id="arrowCold" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L11 6 L1 11Z" fill="#9be1f5"/></marker></defs>
 <image href="../assets/atlas-display.webp" width="1536" height="1024"/>
 <g id="wind" style="display:none" fill="none" stroke="#e8f5ff" stroke-width="7" stroke-dasharray="13 9" stroke-linecap="round" marker-end="url(#arrowWind)">
@@ -20,7 +25,25 @@
 </g><g id="ela" style="display:none" font-family="system-ui,sans-serif" font-size="23" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="#182d30" stroke-width="5" fill="#f6eaff">
 <text x="206" y="652">F 12–18</text><text x="354" y="625">M 20–35</text><text x="367" y="814">C 3–12</text><text x="228" y="876">W 5–12</text>
 <text x="755" y="289">海洋 0.6</text><text x="456" y="201">低流束域の例 2.5</text><text x="1200" y="392">地質・流束は別レイヤー</text>
-</g><g id="names" font-family="system-ui,sans-serif" font-size="26" font-weight="800" text-anchor="middle" paint-order="stroke" stroke="#102d2b" stroke-width="6" fill="#fff8d9"><text x="449" y="100">ラウハル</text><text x="1208" y="99">ルアナ</text><text x="803" y="585">ゴラナ</text><text x="209" y="716">セラナ州</text><text x="348" y="690">ゴラ州</text><text x="365" y="798">ダルノル州</text><text x="253" y="879">ウェダナ州</text></g></svg></div><p class="note">既存の概念地図を改変せずに重ねた模式図。海流は代表的な表層の方向、橙色の破線は沈み込み候補、黄色は古い造山帯候補。厳密なプレート境界・気候予測・緯経度ではありません。横スクロールで拡大表示できます。</p></section><section><h2>森林州の昼の長さ（北緯47度）</h2><div class="barrow"><b>冬至</b><div class="track"><div class="bar" style="width:34.64%"></div></div><strong>8.31 h</strong></div><div class="barrow"><b>春分・秋分</b><div class="track"><div class="bar" style="width:50.00%"></div></div><strong>12.00 h</strong></div><div class="barrow"><b>夏至</b><div class="track"><div class="bar" style="width:65.36%"></div></div><strong>15.69 h</strong></div><p class="note">大気屈折・地形を無視。気温・降水量の計算ではない。黄：昼、濃紺：夜。</p><h2>エラ流束と直接依存度</h2><table><tr><th>州</th><th>局所流束 W/m²</th><th>代表種族の依存度</th></tr><tr><td>F</td><td>12–18</td><td>7.31–10.97%</td></tr><tr><td>M</td><td>20–35</td><td>12.19–15.00%</td></tr><tr><td>C</td><td>3–12</td><td>1.83–7.31%</td></tr><tr><td>W</td><td>5–12</td><td>3.05–7.31%</td></tr></table><p class="note">州平均ではなく、居住環境の例。代謝モデルと全球熱収支は既存エラ物理学を参照。</p></section><article><h1 id="ラウナ--地理気候エラ分布-v01設計案">ラウナ —
+</g><g id="rivers" style="display:none" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="376,342 382,357 399,365 410,360 438,367 448,386 474,394 476,403 490,413 494,431 505,443 508,451 505,465 511,481" stroke="#123d46" stroke-width="8"/><polyline points="376,342 382,357 399,365 410,360 438,367 448,386 474,394 476,403 490,413 494,431 505,443 508,451 505,465 511,481" stroke="#65f5ba" stroke-width="5"/><polyline points="552,333 544,345 535,355 535,367 522,371 510,385 506,398 516,411 521,425 514,439 508,451" stroke="#123d46" stroke-width="5.5"/><polyline points="552,333 544,345 535,355 535,367 522,371 510,385 506,398 516,411 521,425 514,439 508,451" stroke="#65f5ba" stroke-width="2.5"/><text x="432" y="415" text-anchor="middle" paint-order="stroke" font-size="21" font-weight="800" fill="#e2fff2" stroke="#123d46" stroke-width="4">デルナ大河</text></g><g id="transport-sea" fill="none" stroke-linecap="round" stroke-linejoin="round"><a href="#route-S1" aria-label="S1 リル南西部の河口港（N1） ↔ メルザ（ラディナの河口港）（N3）"><title>S1 リル南西部の河口港（N1） ↔ メルザ（ラディナの河口港）（N3）</title><polyline points="207,392 224,418 318,458 420,482 485,531 538,532 558,495 519,495" stroke="transparent" stroke-width="24"/><polyline points="207,392 224,418 318,458 420,482 485,531 538,532 558,495 519,495" stroke="#152b34" stroke-width="9" stroke-dasharray=""/><polyline points="207,392 224,418 318,458 420,482 485,531 538,532 558,495 519,495" stroke="#6ee7ff" stroke-width="5" stroke-dasharray=""/></a><a href="#route-S2" aria-label="S2 メルザ（ラディナの河口港）（N3） ↔ アラド（サヴィラの西岸港）（N5）"><title>S2 メルザ（ラディナの河口港）（N3） ↔ アラド（サヴィラの西岸港）（N5）</title><polyline points="519,495 548,485 608,471 677,431 773,397 873,381 953,376 984,391 1012,392" stroke="transparent" stroke-width="24"/><polyline points="519,495 548,485 608,471 677,431 773,397 873,381 953,376 984,391 1012,392" stroke="#152b34" stroke-width="9" stroke-dasharray=""/><polyline points="519,495 548,485 608,471 677,431 773,397 873,381 953,376 984,391 1012,392" stroke="#6ee7ff" stroke-width="5" stroke-dasharray=""/></a><a href="#route-S3" aria-label="S3 アラド（サヴィラの西岸港）（N5） ↔ テルマ（ヴァルネの西岸港）（N4）"><title>S3 アラド（サヴィラの西岸港）（N5） ↔ テルマ（ヴァルネの西岸港）（N4）</title><polyline points="1012,392 985,390 946,365 936,316 937,246 975,222 1034,226 1057,226" stroke="transparent" stroke-width="24"/><polyline points="1012,392 985,390 946,365 936,316 937,246 975,222 1034,226 1057,226" stroke="#152b34" stroke-width="9" stroke-dasharray=""/><polyline points="1012,392 985,390 946,365 936,316 937,246 975,222 1034,226 1057,226" stroke="#6ee7ff" stroke-width="5" stroke-dasharray=""/></a><a href="#route-S4" aria-label="S4 アラド（サヴィラの西岸港）（N5） ↔ ルヴァル（オルセナの北東沿岸港）（N6）"><title>S4 アラド（サヴィラの西岸港）（N5） ↔ ルヴァル（オルセナの北東沿岸港）（N6）</title><polyline points="1012,392 982,395 953,463 976,518 1031,558 1066,604 1067,637 1050,649" stroke="transparent" stroke-width="24"/><polyline points="1012,392 982,395 953,463 976,518 1031,558 1066,604 1067,637 1050,649" stroke="#152b34" stroke-width="9" stroke-dasharray=""/><polyline points="1012,392 982,395 953,463 976,518 1031,558 1066,604 1067,637 1050,649" stroke="#6ee7ff" stroke-width="5" stroke-dasharray=""/></a><circle cx="207" cy="392" r="6" fill="#6ee7ff" stroke="#152b34" stroke-width="2"><title>リル南西部の河口港</title></circle><circle cx="519" cy="495" r="6" fill="#6ee7ff" stroke="#152b34" stroke-width="2"><title>メルザ（ラディナの河口港）</title></circle><circle cx="1012" cy="392" r="6" fill="#6ee7ff" stroke="#152b34" stroke-width="2"><title>アラド（サヴィラの西岸港）</title></circle><circle cx="1057" cy="226" r="6" fill="#6ee7ff" stroke="#152b34" stroke-width="2"><title>テルマ（ヴァルネの西岸港）</title></circle><circle cx="1050" cy="649" r="6" fill="#6ee7ff" stroke="#152b34" stroke-width="2"><title>ルヴァル（オルセナの北東沿岸港）</title></circle></g><g id="transport-air" fill="none" stroke-linecap="round" stroke-linejoin="round"><a href="#route-A1" aria-label="A1 リルの内陸交通拠点（N1） ↔ ローデン（ヴァルネの山麓拠点）（N4）"><title>A1 リルの内陸交通拠点（N1） ↔ ローデン（ヴァルネの山麓拠点）（N4）</title><polyline points="238,298 411,157 660,103 908,137 1161,258" stroke="transparent" stroke-width="24"/><polyline points="238,298 411,157 660,103 908,137 1161,258" stroke="#152b34" stroke-width="9" stroke-dasharray="3 12"/><polyline points="238,298 411,157 660,103 908,137 1161,258" stroke="#ffd3f4" stroke-width="5" stroke-dasharray="3 12"/></a><a href="#route-A2" aria-label="A2 クレナ（ケルダの首都）（N2） ↔ ミレク（サヴィラの内陸交通拠点）（N5）"><title>A2 クレナ（ケルダの首都）（N2） ↔ ミレク（サヴィラの内陸交通拠点）（N5）</title><polyline points="433,222 615,221 789,252 966,307 1125,362" stroke="transparent" stroke-width="24"/><polyline points="433,222 615,221 789,252 966,307 1125,362" stroke="#152b34" stroke-width="9" stroke-dasharray="3 12"/><polyline points="433,222 615,221 789,252 966,307 1125,362" stroke="#ffd3f4" stroke-width="5" stroke-dasharray="3 12"/></a><a href="#route-A3" aria-label="A3 デレム（ラディナの流域拠点）（N3） ↔ カレト（オルセナの内陸交通拠点）（N6）"><title>A3 デレム（ラディナの流域拠点）（N3） ↔ カレト（オルセナの内陸交通拠点）（N6）</title><polyline points="492,365 606,401 735,473 866,562 1004,675" stroke="transparent" stroke-width="24"/><polyline points="492,365 606,401 735,473 866,562 1004,675" stroke="#152b34" stroke-width="9" stroke-dasharray="3 12"/><polyline points="492,365 606,401 735,473 866,562 1004,675" stroke="#ffd3f4" stroke-width="5" stroke-dasharray="3 12"/></a><circle cx="238" cy="298" r="6" fill="#ffd3f4" stroke="#152b34" stroke-width="2"><title>リルの内陸交通拠点</title></circle><circle cx="1161" cy="258" r="6" fill="#ffd3f4" stroke="#152b34" stroke-width="2"><title>ローデン（ヴァルネの山麓拠点）</title></circle><circle cx="433" cy="222" r="6" fill="#ffd3f4" stroke="#152b34" stroke-width="2"><title>クレナ（ケルダの首都）</title></circle><circle cx="1125" cy="362" r="6" fill="#ffd3f4" stroke="#152b34" stroke-width="2"><title>ミレク（サヴィラの内陸交通拠点）</title></circle><circle cx="492" cy="365" r="6" fill="#ffd3f4" stroke="#152b34" stroke-width="2"><title>デレム（ラディナの流域拠点）</title></circle><circle cx="1004" cy="675" r="6" fill="#ffd3f4" stroke="#152b34" stroke-width="2"><title>カレト（オルセナの内陸交通拠点）</title></circle></g><g id="transport-land" fill="none" stroke-linecap="round" stroke-linejoin="round"><a href="#route-L1" aria-label="L1 リルの内陸交通拠点（N1） ↔ クレナ（ケルダの首都）（N2）"><title>L1 リルの内陸交通拠点（N1） ↔ クレナ（ケルダの首都）（N2）</title><polyline points="238,298 256,275 275,248 296,221 318,206 366,220 433,222" stroke="transparent" stroke-width="24"/><polyline points="238,298 256,275 275,248 296,221 318,206 366,220 433,222" stroke="#152b34" stroke-width="9" stroke-dasharray="14 7"/><polyline points="238,298 256,275 275,248 296,221 318,206 366,220 433,222" stroke="#ffdd7d" stroke-width="5" stroke-dasharray="14 7"/></a><a href="#route-L2" aria-label="L2 クレナ（ケルダの首都）（N2） ↔ デレム（ラディナの流域拠点）（N3）"><title>L2 クレナ（ケルダの首都）（N2） ↔ デレム（ラディナの流域拠点）（N3）</title><polyline points="433,222 457,229 477,246 491,283 502,328 492,365" stroke="transparent" stroke-width="24"/><polyline points="433,222 457,229 477,246 491,283 502,328 492,365" stroke="#152b34" stroke-width="9" stroke-dasharray="14 7"/><polyline points="433,222 457,229 477,246 491,283 502,328 492,365" stroke="#ffdd7d" stroke-width="5" stroke-dasharray="14 7"/></a><a href="#route-L3" aria-label="L3 ローデン（ヴァルネの山麓拠点）（N4） ↔ ミレク（サヴィラの内陸交通拠点）（N5）"><title>L3 ローデン（ヴァルネの山麓拠点）（N4） ↔ ミレク（サヴィラの内陸交通拠点）（N5）</title><polyline points="1161,258 1141,273 1118,290 1114,322 1125,362" stroke="transparent" stroke-width="24"/><polyline points="1161,258 1141,273 1118,290 1114,322 1125,362" stroke="#152b34" stroke-width="9" stroke-dasharray="14 7"/><polyline points="1161,258 1141,273 1118,290 1114,322 1125,362" stroke="#ffdd7d" stroke-width="5" stroke-dasharray="14 7"/></a><circle cx="238" cy="298" r="6" fill="#ffdd7d" stroke="#152b34" stroke-width="2"><title>リルの内陸交通拠点</title></circle><circle cx="433" cy="222" r="6" fill="#ffdd7d" stroke="#152b34" stroke-width="2"><title>クレナ（ケルダの首都）</title></circle><circle cx="492" cy="365" r="6" fill="#ffdd7d" stroke="#152b34" stroke-width="2"><title>デレム（ラディナの流域拠点）</title></circle><circle cx="1161" cy="258" r="6" fill="#ffdd7d" stroke="#152b34" stroke-width="2"><title>ローデン（ヴァルネの山麓拠点）</title></circle><circle cx="1125" cy="362" r="6" fill="#ffdd7d" stroke="#152b34" stroke-width="2"><title>ミレク（サヴィラの内陸交通拠点）</title></circle></g><g id="names" font-family="system-ui,sans-serif" font-size="26" font-weight="800" text-anchor="middle" paint-order="stroke" stroke="#102d2b" stroke-width="6" fill="#fff8d9"><text x="449" y="100">ラウハル</text><text x="1208" y="99">ルアナ</text><text x="803" y="585">ゴラナ</text><text x="425" y="169">ケルダ</text><text x="463" y="312">ラディナ</text><text x="1193" y="207">ヴァルネ</text><text x="1151" y="433">サヴィラ</text><text x="828" y="674">オルセナ</text><text x="493" y="218">クレナ</text><text x="209" y="716">セラナ州</text><text x="348" y="690">ゴラ州</text><text x="365" y="798">ダルノル州</text><text x="253" y="879">ウェダナ州</text></g></svg></div><p class="note">既存の概念地図を改変せずに重ねた模式図。海流は代表的な表層の方向、橙色の破線は沈み込み候補、黄色は古い造山帯候補。厳密なプレート境界・気候予測・緯経度ではありません。横にスクロールすると地図の続きを見られます。</p>
+<h3>国際交通網の設計案</h3><p>各経路を選ぶと、下の一覧で両端の拠点と用途を確認できます。都市名が未決の拠点は、位置と役割で示します。<a href="international-transport.json">国際交通網のデータ</a></p><table><thead><tr><th scope="col">経路</th><th scope="col">種別</th><th scope="col">拠点</th><th scope="col">用途と経路</th></tr></thead><tbody><tr id="route-S1"><th scope="row">S1</th><td>国際航路</td><td>リル南西部の河口港（N1） ↔ メルザ（ラディナの河口港）（N3）</td><td>ラウハル南岸を回る沿岸コンテナ航路。リルの林産品と南東部の農産品・工業製品を運ぶ。 <a href="#lil-node-wedalua-port">ウェダルア港への接続</a></td></tr><tr id="route-S2"><th scope="row">S2</th><td>国際航路</td><td>メルザ（ラディナの河口港）（N3） ↔ アラド（サヴィラの西岸港）（N5）</td><td>ラウハルとルアナを結ぶ大洋横断航路。中央の島列とルアナ西方の島列の間を通る。</td></tr><tr id="route-S3"><th scope="row">S3</th><td>国際航路</td><td>アラド（サヴィラの西岸港）（N5） ↔ テルマ（ヴァルネの西岸港）（N4）</td><td>ルアナ西岸を南北に結ぶ。テルマから木材・加工品や工業製品を運び、アラドで他大陸行きの船に積み替える。</td></tr><tr id="route-S4"><th scope="row">S4</th><td>国際航路</td><td>アラド（サヴィラの西岸港）（N5） ↔ ルヴァル（オルセナの北東沿岸港）（N6）</td><td>アラドとルヴァルを結ぶ。ルヴァルから鉱産物を運び、両地域の一般貨物も扱う。</td></tr><tr id="route-A1"><th scope="row">A1</th><td>国際航空路</td><td>リルの内陸交通拠点（N1） ↔ ローデン（ヴァルネの山麓拠点）（N4）</td><td>リルとルアナ北部の旅客・商用便。大洋の北寄りを横断する。 <a href="#lil-node-darumalo-airport">ダルマロ国際空港への接続</a></td></tr><tr id="route-A2"><th scope="row">A2</th><td>国際航空路</td><td>クレナ（ケルダの首都）（N2） ↔ ミレク（サヴィラの内陸交通拠点）（N5）</td><td>ラウハル北部の内陸とルアナ南部を結ぶ旅客・航空貨物便。</td></tr><tr id="route-A3"><th scope="row">A3</th><td>国際航空路</td><td>デレム（ラディナの流域拠点）（N3） ↔ カレト（オルセナの内陸交通拠点）（N6）</td><td>デレムとカレトを南北に結ぶ旅客・航空貨物便。研究者の往来や観測機器の輸送にも使う。</td></tr><tr id="route-L1"><th scope="row">L1</th><td>陸上回廊</td><td>リルの内陸交通拠点（N1） ↔ クレナ（ケルダの首都）（N2）</td><td>ゴラマロ山脈を越える国際鉄道・道路の回廊。ケルダからリルへ鉱産物や毛織物を運び、リルからは機械や交換部品を送る。谷筋を調べ、峠かトンネルかを決める。 <a href="#lil-node-gora-border">ゴラ東部の国境連絡点への接続</a></td></tr><tr id="route-L2"><th scope="row">L2</th><td>陸上回廊</td><td>クレナ（ケルダの首都）（N2） ↔ デレム（ラディナの流域拠点）（N3）</td><td>ケルダのクレナとラディナのデレムを結ぶ。ケルダから鉱産物を、ラディナから穀物や加工食品を運ぶ。</td></tr><tr id="route-L3"><th scope="row">L3</th><td>陸上回廊</td><td>ローデン（ヴァルネの山麓拠点）（N4） ↔ ミレク（サヴィラの内陸交通拠点）（N5）</td><td>ルアナの山地の西側を通り、北部と南部の物流を結ぶ国際鉄道・道路の回廊。</td></tr></tbody></table></section>
+
+<section id="lil-transport"><h2>リル連邦の都市と交通網</h2>
+<p>リル連邦の拡大図。白丸は都市、ひし形は国際交通の接続点。地図上の拠点や経路を選ぶと、一覧で詳細を確認できます。</p>
+<div class="transport-controls" role="group" aria-label="リル連邦の交通網の表示"><label><input type="checkbox" data-layer="lil-rivers">河川（太線は本流・細線は支流と分流）</label><label><input type="checkbox" data-layer="lil-rail" checked><span class="route-key"><svg width="32" height="12" aria-hidden="true"><path d="M2 6H30" stroke="#70ebcb" stroke-width="4" stroke-dasharray=""/></svg></span>鉄道</label><label><input type="checkbox" data-layer="lil-road" checked><span class="route-key"><svg width="32" height="12" aria-hidden="true"><path d="M2 6H30" stroke="#ffd47c" stroke-width="4" stroke-dasharray="4 2.5"/></svg></span>道路</label></div>
+<div id="fia-move" class="transport-controls" role="group" aria-label="フィアの引っ越し経路の表示"><label><input type="checkbox" data-layer="fia-family"><span class="route-key"><svg width="32" height="12" aria-hidden="true"><path d="M2 6H30" stroke="#b3efff" stroke-width="4" stroke-dasharray=""/></svg></span>フィアの家族</label><label><input type="checkbox" data-layer="fia-household"><span class="route-key"><svg width="32" height="12" aria-hidden="true"><path d="M2 6H30" stroke="#ffb2df" stroke-width="4" stroke-dasharray="5 3"/></svg></span>フィアの家財</label> <a href="#fia-move-details">引っ越し経路の詳細</a></div>
+<div class="map lil-map"><svg viewBox="64 534 422 437" xmlns="http://www.w3.org/2000/svg" aria-label="リル連邦の都市と交通網"><image href="../assets/atlas-display.webp" width="1536" height="1024"/><g id="lil-rivers" style="display:none" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="383,750 373,772 358,787 339,796 319,805 301,811 286,821 279,835 274,852 266,870 263,890 261,908 254,925 259,949" stroke="#123d46" stroke-width="4.4"/><polyline points="383,750 373,772 358,787 339,796 319,805 301,811 286,821 279,835 274,852 266,870 263,890 261,908 254,925 259,949" stroke="#7fbcff" stroke-width="2.75"/><polyline points="285,773 292,788 297,805 301,811" stroke="#123d46" stroke-width="3.025"/><polyline points="285,773 292,788 297,805 301,811" stroke="#7fbcff" stroke-width="1.375"/><polyline points="261,908 251,917 237,922 226,933 214,939" stroke="#123d46" stroke-width="3.025"/><polyline points="261,908 251,917 237,922 226,933 214,939" stroke="#7fbcff" stroke-width="1.375"/><polyline points="254,925 271,926 285,934 298,942" stroke="#123d46" stroke-width="3.025"/><polyline points="254,925 271,926 285,934 298,942" stroke="#7fbcff" stroke-width="1.375"/><text x="321" y="879" text-anchor="middle" paint-order="stroke" font-size="11.55" font-weight="800" fill="#e2fff2" stroke="#123d46" stroke-width="2.2">ウェダウィナ大河</text><polyline points="274,741 262,751 245,756 228,758 210,764 192,772 179,776 164,782 150,784" stroke="#123d46" stroke-width="4.4"/><polyline points="274,741 262,751 245,756 228,758 210,764 192,772 179,776 164,782 150,784" stroke="#7fbcff" stroke-width="2.75"/><polyline points="268,676 267,691 262,702 259,719 253,735 250,745 245,751 228,758" stroke="#123d46" stroke-width="3.025"/><polyline points="268,676 267,691 262,702 259,719 253,735 250,745 245,751 228,758" stroke="#7fbcff" stroke-width="1.375"/><text x="206" y="747" text-anchor="middle" paint-order="stroke" font-size="11.55" font-weight="800" fill="#e2fff2" stroke="#123d46" stroke-width="2.2">ミレス川</text></g><g id="lil-rail" fill="none" stroke-linecap="round" stroke-linejoin="round"><a href="#lil-route-R1" aria-label="西岸幹線"><title>西岸幹線</title><polyline points="212,627 221,659 221,718 227,766 257,821 246,855 247,886 250,899 248,910" stroke="transparent" stroke-width="8"/><polyline points="212,627 221,659 221,718 227,766 257,821 246,855 247,886 250,899 248,910" stroke="#152b34" stroke-width="4.5" stroke-dasharray=""/><polyline points="212,627 221,659 221,718 227,766 257,821 246,855 247,886 250,899 248,910" stroke="#70ebcb" stroke-width="2.2" stroke-dasharray=""/></a><a href="#lil-route-R2" aria-label="セラナ地域線"><title>セラナ地域線</title><polyline points="212,627 242,651 259,690 265,725 259,773 257,821" stroke="transparent" stroke-width="8"/><polyline points="212,627 242,651 259,690 265,725 259,773 257,821" stroke="#152b34" stroke-width="4.5" stroke-dasharray=""/><polyline points="212,627 242,651 259,690 265,725 259,773 257,821" stroke="#70ebcb" stroke-width="2.2" stroke-dasharray=""/></a><a href="#lil-route-R3" aria-label="東部幹線"><title>東部幹線</title><polyline points="257,821 290,805 321,775 354,766 388,745 365,707 340,681 351,619 377,631 406,646" stroke="transparent" stroke-width="8"/><polyline points="257,821 290,805 321,775 354,766 388,745 365,707 340,681 351,619 377,631 406,646" stroke="#152b34" stroke-width="4.5" stroke-dasharray=""/><polyline points="257,821 290,805 321,775 354,766 388,745 365,707 340,681 351,619 377,631 406,646" stroke="#70ebcb" stroke-width="2.2" stroke-dasharray=""/></a><a href="#lil-route-R4" aria-label="空港連絡線"><title>空港連絡線</title><polyline points="388,745 365,777 328,806" stroke="transparent" stroke-width="8"/><polyline points="388,745 365,777 328,806" stroke="#152b34" stroke-width="4.5" stroke-dasharray=""/><polyline points="388,745 365,777 328,806" stroke="#70ebcb" stroke-width="2.2" stroke-dasharray=""/></a></g><g id="lil-road" fill="none" stroke-linecap="round" stroke-linejoin="round"><a href="#lil-route-D1" aria-label="西岸幹線道路"><title>西岸幹線道路</title><polyline points="212,627 190,657 183,702 199,734 207,775 238,799 257,821 271,856 269,874 247,886 244,898 248,910" stroke="transparent" stroke-width="8"/><polyline points="212,627 190,657 183,702 199,734 207,775 238,799 257,821 271,856 269,874 247,886 244,898 248,910" stroke="#152b34" stroke-width="4.5" stroke-dasharray="4 2.5"/><polyline points="212,627 190,657 183,702 199,734 207,775 238,799 257,821 271,856 269,874 247,886 244,898 248,910" stroke="#ffd47c" stroke-width="2.2" stroke-dasharray="4 2.5"/></a><a href="#lil-route-D2" aria-label="森林外縁道"><title>森林外縁道</title><polyline points="259,690 278,727 279,773 257,821" stroke="transparent" stroke-width="8"/><polyline points="259,690 278,727 279,773 257,821" stroke="#152b34" stroke-width="4.5" stroke-dasharray="4 2.5"/><polyline points="259,690 278,727 279,773 257,821" stroke="#ffd47c" stroke-width="2.2" stroke-dasharray="4 2.5"/></a><a href="#lil-route-D3" aria-label="東部幹線道路"><title>東部幹線道路</title><polyline points="257,821 286,825 328,806 364,813 380,781 388,745 376,701 363,664 351,619 382,621 406,646" stroke="transparent" stroke-width="8"/><polyline points="257,821 286,825 328,806 364,813 380,781 388,745 376,701 363,664 351,619 382,621 406,646" stroke="#152b34" stroke-width="4.5" stroke-dasharray="4 2.5"/><polyline points="257,821 286,825 328,806 364,813 380,781 388,745 376,701 363,664 351,619 382,621 406,646" stroke="#ffd47c" stroke-width="2.2" stroke-dasharray="4 2.5"/></a></g><g id="fia-family" style="display:none" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><polyline points="247,886 246,855 257,821" stroke="#152b34" stroke-width="8" stroke-dasharray=""/><polyline points="247,886 246,855 257,821" stroke="#b3efff" stroke-width="7" stroke-dasharray=""/><polyline points="257,821 259,773 265,725 259,690" stroke="#152b34" stroke-width="8" stroke-dasharray=""/><polyline points="257,821 259,773 265,725 259,690" stroke="#b3efff" stroke-width="7" stroke-dasharray=""/></g><g id="fia-household" style="display:none" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><circle cx="247" cy="886" r="7" stroke="#ffb2df" stroke-width="2"/><polyline points="247,886 246,855 257,821" stroke="#152b34" stroke-width="3.7" stroke-dasharray="5 3"/><polyline points="247,886 246,855 257,821" stroke="#ffb2df" stroke-width="2.7" stroke-dasharray="5 3"/><polyline points="257,821 259,773 265,725 259,690" stroke="#152b34" stroke-width="3.7" stroke-dasharray="5 3"/><polyline points="257,821 259,773 265,725 259,690" stroke="#ffb2df" stroke-width="2.7" stroke-dasharray="5 3"/><circle cx="259" cy="690" r="7" stroke="#ffb2df" stroke-width="2"/></g><g class="lil-markers" text-anchor="middle"><a href="#lil-node-seramira" aria-label="セラミラ"><title>セラミラ</title><circle cx="212" cy="627" r="3.6" fill="#fff" stroke="#152b34" stroke-width="1.5"/><text x="203" y="617">セラミラ</text></a><a href="#lil-node-norasera" aria-label="ノラセラ"><title>ノラセラ</title><circle cx="259" cy="690" r="3.6" fill="#fff" stroke="#152b34" stroke-width="1.5"/><text x="252" y="706">ノラセラ</text></a><a href="#lil-node-gorahal" aria-label="ゴラハル"><title>ゴラハル</title><circle cx="351" cy="619" r="3.6" fill="#fff" stroke="#152b34" stroke-width="1.5"/><text x="351" y="608">ゴラハル</text></a><a href="#lil-node-darumalo" aria-label="ダルマロ"><title>ダルマロ</title><circle cx="388" cy="745" r="3.6" fill="#fff" stroke="#152b34" stroke-width="1.5"/><text x="397" y="735">ダルマロ</text></a><a href="#lil-node-wedamira" aria-label="ウェダミラ"><title>ウェダミラ</title><circle cx="257" cy="821" r="3.6" fill="#fff" stroke="#152b34" stroke-width="1.5"/><text x="212" y="809">ウェダミラ</text></a><a href="#lil-node-wedalua" aria-label="ウェダルア"><title>ウェダルア</title><circle cx="247" cy="886" r="3.6" fill="#fff" stroke="#152b34" stroke-width="1.5"/><text x="200" y="884">ウェダルア</text></a><a href="#lil-node-wedalua-port" aria-label="ウェダルア港"><title>ウェダルア港</title><path d="M248 906 l4 4 -4 4 -4 -4Z" fill="#ffd3f4" stroke="#152b34" stroke-width="1.5"/><text x="308" y="926">ウェダルア港</text></a><a href="#lil-node-darumalo-airport" aria-label="ダルマロ国際空港"><title>ダルマロ国際空港</title><path d="M328 802 l4 4 -4 4 -4 -4Z" fill="#ffd3f4" stroke="#152b34" stroke-width="1.5"/><text x="378" y="840">ダルマロ国際空港</text></a><a href="#lil-node-gora-border" aria-label="ゴラ東部の国境連絡点"><title>ゴラ東部の国境連絡点</title><path d="M406 642 l4 4 -4 4 -4 -4Z" fill="#ffd3f4" stroke="#152b34" stroke-width="1.5"/><text x="407" y="639">国境連絡点</text></a></g></svg></div>
+<p class="note">地図上の位置は設計案です。人口はノラセラの既存設定と、新たに提案する各都市の人口を掲載しています。<a href="lil-transport.json">都市と交通網のデータ</a></p>
+<h3 id="fia-move-details">フィアの引っ越し</h3>
+<p>旧居のあるウェダルアからノラセラへ。線は鉄道区間、家財の経路に表示する丸い輪は市内のトラック区間を示します。家族と家財の鉄道区間は同じで、乗る列車とウェダミラでの乗り継ぎ・積み替え先が異なります。<a href="../daily-life/norasera-map.html#fia-arrival">ノラセラ市内の到着経路</a></p>
+<h4>フィアの家族</h4><ol><li>ウェダルア駅から西岸幹線の北行き旅客列車に乗る。 <a href="#lil-route-R1">R1</a></li><li>ウェダミラの旅客駅でセラナ地域線の普通列車に乗り換え、ノラセラ南部の駅で降りる。 <a href="#lil-route-R2">R2</a></li></ol><h4>フィアの家財</h4><ol><li>引っ越し業者のトラックが旧居で家財を引き取り、ウェダルアの鉄道貨物取扱所へ運ぶ。</li><li>ほかの小口貨物とまとめて西岸幹線の貨物列車で運び、ウェダミラの内陸物流拠点で積み替える。 <a href="#lil-route-R1">R1</a></li><li>セラナ地域線の地域貨物列車でノラセラ南部の貨物駅まで運ぶ。 <a href="#lil-route-R2">R2</a></li><li>地元の引っ越し用トラックに積み替え、生活道路を通って新居に届ける。</li></ol>
+<h3>都市・国際接続点</h3>
+<table><thead><tr><th scope="col">拠点</th><th scope="col">州</th><th scope="col">人口</th><th scope="col">役割</th></tr></thead><tbody><tr id="lil-node-seramira"><th scope="row">セラミラ</th><td>セラナ州</td><td>620,000人</td><td>連邦首都の候補。行政・教育・医療の中心。州間旅客の乗換駅と都市圏向けの鉄道貨物ターミナルを置く。</td></tr><tr id="lil-node-norasera"><th scope="row">ノラセラ</th><td>セラナ州</td><td>18,000人</td><td>タルナ大森林外縁の街。南部の駅で地域列車と貨物を扱い、宅配や市場への配送を地元の事業者が担う。</td></tr><tr id="lil-node-gorahal"><th scope="row">ゴラハル</th><td>ゴラ州</td><td>240,000人</td><td>ゴラマロ山脈の西麓。発電設備や素材工場を支え、山越え区間の運行管理と貨物列車の組成を担う。</td></tr><tr id="lil-node-darumalo"><th scope="row">ダルマロ</th><td>ダルノル州</td><td>260,000人</td><td>精密機器・鉄道車両の生産と保守の拠点。州間幹線とゴラ方面の列車が接続する。</td></tr><tr id="lil-node-wedamira"><th scope="row">ウェダミラ</th><td>ウェダナ州</td><td>390,000人</td><td>ウェダウィナ大河沿いの商業・食品加工都市。内陸コンテナ拠点で鉄道とトラックを積み替える。</td></tr><tr id="lil-node-wedalua"><th scope="row">ウェダルア</th><td>ウェダナ州</td><td>310,000人</td><td>ウェダウィナ大河の河口港湾都市。鉄道・道路と港をつなぎ、一般貨物と燃料を扱う。</td></tr><tr id="lil-node-wedalua-port"><th scope="row">ウェダルア港</th><td>ウェダナ州</td><td>—</td><td>国際航路S1のリル側拠点。河口の既存水路に沿って進入する。コンテナ埠頭と燃料埠頭の位置は、水深・洪水・湿地を調べて決める。 <a href="#route-S1">国際経路 S1</a></td></tr><tr id="lil-node-darumalo-airport"><th scope="row">ダルマロ国際空港</th><td>ダルノル州</td><td>—</td><td>国際航空路A1のリル側拠点。ダルマロ市街から空港連絡鉄道と道路で接続する。滑走路の位置は地盤と進入経路を調べて決める。 <a href="#route-A1">国際経路 A1</a></td></tr><tr id="lil-node-gora-border"><th scope="row">ゴラ東部の国境連絡点</th><td>ゴラ州</td><td>—</td><td>陸上回廊L1に接続する山越え区間のリル側入口。国境の検査施設、トンネルの位置と規格は未決。 <a href="#route-L1">国際経路 L1</a></td></tr></tbody></table>
+<h3>鉄道と道路</h3>
+<table><thead><tr><th scope="col">路線</th><th scope="col">種別</th><th scope="col">経由地</th><th scope="col">役割</th></tr></thead><tbody><tr id="lil-route-R1"><th scope="row">西岸幹線</th><td>鉄道</td><td>セラミラ → ウェダミラ → ウェダルア → ウェダルア港</td><td>首都候補のセラミラと河口港を結ぶ旅客・貨物幹線。港への最終区間は貨物支線。</td></tr><tr id="lil-route-R2"><th scope="row">セラナ地域線</th><td>鉄道</td><td>セラミラ → ノラセラ → ウェダミラ</td><td>森林の外縁を通り、ノラセラの通学・通勤と小口貨物を支える。ウェダミラで州間幹線に接続する。</td></tr><tr id="lil-route-R3"><th scope="row">東部幹線</th><td>鉄道</td><td>ウェダミラ → ダルマロ → ゴラハル → ゴラ東部の国境連絡点</td><td>河口側の物流拠点と工業都市を結ぶ。ゴラハルから国際回廊L1へ接続する。</td></tr><tr id="lil-route-R4"><th scope="row">空港連絡線</th><td>鉄道</td><td>ダルマロ → ダルマロ国際空港</td><td>州間列車から国際航空路A1への乗り継ぎを担う旅客線。</td></tr><tr id="lil-route-D1"><th scope="row">西岸幹線道路</th><td>道路</td><td>セラミラ → ウェダミラ → ウェダルア → ウェダルア港</td><td>集配車、冷蔵車、港湾貨物車が使う幹線道路。</td></tr><tr id="lil-route-D2"><th scope="row">森林外縁道</th><td>道路</td><td>ノラセラ → ウェダミラ</td><td>市場や住宅街への配送を幹線物流につなぐ。</td></tr><tr id="lil-route-D3"><th scope="row">東部幹線道路</th><td>道路</td><td>ウェダミラ → ダルマロ国際空港 → ダルマロ → ゴラハル → ゴラ東部の国境連絡点</td><td>工業・空港貨物を内陸コンテナ拠点へ運び、国際回廊L1に接続する。</td></tr></tbody></table></section>
+
+<section><h2>森林州の昼の長さ（北緯47度）</h2><div class="barrow"><b>冬至</b><div class="track"><div class="bar" style="width:34.64%"></div></div><strong>8.31 h</strong></div><div class="barrow"><b>春分・秋分</b><div class="track"><div class="bar" style="width:50.00%"></div></div><strong>12.00 h</strong></div><div class="barrow"><b>夏至</b><div class="track"><div class="bar" style="width:65.36%"></div></div><strong>15.69 h</strong></div><p class="note">大気屈折・地形を無視。気温・降水量の計算ではない。黄：昼、濃紺：夜。</p><h2>エラ流束と直接依存度</h2><table><tr><th>州</th><th>局所流束 W/m²</th><th>代表種族の依存度</th></tr><tr><td>F</td><td>12–18</td><td>7.31–10.97%</td></tr><tr><td>M</td><td>20–35</td><td>12.19–15.00%</td></tr><tr><td>C</td><td>3–12</td><td>1.83–7.31%</td></tr><tr><td>W</td><td>5–12</td><td>3.05–7.31%</td></tr></table><p class="note">州平均ではなく、居住環境の例。代謝モデルと全球熱収支は既存エラ物理学を参照。</p></section>
+<article><h1 id="ラウナ--地理気候エラ分布-v01設計案">ラウナ —
 地理・気候・エラ分布 v0.1（設計案）</h1>
 <p>2026-12-07。既存の <a
 href="../maps/world-atlas-01.png">概念地図</a>、<a
@@ -32,148 +55,274 @@ href="parameters.json">入力</a> ／ <a href="results.json">計算結果</a>
 ／ <a href="model.py">再計算コード</a> ／ <a
 href="names.json">名称台帳</a></p>
 <h2
-id="名称台帳合意済み2026-12-07">名称台帳（合意済み、2026-12-07）</h2>
+id="名称台帳採用済み2026-12-10更新">名称台帳（採用済み、2026-12-10更新）</h2>
 <p>地名はリル語の名称。成立年代・音変化・他言語の名称は今後設計する。旧地図の記号は安定識別子として残す。</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>地域</th>
 <th>名称</th>
 <th>語源・意味</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
+<td>N2・北部内陸国</td>
+<td>ケルダ（Kelda）、正式国号はケルダ共和国</td>
+<td>未決</td>
+</tr>
+<tr>
+<td>N3・南東部の流域国</td>
+<td>ラディナ（Radina）</td>
+<td>未決</td>
+</tr>
+<tr>
+<td>N4・ルアナ北部</td>
+<td>ヴァルネ（Varne）</td>
+<td>未決</td>
+</tr>
+<tr>
+<td>N5・ルアナ南部</td>
+<td>サヴィラ（Savira）</td>
+<td>未決</td>
+</tr>
+<tr>
+<td>N6・ゴラナ大陸</td>
+<td>オルセナ（Orsena）</td>
+<td>未決</td>
+</tr>
+<tr>
 <td>北西大陸</td>
 <td>ラウハル（Rauhal）</td>
 <td>rau + halu：風の大地</td>
 </tr>
-<tr class="even">
+<tr>
 <td>東方大陸</td>
 <td>ルアナ（Luana）</td>
 <td>lua + na：光の広がり</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>南方大陸</td>
 <td>ゴラナ（Gorana）</td>
 <td>gora + na：山々の広がり</td>
 </tr>
-<tr class="even">
+<tr>
 <td>F・森林州</td>
 <td>セラナ州（Tora Serana）</td>
 <td>sera + na：森の広がり</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>M・山岳州</td>
 <td>ゴラ州（Tora Gora）</td>
 <td>gora：山</td>
 </tr>
-<tr class="even">
+<tr>
 <td>C・地下州</td>
 <td>ダルノル州（Tora Darunor）</td>
 <td>daru + noru：暗い石</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>W・水域州</td>
 <td>ウェダナ州（Tora Wedana）</td>
 <td>weda + na：川の広がり</td>
 </tr>
-<tr class="even">
+<tr>
 <td>リル東部</td>
 <td>ゴラマロ山脈（Goramalo）</td>
 <td>gora + malo：古き山々</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>セラナ州</td>
 <td>タルナ大森林（Taluna）</td>
 <td>talu + na：樹木の広がる地</td>
 </tr>
-<tr class="even">
+<tr>
+<td>セラナ州</td>
+<td>ミレス川（Mires）</td>
+<td>未決</td>
+</tr>
+<tr>
 <td>ウェダナ州</td>
 <td>ウェダウィナ大河（Wedawina）</td>
 <td>weda + wina：大いなる川</td>
+</tr>
+<tr>
+<td>ラディナ</td>
+<td>デルナ大河（Derna）</td>
+<td>未決</td>
 </tr>
 </tbody>
 </table>
 <h2 id="1-大気と海流">1. 大気と海流</h2>
 <p>地球に近い自転・傾斜・大気・海洋、順行自転を仮定すると、大気大循環の基本は地球型になる。熱帯の上昇流と季節移動、亜熱帯高圧帯、中緯度の偏西風、高緯度の寒冷環境を土台とする。北半球の亜熱帯海洋環流は時計回り、南半球は反時計回りを第一近似とする。ただし海盆形状・季節・海水の密度差で変化する。</p>
 <p>リル（N1）の主森林は北緯40–55度の西岸。中緯度西風、海上の熱・水蒸気輸送、内陸山脈の風上斜面の地形性降水により、比較的温和で降水の多い環境を想定する。海盆の西岸ではないので「西岸境界流がリル西海岸に沿って北上する」とはしない。温暖な西岸境界流は大陸の東岸から中緯度の東向き海流へつながる想定。海流図は経度方向の周期境界を含む概念図。低緯度の西岸沿いには冷たい南向きの流れや湧昇が生じ得る。</p>
+<h3 id="リルの気象観測と予報">リルの気象観測と予報</h3>
+<p>リルの西岸では、船を出す時間を決めるため、港の担当者が風や気圧を記録していた。鉄道が広まると、沿岸と内陸の駅でも雨や雪を記録し、線路に水が流れ込む場所や凍りやすい区間を調べるようになった。港と駅は同じ時刻に同じ方法で測った値を持ち寄り、風や気圧の変化を地図に書いて、雨や強風がどちらへ移るかを予測した。</p>
+<p>現在は連邦の気象部門が州や港、鉄道事業者の観測を集め、地域ごとの予報を出す。広域の通信網が整うと、観測値を早く共有し、予報の更新時刻も住民に伝えられるようになった。自治体は予報を受けて点検に備え、学校や鉄道、散策路の担当者は観測値や現地の状況を確かめて運用を決める。<a
+href="../history/index.html">ラウナの歴史年表</a>・<a
+href="../daily-life/norasera-services.md#雪や増水で運用を変えるとき">ノラセラの運用</a></p>
+<p>ノラセラでは市街の雨や雪に加え、小河川の上流にあたるタルナ大森林の雨と、沢の水位を確かめる。市街で雨がやんだあとも、森の上流側で降った雨が沢に流れ込んで水位が上がることがある。森林の担当者は、閉じた散策路を再開する前に水位と足場を確かめる。家庭では地域の予報に加え、学校からの連絡や森林入口の掲示で通学路や散策路の状況を知る。観測網ができた年と観測地点の詳しい位置は未決。</p>
 <h2 id="2-リルの森林と山脈">2. リルの森林と山脈</h2>
 <p>森林州の低地気候案：夏の平均15–22℃、冬の平均0–6℃、年間降水1000–1800
 mm。30–60 mの大型樹木、良好な立地に限り80–100
 m級の樹木を候補とする。気温・降水・標高は計算結果ではなく景観に合わせる設計値。温帯海洋性気候を中心とし、土壌・水・養分・樹木の水輸送などの制約を保つ。山脈の東側には降水の少ない草原や乾燥した内陸が形成されやすい。北緯47度の天文上の昼の長さは夏至15.69時間、冬至8.31時間（理想水平線、大気屈折なし）。</p>
 <p>西方大陸の縦方向の山脈は過去の大陸衝突・造山帯の候補。山脈があることだけで活火山を意味しない。東方大陸の東沖・南方大陸の沖合の火山島列は、海洋プレートの沈み込みに伴う島弧の候補。プレート数・境界線・速度・過去の超大陸・地震や噴火の頻度は未定。高流束域も火山・断層一帯だけに限らず、特殊構造や透過経路の存在によって広い地域に分布し得る。</p>
-<h2 id="3-国家ごとの地理的特色リル以外の国名は未決">3.
-国家ごとの地理的特色（リル以外の国名は未決）</h2>
+<h2 id="3-国家ごとの地理的特色">3. 国家ごとの地理的特色</h2>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>識別子</th>
 <th>地理・気候案</th>
 <th>産業・生活の候補</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>N1 リル</td>
 <td>ラウハル大陸の西岸、温帯森林・山岳・河口</td>
 <td>林業、教育、研究、貿易、精密工業</td>
 </tr>
-<tr class="even">
-<td>N2</td>
+<tr>
+<td>N2 ケルダ</td>
 <td>ラウハル大陸の北部内陸、寒冷な草原・山地、風下乾燥</td>
 <td>牧畜、鉱業、耐寒技術</td>
 </tr>
-<tr class="odd">
-<td>N3</td>
+<tr>
+<td>N3 ラディナ</td>
 <td>同大陸の南東部、平原と流域、亜熱帯〜温帯。赤道近くは湿潤になり得る</td>
 <td>農業、工業、河川交易</td>
 </tr>
-<tr class="even">
-<td>N4</td>
+<tr>
+<td>N4 ヴァルネ</td>
 <td>ルアナ大陸北部、温帯・寒冷森林、山岳</td>
 <td>林業、山岳交通、工業</td>
 </tr>
-<tr class="odd">
-<td>N5</td>
+<tr>
+<td>N5 サヴィラ</td>
 <td>ルアナ大陸南部、亜熱帯〜熱帯、沿岸湿潤・内陸乾燥地域</td>
 <td>海上交易、農業、港湾</td>
 </tr>
-<tr class="even">
-<td>N6</td>
-<td>ゴラナ大陸、低緯度の比較的温暖な沿岸、乾燥内陸、南方の寒冷地域</td>
+<tr>
+<td>N6 オルセナ</td>
+<td>ゴラナ大陸、低緯度側の比較的温暖な北東沿岸、乾燥した内陸、南方の寒冷地域</td>
 <td>資源、エラ研究、農牧業、港湾</td>
 </tr>
 </tbody>
 </table>
 <p>全国家数が6であるとは確定しない。国境は地理だけで決まらず、歴史的な合意・対立・交通路なども反映する。地図の未確定地名、経度、面積・海洋率、国別人口、標高、河川流量は未確定。</p>
+<h3 id="北部内陸の隣国n2">北部内陸の隣国（N2）</h3>
+<p>正式国号はケルダ共和国。現地で使う短い国名はケルダ（Kelda）で、リル語でもこの名を使う。首都のクレナ（Kurena）は、国際交通網にある北部内陸の拠点にあたる。国名の語源は未決。</p>
+<p>ケルダは議会制共和国で、市民が一院制の議会の議員を選び、議会が首相を選ぶ。首相が政府を率い、大統領は国を代表する。鉱山の町と草原の自治体が鉄道や通商の決まりを共通にしたことが、共和国の出発点になった。</p>
+<p>ゴラマロ山脈東麓のラスケル（Raskel）は鉱業の町。山地の鉱山から届く鉱石を選鉱し、鉄道でリルや大陸南東部へ出荷する。町の工房では機械を修理し、寒さに強い部品も造る。</p>
+<p>寒冷で雨の少ない草原では牧畜を営む。水を確保できる集落では飼料を育て、冬に備えて蓄える。厚手の毛織物と保存のきく乳製品が草原の特産品である。</p>
+<p>クレナには山地や草原から荷が集まり、行き先に応じて積み替える。鉄道と道路は西のリルと南東部の流域に通じ、空港からはルアナ南部への便が出る。</p>
+<p>冬も水道や屋外の機械を使えるように、ケルダでは水道管を保温する工法や、機械の凍結を防ぐ技術が発達した。</p>
+<p>山越えの交易が先に発達した。共暦2070年頃を目安とする産業化の時代に鉄道が普及し、鉱産物をまとめて運べるようになった。リルから入った機械を直す工房が増え、寒さで傷みやすい部品を現地で改良するようになった。ケルダでの鉄道開通年や部品の改良が始まった年は未決。<a
+href="../history/README.md">ラウナの歴史年表</a></p>
+<p>ケルダとリルは国境を越える貨物列車の運行を調整し、雪崩や運休の情報を共有する。</p>
+<p>ケルダの気温と降水量の数値、ラスケル周辺のエラ流束、地元の発電規模は未決。<a
+href="../ela/README.md">エラ物理学の設計基準</a></p>
+<h4 id="ケルダの家畜モルク">ケルダの家畜モルク</h4>
+<p>モルク（Molku）はケルダの草原で飼う、地球のヒツジに似た草食の家畜。山麓の草原にいた野生の動物を家畜化したもので、古くから飼われている。群れで草や低木の葉を食べ、密な毛で冬の寒さをしのぐ。</p>
+<p>雪で草が隠れる日は、風を避けられる畜舎で蓄えておいた干し草を与える。暖かくなってから毛を刈り、厚手の織物にする。子が乳を飲む時期は、余った乳を発酵させて固め、乾かして保存する。モルクの肉も食べる。</p>
+<p>現代では草原の集落で集めた毛を工房で糸にして織り、クレナからリルへ鉄道で出荷する。</p>
+<p>地球での比較資料 <a
+href="https://www.fao.org/4/U4900T/u4900T07.htm">モンゴルのヒツジの品種</a>・<a
+href="https://www.fao.org/4/y2647e/y2647e06.htm">牧畜地域での乳製品と保存</a></p>
+<h3 id="ラディナn3">ラディナ（N3）</h3>
+<p>ラディナ（Radina）はラウハル大陸南東部の平原と河川流域に広がる国。世界地図にある内陸の流域拠点はデレム（Derem）、河口港はメルザ（Melza）と呼ぶ。</p>
+<p>暖かい低地では、米に近い穀物リモア（Rimoa）を育てる。水を引いたり抜いたりできる区画に水田を設ける。増水時に川の水が広がる場所を残し、集落や穀物倉庫は一段高い土地に置く。<a
+href="https://www.fao.org/4/i2809e/i2809e.pdf#page=91">地球での比較資料・FAOの水田の水管理</a></p>
+<p>流域の集落は水路や堤防を共同で維持してきた。工業化が進むと、デレムの工房が水門や揚水機の整備を担い、農機具も造るようになった。現在はケルダから鉄道で鉱産物を受け入れ、ケルダへ穀物や加工食品を送る。</p>
+<p>デレムに集まった穀物は船で川を下り、メルザで外航船に積み替える。メルザからはリルの河口港とルアナ南部へ向かう航路がある。</p>
+<h4 id="デルナ大河の流域">デルナ大河の流域</h4>
+<p>デルナ大河（Derna）はラディナ西部の山麓から平原を流れ、南岸のメルザ付近で海に注ぐ。平原の南部で東の丘陵から流れてくる支流が合流する。</p>
+<p>中流の平原では川の水をリモアの水田へ引く。増水すると水が広がる低地を残し、集落や穀物倉庫は一段高い土地に置く。デレムの川沿いの船着き場で穀物を河川船に積み、下流のメルザで外航船に積み替える。</p>
+<p>地図の河川レイヤーでは太線で本流、細線で支流を示す。流域の境界、流量、水位が最も上がりやすい時期は未決。<a
+href="index.html#world-map">世界地図</a>・<a
+href="watersheds.json">河川レイヤーのデータ</a></p>
+<h4
+id="デルナ大河中流の雨季とリモア栽培">デルナ大河中流の雨季とリモア栽培</h4>
+<p>北半球の夏に熱帯の雨の帯が北上する想定で、デルナ大河の中流では第7月から第9月ごろを雨季の目安とする。上流で雨が続けば中流でも水位が上がる。河口付近で雨が多くなる時期はまだ決めていない。<a
+href="../calendar/README.md">ラウナの暦</a>・<a
+href="https://www.noaa.gov/jetstream/tropical/convergence-zone">地球での比較資料・NOAAの熱帯収束帯</a></p>
+<p>水を引いたり抜いたりできる中流の水田では、雨が増え始める頃にリモアの苗を植える。雨が落ち着き、実が熟したら刈り取る。集落では上流の水位も見ながら水門を操作する。<a
+href="https://www.fao.org/4/ai408e/ai408E06.htm">地球での比較資料・FAOの低地稲作と水位</a></p>
+<p>デレムからメルザへ向かう川船は、増水して流れが強いときは出航を見合わせる。雨の少ない時期に水位が下がったときは、一便に積む荷を減らす。</p>
+<h4 id="デレムの水門と揚水機">デレムの水門と揚水機</h4>
+<p>デルナ大河の中流では、集落の水利組合が川と水路の水位を見ながら、田に水を引いたり抜いたりする。水が用水路まで自然に流れないときは揚水機でくみ上げる。川が増水し、排水路に水が戻るおそれがあるときは、排水口の水門を閉める。デレムの工房は各集落の水門と揚水機を修理してきた。雨季に故障が重なると修理部品の到着が遅れたため、よく交換する部品の規格をそろえ、流域の倉庫にも置くようになった。</p>
+<p>今の揚水機は送電網から電力を受ける。雨季に停電すると、流域の排水施設では予備電源を使い、集落を守るための排水を優先する。重要な水門は停電中も手で動かせる。増水時に川の水が広がる低い区画は残す。<a
+href="index.html#デルナ大河中流の雨季とリモア栽培">デルナ大河中流の雨季とリモア栽培</a></p>
+<p>デレムの研究機関はカレトと測定器の校正方法を照らし合わせている。水利施設の更新にあわせて発電候補地を調べるときは、増水の影響を受けにくい高台で発電に使う帯域のエラ流束を測る。水門や揚水機まで送電できるかも、距離を含めて確かめる。水中でのエラの吸収や透過は未検証。発電や予備電源の規模、測定地点の詳しい位置は未決。<a
+href="index.html#カレトのエラ測定と校正">カレトのエラ測定と校正</a>・<a
+href="../ela/index.html#5-文明による利用">エラ発電の条件</a></p>
+<h4 id="メルザの河口と潮">メルザの河口と潮</h4>
+<p>メルザの河口は海水と川の水が混ざる汽水域である。川の流量が少ない時期は海水が上流まで入りやすい。増水と高い潮位が重なると川の水が海へ抜けにくくなり、河口の低地に水が広がることがある。<a
+href="https://pubs.usgs.gov/fs/2018/3022/fs20183022.pdf">地球での比較資料・USGSの河口環境</a>・<a
+href="https://coast.noaa.gov/stormwater-floods/understand/">NOAAの沿岸の浸水資料</a></p>
+<p>港では潮位の予報を現地で測った水位や流れと照らし合わせる。外航船は船底と水底の間隔を十分に確保でき、流れが強すぎない時間帯に入港する。増水で川船が運休すると、川を通って届く荷の積み替えも遅れる。<a
+href="../calendar/index.html#港の潮汐暦">港の潮汐暦</a>・<a
+href="https://marinenavigation.noaa.gov/observations.html">地球での比較資料・NOAAの航行用水位観測</a></p>
+<p>水道の取水口は港より上流に置き、塩分を監視する。塩分が増えて取水を止めている間は、蓄えておいた水を使う。メルザでの潮位差、航路の水深、取水口の詳しい位置は未決。<a
+href="../index.html#science-e">ラウナの潮汐の検討</a></p>
+<h4 id="デルナ大河の水の分け方">デルナ大河の水の分け方</h4>
+<p>昔は、同じ用水路を使う農家が、組ごとに水門を開ける順番を決めていた。揚水機が広まって複数の集落が同時に水をくみ上げるようになると、下流に残る水の量も考える必要が出てきた。今はデレムに上流と中流の水利組合、メルザの水道担当が集まり、流域の取水予定を話し合う。</p>
+<p>雨季の前には、中流の水利組合がリモアの植えつけ予定を持ち寄る。増水が見込まれると、上流の担当者は測った水位や水門を動かす予定を下流に知らせる。各組合はその知らせと現地の水位を見て、取水口と排水口の水門を操作する。<a
+href="index.html#デレムの水門と揚水機">デレムの水門と揚水機</a></p>
+<p>川の水が減ったときは、会議でまずメルザの水道に必要な量と河口まで流す量を見積もる。農業用の取水は組合ごとに時間帯を分け、それでも水が足りなければ取水時間を短くする。メルザは取水口の塩分を測り、取水を止めている間は蓄えておいた水を使う。調整に使う水位や流量の目安、取り決めができた年は未決。<a
+href="index.html#メルザの河口と潮">メルザの河口と潮</a></p>
+<h3 id="ヴァルネn4">ヴァルネ（N4）</h3>
+<p>ヴァルネ（Varne）はルアナ大陸北部の森林と山岳の国。世界地図にある山麓の拠点はローデン（Roden）、西岸の港はテルマ（Telma）と呼ぶ。</p>
+<p>冷涼な山地の針葉樹林から木材を得て、建築用の板材や構造用集成材を造る。集落や道路を雪崩や土砂崩れから守る林では伐採を制限する。伐採が認められた斜面に作業道を通しにくい場合は、丸太を索道のケーブルにつって積み出し場まで運ぶ。<a
+href="https://www.fao.org/sustainable-forest-management/toolbox/modules/mountain-forests/in-more-depth/en/">地球での比較資料・FAOの山地林と林業</a></p>
+<p>林業が機械化されると、ローデンの工房は索道の巻き上げ機やブレーキを整備するようになった。山での運搬に合わせて部品を改良し、貨物用索道の部品も造るようになった。</p>
+<p>テルマからは木材や加工品を船でルアナ南部の港へ運ぶ。ローデンから南へは山地の西側を鉄道と道路が通る。ローデンの空港にはリルとの定期便がある。</p>
+<h3 id="サヴィラn5">サヴィラ（N5）</h3>
+<p>サヴィラ（Savira）はルアナ大陸南部の海上交易国。世界地図にある西岸の港はアラド（Arado）、内陸の交通拠点はミレク（Mirek）と呼ぶ。</p>
+<p>湿潤な沿岸では、水はけのよい斜面でカンキツに近い果物を育て、果実や果汁を出荷する。乾燥した内陸ではキビに近い穀物や豆を育て、畑を広げるときは利用できる水の量に合わせる。内陸で採れた穀物や豆はミレクに集める。<a
+href="https://www.fao.org/4/U3160E/u3160e04.htm">地球での比較資料・FAOの作物と水需要</a></p>
+<p>アラドでは沿岸を行き来する船と外洋船の間で荷を積み替える仕事が育った。航路が遠くまで延びると、暖かい港で果物や加工食品を保管する冷蔵倉庫や、冷蔵貨物を積み替える設備が整った。港の工房ではその冷蔵機器を修理する。</p>
+<p>アラドではラディナのメルザやヴァルネのテルマ、ゴラナ北東部との各航路の間で貨物を積み替える。ミレクにはヴァルネから鉄道と道路が通じ、空港にはケルダのクレナとの便がある。</p>
+<h3 id="オルセナn6">オルセナ（N6）</h3>
+<p>オルセナ（Orsena）はゴラナ大陸の資源・研究の国。世界地図にある北東部の沿岸港はルヴァル（Luvar）、内陸の交通拠点はカレト（Kareto）と呼ぶ。</p>
+<p>比較的温暖な北東沿岸では、水を確保できる谷で穀物や果樹を育てる。乾燥した内陸では水場と草の生え方に合わせて放牧地を使い分ける。内陸の鉱山からは鉱産物をルヴァルへ運び、サヴィラのアラドへ船で出荷する。</p>
+<p>学術革命の時代に、地質調査と並行してエラを測り始めた。内陸と南方の寒冷地に観測所を設け、エラの流束とその周波数帯別の内訳を同じ基準で測って比べる。産業化が進むと、カレトに観測機器を点検し、測定値が基準と合うように調整する工房が育った。<a
+href="../history/README.md">ラウナの歴史年表</a>・<a
+href="../ela/README.md">エラの計測量</a></p>
+<p>カレトとラディナのデレムを結ぶ航空便では、研究者や観測機器も行き来する。鉱石の種類、地域ごとのエラ流束、発電所の立地は未決。</p>
+<h4 id="カレトのエラ測定と校正">カレトのエラ測定と校正</h4>
+<p>オルセナで内陸と南方の寒冷地の観測を比べるようになると、観測地点の差と機器の感度の差を分けて調べる必要が出てきた。観測員は機器をカレトの工房に持ち帰り、同じ試験信号を受けたときの値を基準器の値と比べた。現地では、測った帯域、受信部の向きと地面からの高さ、周囲の地形や建物、測定時刻を記録した。</p>
+<p>現在はカレトとラディナのデレムの研究機関が、比較用の測定器を航空便（A3）で送り合い、同じ測定器を使った両方の試験室の結果を比べる。値が合わなければ、まず輸送の前後で測定器の感度が変わっていないかを確かめ、測り方と結果を見直す。研究者は校正日と測定の不確かさを報告に添え、両地域の観測を比較できるようにする。<a
+href="index.html#route-A3">カレトとデレムを結ぶ航空路</a>・<a
+href="../ela/index.html#計測量">エラの計測量</a></p>
+<p>共通の手順を使い始めた年、基準器の詳しい仕組み、比較に加わるほかの国は未決。</p>
 <h2 id="4-リルの四州とエラの地域差">4. リルの四州とエラの地域差</h2>
 <p>エラの全球平均流束モデル（海洋70%／低流束陸域14%／中高流束陸域13%／地質的高流束域3%）は維持する。地図の紫色は強度概念を示すだけでその面積を測定していない。高流束の3%は広い地質的地域を意味し、紫色の点が占める面積ではない。</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>州</th>
 <th style="text-align: right;">代表的な局所流束の例（W/m²）</th>
 <th>特色</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>F セラナ州（森林州）</td>
 <td style="text-align: right;">12–18</td>
 <td>温帯混交林。森林内の吸収・散乱で局所的に低下し得る</td>
 </tr>
-<tr class="even">
+<tr>
 <td>M ゴラ州（山岳州）</td>
 <td style="text-align: right;">20–35</td>
 <td>山岳・鉱床。エラ研究・発電。環境保全と災害管理が重要</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>C ダルノル州（地下州）</td>
 <td style="text-align: right;">3–12</td>
 <td>洞窟・石灰岩・地下水系。エラは岩石をある程度透過するため光の有無と独立。局地差が大きい</td>
 </tr>
-<tr class="even">
+<tr>
 <td>W ウェダナ州（水域州）</td>
 <td style="text-align: right;">5–12</td>
 <td>大河・河口・沿岸の農業・物流。水中での吸収・透過は未検証</td>
@@ -183,7 +332,37 @@ m級の樹木を候補とする。気温・降水・標高は計算結果では�
 <p>値は居住地の局所的な例で州全域の面積平均ではない。代表知的種族の直接依存度はエラ物理学の基準式
 min(15%, F×0.75×0.5×0.65/40)
 で計算。実際の食性・体形・受容器・行動・遮蔽により変動する。エラは高いほど快適とは限らず、危険な帯域・設備出力・採取による生態系への影響を別に扱う。既存の全球熱収支は再配分しておらず、地域の定量地図ができた段階で面積平均・熱収支を再検証する。</p>
-<h2 id="5-計算と未決事項">5. 計算と未決事項</h2>
+<h2 id="5-国際交通網の設計案">5. 国際交通網の設計案</h2>
+<p><a
+href="index.html">地図の閲覧版</a>で、国際航路、国際航空路、陸上回廊を個別に表示できる。経路を選ぶと、両端の拠点と用途を確認できる。海岸線、国境、州境には元の地図を使う。</p>
+<ul>
+<li><strong>船舶</strong>はリルの河口港からラウハル南岸を回り、N3の河口港からルアナ南部のN5へ渡る。N5の西岸港で、ルアナ北部のN4とゴラナのN6に向かう貨物を積み継ぐ。</li>
+<li><strong>航空</strong>はリルとルアナ北部、ラウハル北部とルアナ南部、ラウハル南東部とゴラナを結ぶ。内陸から他大陸へ旅客や貨物を運べるようにする。</li>
+<li><strong>陸上</strong>はゴラマロ山脈を横断するN1–N2、北部内陸と南東部の流域を結ぶN2–N3、山地の西側を通るN4–N5を主要回廊とする。都市間輸送は鉄道を軸に考え、道路を併用する。山越えの構造や国境での施設配置は地形を詰めてから決める。</li>
+</ul>
+<p>リルとケルダの間では、ゴラマロ山脈を越える交易が発達し、それを支える鉄道と道路が整備された。ケルダからリルへ鉱産物や毛織物を運び、リルからは機械や交換部品を送る。</p>
+<p><a
+href="international-transport.json">拠点と経路の編集データ</a>の座標は、元地図の左上を基準とする画像上の位置。都市名が未決の拠点は、位置と役割で示す。測量済みの投影・縮尺がないため、航行距離、飛行時間、機材の航続距離との照合には使えない。港の進入経路、空路の経由地、鉄道と道路の線形も今後決める。</p>
+<h2 id="6-リル連邦の主要都市と国内交通">6.
+リル連邦の主要都市と国内交通</h2>
+<p><a
+href="index.html#lil-transport">リル連邦の拡大図</a>に主要5都市とノラセラ、鉄道4路線、道路3路線を示す。連邦首都の候補地はセラナ州のセラミラ。ゴラハルはゴラ州の発電・素材工業の拠点、ダルマロはダルノル州の精密機器・鉄道車両の拠点とする。ウェダナ州では、大河沿いの商業都市ウェダミラと河口港湾都市ウェダルアが貨物の積み替えを分担する。</p>
+<p>ウェダルア港から国際航路S1、ダルマロ国際空港から航空路A1、ゴラ東部の国境連絡点から陸上回廊L1につなぐ。世界図の「リルの内陸交通拠点」は航空と陸上交通を一つの点で表しており、拡大図では空港と国境連絡点を別に示す。</p>
+<p>都市名・人口・配置は<a
+href="lil-transport.json">リル連邦の交通データ</a>に記録する。ノラセラの人口約18,000人、州の所属、タルナ大森林外縁という既存設定は引き継ぐ。各都市の人口案は既存の州人口の内数。元地図の星印は中心舞台の候補地として残す。都市と施設の位置は画像上の概略で、線路や道路の測量、駅間距離や所要時間の算出は今後の作業とする。</p>
+<h3 id="ウェダウィナ大河の流域">ウェダウィナ大河の流域</h3>
+<p>ウェダウィナ大河は東の山地から水を集め、ウェダミラのそばを流れる。下流ではウェダルア付近の三角州で流れが分かれ、海に注ぐ。</p>
+<p>ウェダミラの河岸では穀物や木材を川船に積む。内陸コンテナ拠点には農産物や食品加工品が集まり、鉄道やトラックで各地へ送る。ウェダルア港では国内の輸送と外航船がつながる。</p>
+<p>三角州では増水時に水が広がる湿地を残す。外航船は港へ通じる主航路を使う。航路の水深や埠頭の位置は未決。<a
+href="index.html#lil-transport">リル連邦の拡大図</a>・<a
+href="watersheds.json">河川レイヤーのデータ</a></p>
+<h3
+id="ノラセラから海へ流れるミレス川">ノラセラから海へ流れるミレス川</h3>
+<p>ミレス川はセラナ州の低地を流れ、ノラセラの南で市街を通る小河川を受けて西の海に注ぐ。南の低い丘がウェダウィナ大河との分水界にあたる。ノラセラはミレス川の流域にある。</p>
+<p>合流点の詳しい位置、河口の地形、流量は未決。<a
+href="index.html#lil-transport">リル連邦の拡大図</a>・<a
+href="../daily-life/norasera-terrain.md">ノラセラの立地と地形</a></p>
+<h2 id="7-計算と未決事項">7. 計算と未決事項</h2>
 <pre><code>python3 worldbuilding/geography/model.py
 python3 worldbuilding/geography/build_report.py
 python3 worldbuilding/geography/model.py --check
@@ -191,7 +370,7 @@ python3 worldbuilding/geography/build_report.py --check</code></pre>
 <p>昼長：H = arccos(−tan φ tan δ)（極昼・極夜は範囲を制限）、昼長 =
 24H/π。太陽定数の候補1361
 W/m²における大気上端の日平均日射も計算。離心率による距離差、大気・雲・地形遮蔽・海流、エラの局地熱輸送は含まない。気温や降水量を求めるものではない。</p>
-<p>次段階：大陸の緯経度を確定、プレート・標高・流域を数値化し、海流と気候・エラ分布を再評価する。リルの主要都市と各州のサイズ、人口、交通の設定は後続の歴史・政治との連携事項。</p>
+<p>今後は大陸の緯経度を決め、プレート・標高・流域を数値化して、海流と気候・エラ分布を再評価する。都市の範囲や交通線の詳細は、州の面積、人口分布、流域の設定と照らし合わせて決める。</p>
 <p>参考資料（地球の気象・地質の比較）：<a
 href="https://www.noaa.gov/jetstream/global/global-atmospheric-circulations">NOAA
 — Global Atmospheric Circulations</a>、<a
@@ -201,4 +380,5 @@ href="https://pubs.usgs.gov/gip/dynamic/understanding.html">USGS —
 Understanding Plate Motions</a>、<a
 href="https://www.usgs.gov/publications/field-trip-guide-mafic-volcanism-cascade-range-central-oregon-a-volcanic-tectonic">USGS
 — Cascade Range rain shadow</a>。</p>
-</article></main><script>for(const input of document.querySelectorAll("input[data-layer]")){input.addEventListener("change",()=>{document.getElementById(input.dataset.layer).style.display=input.checked?"":"none"})}</script></body></html>
+</article></main>
+<script>for(const input of document.querySelectorAll("input[data-layer]")){input.addEventListener("change",()=>{document.getElementById(input.dataset.layer).style.display=input.checked?"":"none"})}</script></body></html>

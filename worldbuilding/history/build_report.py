@@ -11,6 +11,7 @@ events = data["events"]
 monarchs = data["monarchs"]
 current = data["current_monarch"]
 federation = data["federation"]
+calendar_origin = "\n\n".join(data["calendar"]["origin_details_ja"])
 year = data["reference_year_common_era"]
 assert all(e["start_year"] <= e["end_year"] <= year and e["start_year"] != 0 and e["end_year"] != 0 for e in events)
 assert all(a["start_year"] <= b["start_year"] for a, b in zip(events, events[1:]))
@@ -47,6 +48,12 @@ md = f"""# ラウナ史 — 歴史の大年表
 
 各地の文明発展は同時・均一ではない。共暦元年は国際的な紀年法の成立であり、リル連邦の建国とは異なる。農耕・文字・産業化などの年次はラウナの設定上の目安。資源・通商を巡る対立（2160〜2172年頃）と協定（2172年頃）は、連邦成立の理由を補う新規暫定案であり、戦争の固有名詞や詳細な勝敗は設定していない。
 
+### メルザ紀年協定
+
+{calendar_origin}
+
+[メルザの河口と潮](../geography/index.html#メルザの河口と潮)・[港の潮汐暦](../calendar/index.html#港の潮汐暦)
+
 ## 2. リルはどのように成立したか
 
 {table(["現在の州", "連邦成立以前", "歴史的な特色"], [(r["name_ja"]+"州", r["former_polity_ja"],r["feature_ja"]) for r in data["regions"]])}
@@ -76,7 +83,7 @@ md = f"""# ラウナ史 — 歴史の大年表
 
 ## 5. 覚えておきたい年
 
-- **共暦元年**：共通紀年法の成立。
+- **共暦元年**：メルザ紀年協定の成立。
 - **共暦{federation["established_year"]}年**：リル連邦の成立・連邦憲法制定。
 - **共暦{federation["universal_suffrage_year"]}年**：リルの普通選挙の実現。
 - **共暦{monarchs[-1]["start_year"]}年**：現国王{monarchs[-1]["name_ja"]}の即位。

@@ -182,7 +182,7 @@ def timeline_figure() -> str:
     </div></div><figcaption>年代や各国の歴史は未確定。文明発展を一本道とせず、地域ごとの異なる歴史を想定する。</figcaption></figure>"""
 
 def map_figure(uri: str) -> str:
-    return f"""<figure><div class="figure-pretitle">WORLD ATLAS / 01 — 概念地図</div><img src="{uri}" alt="ラウナの概念地図。北西の主大陸の西岸にN1、州の拡大図には森林州F、山岳州M、地下州C、水域州W。紫は相対的な魔素強度。"><div class="map-controls"><span>紫：魔素の強い地域 ／ 実線：国境 ／ 破線：州境</span><button type="button" data-open-map>地図を拡大</button></div><div class="state-key"><div><b>F</b>森林州</div><div><b>M</b>山岳州</div><div><b>C</b>地下州</div><div><b>W</b>水域州</div></div><figcaption><b>地図 v0.1（暫定）</b>　N1〜N6は主要国の識別記号であり、海陸比・投影・地理座標・プレート境界・国名は未確定。</figcaption></figure>"""
+    return f"""<figure><div class="figure-pretitle">WORLD ATLAS / 01 — 概念地図</div><img src="{uri}" alt="ラウナの概念地図。北西の主大陸の西岸にN1、州の拡大図には森林州F、山岳州M、地下州C、水域州W。紫は相対的な魔素強度。"><div class="map-controls"><span>紫：魔素の強い地域 ／ 実線：国境 ／ 破線：州境</span><button type="button" data-open-map>地図を拡大</button></div><div class="state-key"><div><b>F</b>森林州</div><div><b>M</b>山岳州</div><div><b>C</b>地下州</div><div><b>W</b>水域州</div></div><figcaption><b>地図 v0.1（暫定）</b>　N1〜N6は主要国の識別記号であり、海陸比・投影・地理座標・プレート境界は未確定。</figcaption></figure>"""
 
 def file_link(path: Path, label: str, description: str, mime=None) -> str:
     return f'<a class="filecard" href="{data_uri(path,mime)}" download="{E(path.name)}"><strong>{E(label)} ↓</strong><small>{E(description)}</small></a>'

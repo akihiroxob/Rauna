@@ -16,7 +16,7 @@
 | [calendar/README.md](calendar/README.md) | 天文・暦と週制度（v0.1に対する追補） |
 | [calendar/index.html](calendar/index.html) | 天文・暦の閲覧版と月齢モデル |
 | [geography/README.md](geography/README.md) | 地理・気候・エラ分布の設計案と根拠 |
-| [geography/index.html](geography/index.html) | 地図レイヤー・昼長・地域エラ流束 |
+| [geography/index.html](geography/index.html) | 世界地図・国際交通網・リル連邦の都市と交通網・昼長・地域エラ流束 |
 | [species/README.md](species/README.md) | 知的種族の六系統・共通祖先・身体設計 |
 | [species/index.html](species/index.html) | 知的種族の閲覧版と身長の目安 |
 | [history/README.md](history/README.md) | 歴史の大年表・連邦成立・歴代君主（作業版） |
@@ -26,6 +26,14 @@
 | [economy/README.md](economy/README.md) | 人口・通貨・所得・物価の基準 |
 | [economy/index.html](economy/index.html) | 経済の閲覧版 |
 | [ミルナとノラセラの暮らし](daily-life/README.md) | 人物、家庭、学校、コンパクトでの交流 |
+| [ノラセラの一年](daily-life/norasera-year.md) | 季節ごとの家族、学校、市場、交通と年渡りの暮らし |
+| [ノラセラの家族・学校・街の予定](daily-life/norasera-household-year.md) | 家族の勤務と迎え、友達と会う機会、季節で変わる予定 |
+| [ノラセラの立地と地形](daily-life/norasera-terrain.md) | 森・丘・沢・市街の位置関係と、雪や増水の影響 |
+| [年渡りと荒天時のノラセラ](daily-life/norasera-services.md) | 3日間の公共サービスと、雪・増水時の運用案 |
+| [ノラセラ市街地図](daily-life/norasera-map.html) | 施設の配置案、徒歩経路、フィアの到着経路 |
+| [ミルナの家とノラセラ初等学校](daily-life/milna-school.html) | 家と学校の間取り、朝の支度と放課後の動線 |
+| [ミルナの一日](daily-life/simulation-player.html) | 日付から学校日・週末・長期休暇を判定する日課の試作 |
+| [世界設定の更新方針と作業順](setting-maintenance.md) | 設定の扱い、地図と生活シミュレーションの作業順 |
 | [リル連邦の交通とエラ動力](transport/README.md) | 都市間交通、エネルギー供給、車両・船舶・航空機の設計案 |
 | [maps/world-atlas-01.png](maps/world-atlas-01.png) | 惑星の概念地図・魔素分布・国家・州 |
 | [sim/README.md](sim/README.md) | 再計算するための方法 |
@@ -35,7 +43,7 @@
 | sim/summarize.py | 既存ログを集計するPythonスクリプト |
 | SHA256SUMS.txt | この版のファイルのチェックサム |
 
-新しい世界設定を作るときは世界設定書を最初に読む。定量的な設定を変更する場合は科学検証記録を確認し、必要に応じて再計算する。未決事項は世界設定書の末尾を参照。
+世界設定はこのディレクトリ内の資料を基準とする。新しい設定を作る前に世界設定書と分野別の追補を読み、同じ項目に後から修正が入っていれば追補を参照する。定量的な設定を変更するときは科学検証記録を確認し、必要に応じて再計算する。
 
 図は概念図、二重衛星の安定性は限定的な数値検証結果であり、架空物理の実在や数十億年の安定は証明していない。
 
@@ -49,7 +57,7 @@
 
 地理・気候の設計案は [geography/index.html](geography/index.html) で閲覧できます。元地図を保持し、風・海流・地質・エラ流束の概念レイヤーを追加しました。
 
-天文・暦は [calendar/index.html](calendar/index.html) で閲覧できます。古代5日制・現代7日制を合意事項として記録し、30日均等暦などの暫定案と月齢計算を収録しています。
+天文・暦は [calendar/index.html](calendar/index.html) で閲覧できます。古代5日制・現代7日制を合意事項として記録し、30日均等暦、時・分・秒の単位と月齢計算を収録しています。
 
 エラ物理学は [ela/index.html](ela/index.html) で閲覧できます。直接依存度5〜15％を目標に、全球熱収支・生物の代謝・発電を定量化した作業基準です（詳細は [ela/README.md](ela/README.md)）。
 
@@ -63,6 +71,9 @@ Python 3.9+（Python標準ライブラリのみ）と pandoc が必要。リポ�
 
 ```bash
 python3 worldbuilding/scripts/build_atlas.py
+python3 worldbuilding/daily-life/build_map.py
+python3 worldbuilding/daily-life/build_milna_school.py
+python3 worldbuilding/daily-life/build_simulation.py
 ```
 
 閲覧用HTMLは生成物。Markdownを本文の編集原本として扱うこと。惑星パラメータJSONとCSVは概要・検証図のデータに使用する。大幅な章構成変更、検証条件の変更、図の構成変更はビルドスクリプト内の章と図の対応を合わせて更新する。

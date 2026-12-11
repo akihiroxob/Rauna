@@ -35,7 +35,7 @@ for k in range(math.ceil(duration/s1)):
     if offset <= tol: pair_count += 1
 width = math.acos(2*A["near_full_illumination_fraction"]-1)/math.pi
 
-# Civil calendar is a candidate, while the seven-day continuous week was agreed.
+# The calendar structure is agreed. Date offsets do not require an absolute epoch.
 def leap(y):
     assert y >= 1
     return y%4 == 0 and (y%100 != 0 or y%400 == 0)
@@ -71,7 +71,7 @@ assert leap(2460) and not leap(2500) and leap(2800)
 assert date_to_index(2,1,1)-date_to_index(1,0,5)==1
 assert date_to_index(5,1,1)-date_to_index(4,0,6)==1
 result = {
-    "status": "mean_period_model_and_provisional_calendar",
+    "status": "mean_period_model_and_agreed_calendar_structure",
     "astronomy": {"outer":outer,"inner":inner,
                   "mean_mutual_longitude_conjunction_days":1/abs(1/s2-1/s1),
                   "twelve_outer_lunations_days":12*s1,
