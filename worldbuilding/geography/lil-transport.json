@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1",
+  "status": "design_proposal",
+  "view_box": [64, 534, 422, 437],
+  "nodes": {
+    "seramira": {
+      "name": "セラミラ", "roman": "Seramira", "state": "F", "kind": "city",
+      "at": [212, 627], "label_at": [203, 617], "population": 620000,
+      "role": "連邦首都の候補。行政・教育・医療の中心。州間旅客の乗換駅と都市圏向けの鉄道貨物ターミナルを置く。"
+    },
+    "norasera": {
+      "name": "ノラセラ", "state": "F", "kind": "city",
+      "at": [259, 690], "label_at": [252, 706], "population": 18000,
+      "role": "タルナ大森林外縁の街。南部の駅で地域列車と貨物を扱い、宅配や市場への配送を地元の事業者が担う。"
+    },
+    "gorahal": {
+      "name": "ゴラハル", "roman": "Gorahal", "state": "M", "kind": "city",
+      "at": [351, 619], "label_at": [351, 608], "population": 240000,
+      "role": "ゴラマロ山脈の西麓。発電設備や素材工場を支え、山越え区間の運行管理と貨物列車の組成を担う。"
+    },
+    "darumalo": {
+      "name": "ダルマロ", "roman": "Darumalo", "state": "C", "kind": "city",
+      "at": [388, 745], "label_at": [397, 735], "population": 260000,
+      "role": "精密機器・鉄道車両の生産と保守の拠点。州間幹線とゴラ方面の列車が接続する。"
+    },
+    "wedamira": {
+      "name": "ウェダミラ", "roman": "Wedamira", "state": "W", "kind": "city",
+      "at": [257, 821], "label_at": [212, 809], "population": 390000,
+      "role": "ウェダウィナ大河沿いの商業・食品加工都市。内陸コンテナ拠点で鉄道とトラックを積み替える。"
+    },
+    "wedalua": {
+      "name": "ウェダルア", "roman": "Wedalua", "state": "W", "kind": "city",
+      "at": [247, 886], "label_at": [200, 884], "population": 310000,
+      "role": "ウェダウィナ大河の河口港湾都市。鉄道・道路と港をつなぎ、一般貨物と燃料を扱う。"
+    },
+    "wedalua-port": {
+      "name": "ウェダルア港", "state": "W", "kind": "port",
+      "at": [248, 910], "label_at": [308, 926], "international_node": "N1-port", "international_route": "S1",
+      "role": "国際航路S1のリル側拠点。河口の既存水路に沿って進入する。コンテナ埠頭と燃料埠頭の位置は、水深・洪水・湿地を調べて決める。"
+    },
+    "darumalo-airport": {
+      "name": "ダルマロ国際空港", "state": "C", "kind": "airport",
+      "at": [328, 806], "label_at": [378, 840], "international_node": "N1-inland", "international_route": "A1",
+      "role": "国際航空路A1のリル側拠点。ダルマロ市街から空港連絡鉄道と道路で接続する。滑走路の位置は地盤と進入経路を調べて決める。"
+    },
+    "gora-border": {
+      "name": "ゴラ東部の国境連絡点", "state": "M", "kind": "border",
+      "at": [406, 646], "label_at": [407, 639], "international_node": "N1-inland", "international_route": "L1",
+      "role": "陸上回廊L1に接続する山越え区間のリル側入口。国境の検査施設、トンネルの位置と規格は未決。"
+    }
+  },
+  "routes": [
+    {"id":"R1","mode":"rail","name":"西岸幹線","nodes":["seramira","wedamira","wedalua","wedalua-port"],"via":[[[221,659],[221,718],[227,766]],[[246,855]],[[250,899]]],"role":"首都候補のセラミラと河口港を結ぶ旅客・貨物幹線。港への最終区間は貨物支線。"},
+    {"id":"R2","mode":"rail","name":"セラナ地域線","nodes":["seramira","norasera","wedamira"],"via":[[[242,651]],[[265,725],[259,773]]],"role":"森林の外縁を通り、ノラセラの通学・通勤と小口貨物を支える。ウェダミラで州間幹線に接続する。"},
+    {"id":"R3","mode":"rail","name":"東部幹線","nodes":["wedamira","darumalo","gorahal","gora-border"],"via":[[[290,805],[321,775],[354,766]],[[365,707],[340,681]],[[377,631]]],"role":"河口側の物流拠点と工業都市を結ぶ。ゴラハルから国際回廊L1へ接続する。"},
+    {"id":"R4","mode":"rail","name":"空港連絡線","nodes":["darumalo","darumalo-airport"],"via":[[[365,777]]],"role":"州間列車から国際航空路A1への乗り継ぎを担う旅客線。"},
+    {"id":"D1","mode":"road","name":"西岸幹線道路","nodes":["seramira","wedamira","wedalua","wedalua-port"],"via":[[[190,657],[183,702],[199,734],[207,775],[238,799]],[[271,856],[269,874]],[[244,898]]],"role":"集配車、冷蔵車、港湾貨物車が使う幹線道路。"},
+    {"id":"D2","mode":"road","name":"森林外縁道","nodes":["norasera","wedamira"],"via":[[[278,727],[279,773]]],"role":"市場や住宅街への配送を幹線物流につなぐ。"},
+    {"id":"D3","mode":"road","name":"東部幹線道路","nodes":["wedamira","darumalo-airport","darumalo","gorahal","gora-border"],"via":[[[286,825]],[[364,813],[380,781]],[[376,701],[363,664]],[[382,621]]],"role":"工業・空港貨物を内陸コンテナ拠点へ運び、国際回廊L1に接続する。"}
+  ],
+  "journeys": {
+    "fia-move": {
+      "status": "design_proposal",
+      "origin": "wedalua",
+      "destination": "norasera",
+      "itineraries": [
+        {
+          "id": "family", "name": "フィアの家族",
+          "legs": [
+            {"mode": "rail", "route": "R1", "from": "wedalua", "to": "wedamira", "detail": "ウェダルア駅から西岸幹線の北行き旅客列車に乗る。"},
+            {"mode": "rail", "route": "R2", "from": "wedamira", "to": "norasera", "detail": "ウェダミラの旅客駅でセラナ地域線の普通列車に乗り換え、ノラセラ南部の駅で降りる。"}
+          ]
+        },
+        {
+          "id": "household", "name": "フィアの家財",
+          "legs": [
+            {"mode": "truck", "at": "wedalua", "detail": "引っ越し業者のトラックが旧居で家財を引き取り、ウェダルアの鉄道貨物取扱所へ運ぶ。"},
+            {"mode": "rail", "route": "R1", "from": "wedalua", "to": "wedamira", "detail": "ほかの小口貨物とまとめて西岸幹線の貨物列車で運び、ウェダミラの内陸物流拠点で積み替える。"},
+            {"mode": "rail", "route": "R2", "from": "wedamira", "to": "norasera", "detail": "セラナ地域線の地域貨物列車でノラセラ南部の貨物駅まで運ぶ。"},
+            {"mode": "truck", "at": "norasera", "detail": "地元の引っ越し用トラックに積み替え、生活道路を通って新居に届ける。"}
+          ]
+        }
+      ]
+    }
+  }
+}

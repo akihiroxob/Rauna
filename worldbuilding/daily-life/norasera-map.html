@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ノラセラ市街地図 | ラウナ</title><style>
+:root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#233c31;background:#f6f3e9}
+*{box-sizing:border-box}body{margin:0}a{color:#215847;text-underline-offset:.18em}
+header,main{max-width:1500px;margin:auto;padding:22px clamp(16px,4vw,55px)}
+header{padding-block:32px 16px}nav{display:flex;flex-wrap:wrap;gap:.55rem 1.4rem;font-size:.87rem}h1{margin:.55rem 0 0;font-size:clamp(2rem,4vw,3.4rem);letter-spacing:.04em;line-height:1.15}h2{font-size:1.12rem;margin:0 0 .55rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(224px,270px);gap:22px;align-items:start}
+.map-scroll{overflow:auto;border:1px solid #a5ae94;border-radius:12px;background:#f3ebd8}
+svg{display:block;width:100%;min-width:670px;height:auto}
+.district{fill:#58664f;font-size:35px;text-anchor:middle;letter-spacing:4px;font-weight:700;opacity:.83}
+.map-reference{color:#35483b;fill:currentColor;font:600 28px system-ui}
+polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.local-road{stroke:#aa9678;stroke-width:23}.road-interior{stroke:#fcf1d9;stroke-width:16}
+.bridge-deck{stroke:#786f5b;stroke-width:23}.bridge-surface{stroke:#f5e8cb;stroke-width:15}
+.walk-base{stroke:#8e816b;stroke-width:5;stroke-dasharray:9 8}
+.rail-base{stroke:#424c48;stroke-width:15}.rail-center{stroke:#eee8d2;stroke-width:5;stroke-dasharray:3 10}
+.walk-active{stroke:#33725c;stroke-width:13}.passenger{stroke:#356799;stroke-width:13}
+.freight{stroke:#a14666;stroke-width:8;stroke-dasharray:17 9}.truck{stroke:#ad5b28;stroke-width:11;stroke-dasharray:12 11}
+.place{color:#243e32}.place text,.rail-direction{fill:currentColor;font-weight:750;font-size:29px;text-anchor:middle;stroke:#faf2dc;stroke-width:9;paint-order:stroke;stroke-linejoin:round}
+.place circle{fill:#fff3d7;stroke:currentColor;stroke-width:6}.place.home{color:#844c38}.place.nature{color:#39644b}.place.transit{color:#3c5170}
+.place .leader{stroke:currentColor;stroke-width:2;fill:none;opacity:.4}.rail-direction{font-size:24px}
+.panel{padding:17px;background:#fffcf2;border:1px solid #d0cbb7;border-radius:12px}.panel section+section{border-top:1px solid #e2d9c6;margin-top:18px;padding-top:16px}
+.options{display:grid;gap:.35rem}label{display:flex;align-items:center;gap:.5rem;cursor:pointer}input{flex:none;accent-color:#295a46}
+.option-time{margin-left:auto;font-weight:700;white-space:nowrap}.note{color:#526457;font-size:.9rem}
+.key{display:inline-block;width:19px;border-top:3px solid #356799;margin-right:.35rem}.key.freight{border-color:#a14666;border-top-style:dashed}.key.truck{border-color:#ad5b28;border-top-style:dashed}
+.description{max-width:74ch;margin-top:24px}
+.trail-table{width:100%;border-collapse:collapse;font-size:.9rem;text-align:left;margin-bottom:1rem}
+.trail-table th,.trail-table td{padding:.4rem;border-top:1px solid #d0cbb7}
+.trail-table td:nth-child(2){white-space:nowrap}
+@media(max-width:820px){.layout{display:flex;flex-direction:column}.panel{order:-1;width:100%}.map-scroll{width:100%}.options{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+</style></head>
+<body><header>
+<nav aria-label="関連資料"><a href="index.html">ミルナとノラセラの暮らし</a><a href="milna-school.html">ミルナの家と学校の間取り</a><a href="../geography/index.html#lil-node-norasera">リル連邦の交通網</a><a href="../geography/index.html#fia-move">フィアの州間移動</a></nav>
+<h1>ノラセラ市街地図</h1>
+</header><main>
+<div class="layout">
+<div class="map-scroll" tabindex="0" aria-label="ノラセラ中心部の地図。横にスクロールできます">
+<svg viewBox="0 0 2000 1540" role="img" aria-labelledby="map-title">
+<title id="map-title">ノラセラの住宅街、中心街、鉄道駅と貨物駅</title>
+<rect width="2000" height="1540" fill="#f3ebd8"/>
+
+<defs>
+  <pattern id="woods" width="60" height="52" patternUnits="userSpaceOnUse">
+    <path d="M10 22l9-16 9 16h-6v7h-6v-7zm29 23 8-15 8 15h-5v5h-6v-5z" fill="#58785c" opacity=".53"/>
+  </pattern>
+  <pattern id="housing" width="65" height="68" patternUnits="userSpaceOnUse">
+    <rect x="9" y="9" width="20" height="14" rx="2" fill="#c7aa88"/>
+    <rect x="35" y="32" width="15" height="18" rx="2" fill="#c7aa88"/>
+    <circle cx="20" cy="47" r="5" fill="#a2a378"/>
+  </pattern>
+  <pattern id="fields" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+    <path d="M0 1H26" stroke="#cbbb76" stroke-width="4" opacity=".65"/>
+  </pattern>
+</defs>
+<path d="M0 0H2000V245L1770 253 1618 192 1490 223 1280 229 1200 280 1050 310 920 286 728 338 534 291 450 320 290 310 160 365 0 316Z" fill="#a9bd91"/>
+<path d="M0 0H2000V245L1770 253 1618 192 1490 223 1280 229 1200 280 1050 310 920 286 728 338 534 291 450 320 290 310 160 365 0 316Z" fill="url(#woods)"/>
+<path d="M60 490L465 398 555 504 676 582 656 777 516 856 146 911 60 765Z M1690 850L1940 801 1993 927 1963 1102 1750 1112Z" fill="#eadeca"/>
+<path d="M60 490L465 398 555 504 676 582 656 777 516 856 146 911 60 765Z M1690 850L1940 801 1993 927 1963 1102 1750 1112Z" fill="url(#housing)"/>
+<path d="M699 444Q801 387 908 443T936 590Q806 641 685 573Z" fill="#c5d3a1" stroke="#a2b58c" stroke-width="4"/>
+<path d="M1280 380q115-95 234-19t48 123q-159 47-266-5zm46 40q105-69 185 0m-149 26q66-34 109-3" transform="translate(120 0)" fill="none" stroke="#b5ad84" stroke-width="4"/>
+<path d="M27 1250L450 1305 512 1540H0Z M1665 1430L1760 1475 2000 1520V1540H1630Z" fill="url(#fields)"/>
+<path d="M1550 -20C1436 173 1535 308 1325 494S1227 737 1267 886 1165 1068 1182 1220 1120 1440 1150 1560" fill="none" stroke="#aac5c7" stroke-width="28"/>
+<path d="M1550 -20C1436 173 1535 308 1325 494S1227 737 1267 886 1165 1068 1182 1220 1120 1440 1150 1560" fill="none" stroke="#d1e4db" stroke-width="11"/>
+<g class="district"><text x="620" y="166">タルナ大森林</text><text x="282" y="910">北西住宅街</text><text x="970" y="1035">中心街</text><text x="1520" y="773">東部</text><text x="375" y="1405">南部農地</text></g>
+<g class="map-reference">
+  <path d="M1867 188V89l-13 23m13-23 13 23" fill="none" stroke="currentColor" stroke-width="6"/>
+  <text x="1867" y="73" text-anchor="middle">北</text>
+  <path d="M80 1456v-10h300v10m-150-10v10" fill="none" stroke="currentColor" stroke-width="5"/>
+  <text x="80" y="1500">0</text><text x="380" y="1500" text-anchor="end">300 m</text>
+</g>
+<polyline class="local-road" points="2000,1375 1770,1375 1670,1280 1670,1130 1460,1130 1220,1130 1010,1130 1010,1255"/><polyline class="road-interior" points="2000,1375 1770,1375 1670,1280 1670,1130 1460,1130 1220,1130 1010,1130 1010,1255"/><polyline class="rail-base" points="0,1140 235,1160 515,1278 1010,1278 1275,1278 1755,1420 2000,1495"/><polyline class="rail-center" points="0,1140 235,1160 515,1278 1010,1278 1275,1278 1755,1420 2000,1495"/><polyline class="rail-base" points="1240,1320 1330,1320 1415,1320 1470,1336 1755,1420"/><polyline class="rail-center" points="1240,1320 1330,1320 1415,1320 1470,1336 1755,1420"/><polyline class="bridge-deck" points="1235,925 1305,925"/><polyline class="bridge-surface" points="1235,925 1305,925"/><polyline class="walk-base" points="410,555 590,555 590,680 710,680 710,795 770,795"/><polyline class="walk-base" points="770,795 770,875 950,875 950,915"/><polyline class="walk-base" points="950,915 1030,915 1030,960 1130,960"/><polyline class="walk-base" points="1130,960 1130,925 1270,925 1460,925 1460,915"/><polyline class="walk-base" points="410,555 410,440 290,440 290,310 1050,310"/><polyline class="walk-base" points="1050,310 1050,230 950,230 950,165 820,165"/><polyline class="walk-base" points="820,165 820,110 1020,110 1020,82.5 1455,82.5 1455,115"/><polyline class="walk-base" points="1455,115 1340,115 1340,185 1215,185 1215,250"/><polyline class="walk-base" points="1215,250 1215,267 1110,267 1110,292 1050,292 1050,310"/><polyline class="walk-base" points="410,555 215,555 215,735"/><g id="walk-school"><polyline class="walk-active" points="410,555 590,555 590,680 710,680 710,795 770,795"/></g><g id="walk-plaza" style="display:none"><polyline class="walk-active" points="410,555 590,555 590,680 710,680 710,795 770,795"/><polyline class="walk-active" points="770,795 770,875 950,875 950,915"/></g><g id="walk-plaza-from-school" style="display:none"><polyline class="walk-active" points="770,795 770,875 950,875 950,915"/></g><g id="walk-library-from-home" style="display:none"><polyline class="walk-active" points="410,555 590,555 590,680 710,680 710,795 770,795"/><polyline class="walk-active" points="770,795 770,875 950,875 950,915"/><polyline class="walk-active" points="950,915 1030,915 1030,960 1130,960"/></g><g id="walk-library-from-school" style="display:none"><polyline class="walk-active" points="770,795 770,875 950,875 950,915"/><polyline class="walk-active" points="950,915 1030,915 1030,960 1130,960"/></g><g id="walk-market-from-library" style="display:none"><polyline class="walk-active" points="1130,960 1130,925 1270,925 1460,925 1460,915"/></g><g id="walk-market-from-home" style="display:none"><polyline class="walk-active" points="410,555 590,555 590,680 710,680 710,795 770,795"/><polyline class="walk-active" points="770,795 770,875 950,875 950,915"/><polyline class="walk-active" points="950,915 1030,915 1030,960 1130,960"/><polyline class="walk-active" points="1130,960 1130,925 1270,925 1460,925 1460,915"/></g><g id="walk-forest" style="display:none"><polyline class="walk-active" points="410,555 410,440 290,440 290,310 1050,310"/></g><g id="walk-forest-loop" style="display:none"><polyline class="walk-active" points="1050,310 1050,230 950,230 950,165 820,165"/><polyline class="walk-active" points="820,165 820,110 1020,110 1020,82.5 1455,82.5 1455,115"/><polyline class="walk-active" points="1455,115 1340,115 1340,185 1215,185 1215,250"/><polyline class="walk-active" points="1215,250 1215,267 1110,267 1110,292 1050,292 1050,310"/></g><g id="walk-grandmother" style="display:none"><polyline class="walk-active" points="410,555 215,555 215,735"/></g>
+<g id="fia-passenger" style="display:none"><polyline class="passenger" points="2000,1495 1755,1420 1275,1278 1010,1278 1010,1255"/></g>
+<g id="fia-freight" style="display:none"><polyline class="freight" points="2000,1495 1755,1420 1470,1336 1415,1320 1330,1320"/><polyline class="truck" points="1330,1320 1395,1360 1565,1360 1670,1280 1670,1130 1810,1130 1810,1050"/></g>
+<text class="rail-direction" x="200" y="1108">← R2 セラミラ方面</text>
+<text class="rail-direction" x="1820" y="1330">D2 ウェダミラ方面 →</text>
+<text class="rail-direction" x="1800" y="1510">R2 ウェダミラ方面 →</text>
+<g id="place-milna-home" class="place home"><title>ミルナの家</title><circle cx="410" cy="555" r="13"/><text x="410" y="519">ミルナの家</text></g><g id="place-school" class="place civic"><title>ノラセラ初等学校</title><path class="leader" d="M770 795 L700 751"/><circle cx="770" cy="795" r="13"/><text x="700" y="751">ノラセラ初等学校</text></g><g id="place-plaza" class="place civic"><title>中央広場</title><path class="leader" d="M950 915 L921 961"/><circle cx="950" cy="915" r="13"/><text x="921" y="961">中央広場</text></g><g id="place-library" class="place civic"><title>図書館</title><circle cx="1130" cy="960" r="13"/><text x="1130" y="914">図書館</text></g><g id="place-market-bridge" class="place civic"><title>市場橋</title><path class="leader" d="M1270 925 L1286 985"/><circle cx="1270" cy="925" r="13"/><text x="1286" y="985">市場橋</text></g><g id="place-market" class="place civic"><title>市場</title><circle cx="1460" cy="915" r="13"/><text x="1460" y="870">市場</text></g><g id="place-forest-entry" class="place nature"><title>森林入口</title><path class="leader" d="M1050 310 L1070 268"/><circle cx="1050" cy="310" r="13"/><text x="1070" y="268">森林入口</text></g><g id="place-forest-grove" class="place nature"><title>混交林の広場</title><circle cx="820" cy="165" r="13"/><text x="820" y="128">混交林の広場</text></g><g id="place-forest-stream" class="place nature"><title>沢の観察台</title><path class="leader" d="M1455 115 L1420 70"/><circle cx="1455" cy="115" r="13"/><text x="1420" y="70">沢の観察台</text></g><g id="place-forest-fallen-tree" class="place nature"><title>苔むした倒木</title><path class="leader" d="M1215 250 L1220 203"/><circle cx="1215" cy="250" r="13"/><text x="1220" y="203">苔むした倒木</text></g><g id="place-grandmother-meeting" class="place home"><title>エルナの家</title><path class="leader" d="M215 735 L218 787"/><circle cx="215" cy="735" r="13"/><text x="218" y="787">エルナの家</text></g><g id="place-passenger-station" class="place transit"><title>ノラセラ駅</title><path class="leader" d="M1010 1255 L973 1199"/><circle cx="1010" cy="1255" r="13"/><text x="973" y="1199">ノラセラ駅</text></g><g id="place-freight-station" class="place transit"><title>ノラセラ貨物駅</title><circle cx="1330" cy="1320" r="13"/><text x="1330" y="1259">ノラセラ貨物駅</text></g><g id="place-logistics-yard" class="place transit"><title>物流・宅配集配所</title><circle cx="1480" cy="1410" r="13"/><text x="1480" y="1483">物流・宅配集配所</text></g><g id="place-market-warehouse" class="place transit"><title>市場倉庫</title><path class="leader" d="M1600 955 L1611 1008"/><circle cx="1600" cy="955" r="13"/><text x="1611" y="1008">市場倉庫</text></g><g id="place-delivery-area" class="place home"><title>住宅街への配送口</title><path class="leader" d="M1810 1050 L1790 1106"/><circle cx="1810" cy="1050" r="13"/><text x="1790" y="1106">住宅街への配送口</text></g><g id="place-botanical-institute" class="place civic"><title>植物研究所</title><circle cx="1570" cy="650" r="13"/><text x="1570" y="601">植物研究所</text></g><g id="place-nature-park" class="place nature"><title>自然公園</title><circle cx="805" cy="495" r="13"/><text x="805" y="451">自然公園</text></g><g id="place-stargazing-hill" class="place nature"><title>星見の丘</title><circle cx="1510" cy="397" r="13"/><text x="1510" y="354">星見の丘</text></g><g id="place-workshops" class="place transit"><title>技術工房・車両整備</title><circle cx="680" cy="1390" r="13"/><text x="680" y="1450">技術工房・車両整備</text></g></svg></div>
+<aside class="panel">
+<section><h2>徒歩経路</h2><div class="options"><label><input type="radio" name="walking" data-layer="walk-school" checked>ミルナの家 → ノラセラ初等学校<span class="option-time">8分</span></label><label><input type="radio" name="walking" data-layer="walk-plaza">ミルナの家 → 中央広場<span class="option-time">12分</span></label><label><input type="radio" name="walking" data-layer="walk-plaza-from-school">ノラセラ初等学校 → 中央広場<span class="option-time">4分</span></label><label><input type="radio" name="walking" data-layer="walk-library-from-home">ミルナの家 → 図書館<span class="option-time">15分</span></label><label><input type="radio" name="walking" data-layer="walk-library-from-school">ノラセラ初等学校 → 図書館<span class="option-time">7分</span></label><label><input type="radio" name="walking" data-layer="walk-market-from-library">図書館 → 市場<span class="option-time">5分</span></label><label><input type="radio" name="walking" data-layer="walk-market-from-home">ミルナの家 → 市場<span class="option-time">20分</span></label><label><input type="radio" name="walking" data-layer="walk-forest">ミルナの家 → 森林入口<span class="option-time">15分</span></label><label><input type="radio" name="walking" data-layer="walk-forest-loop">タルナ大森林の周回<span class="option-time">23分</span></label><label><input type="radio" name="walking" data-layer="walk-grandmother">ミルナの家 → エルナの家<span class="option-time">5分</span></label></div>
+<p class="note">選んだ経路を緑で表示します。</p></section>
+<section id="fia-arrival"><h2>フィアの到着</h2>
+<div class="options">
+<label><input type="checkbox" data-layer="fia-passenger"><span><span class="key"></span>家族の列車</span></label>
+<label><input type="checkbox" data-layer="fia-freight"><span><span class="key freight"></span>家財の列車とトラック</span></label>
+</div>
+<p class="note"><span class="key truck"></span>橙色の破線は、貨物駅から住宅街へ向かう配送区間です。</p></section>
+</aside></div>
+<div class="description">
+<p>市街地の中心部を描いた配置案。徒歩経路は毎分75 mを目安に、既存の徒歩時間に合わせて配置しました。縮尺はこの市街図の設計用です。</p>
+<section id="forest-loop"><h2>タルナ大森林の周回</h2>
+<p>入口から散策路を一周して入口に戻るまで、歩く時間は合計23分。</p>
+<table class="trail-table"><thead><tr><th scope="col">区間</th><th scope="col">徒歩</th><th scope="col">到着地での観察・行動</th></tr></thead>
+<tbody><tr><th scope="row">森林入口 → 混交林の広場</th><td>5分</td><td>広葉樹の葉と針葉樹の葉を見比べ、落ちている球果の形を描く。</td></tr><tr><th scope="row">混交林の広場 → 沢の観察台</th><td>10分</td><td>沢を流れる水と、流れに乗った落ち葉の向きを見る。</td></tr><tr><th scope="row">沢の観察台 → 苔むした倒木</th><td>5分</td><td>倒木についた苔と、苔のない木肌の色や模様を見比べる。</td></tr><tr><th scope="row">苔むした倒木 → 森林入口</th><td>3分</td><td>入口で出発の支度をする。</td></tr></tbody></table></section>
+<p>家族の列車はウェダミラ方面からセラナ地域線（R2）で旅客駅に着きます。家財は同じ方面から来る貨物列車で南部の貨物駅に着き、トラックで住宅街へ向かいます。配送口は経路を示すための候補地点で、新居の位置と住所は未決です。</p>
+<p><a href="norasera-map.json">施設と経路の編集データ</a></p>
+</div></main><script>
+for(const input of document.querySelectorAll('input[data-layer]')){
+  input.addEventListener('change',()=>{
+    if(input.type==='radio'){
+      for(const option of document.querySelectorAll('input[name=walking]')){
+        document.getElementById(option.dataset.layer).style.display=option.checked?'':'none';
+      }
+    }else{
+      document.getElementById(input.dataset.layer).style.display=input.checked?'':'none';
+    }
+  });
+}
+function selectLinkedRoute(){
+  const route = {'#forest-loop':'forest-loop','#walk-market-from-home':'market-from-home'}[location.hash];
+  if(!route) return;
+  const option = document.querySelector(`input[data-layer="walk-${route}"]`);
+  option.checked = true;
+  option.dispatchEvent(new Event('change'));
+}
+window.addEventListener('hashchange',selectLinkedRoute);
+selectLinkedRoute();
+</script></body></html>

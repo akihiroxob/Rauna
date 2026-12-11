@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミルナの一日 | ラウナ</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#e7eee4;background:#162721;color-scheme:dark;--mint:#d3ecb4;--line:#3e5447;--muted:#b4c3b6}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{color:inherit;background:#253b30;border:1px solid #496151;border-radius:8px;padding:.42rem .7rem}button{cursor:pointer}button:hover{background:#365243}a{color:var(--mint);text-underline-offset:.24em}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #e4cc9a;outline-offset:3px}
+main{max-width:1240px;margin:auto;padding:clamp(16px,4vw,44px)}header nav{display:flex;flex-wrap:wrap;gap:.7rem 1.3rem;font-size:.85rem}h1{font-family:serif;font-size:clamp(2.35rem,6vw,4.4rem);font-weight:550;letter-spacing:.075em;line-height:1.15;margin:.6rem 0 1.4rem}h2{margin:0;font-size:1rem;color:var(--muted);font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.85fr);gap:18px}.card{background:#20352b;border:1px solid var(--line);border-radius:16px;min-width:0}.map-card{overflow:hidden}.map-header{padding:.9rem 1.15rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.map-header span{color:var(--muted);font-size:.85rem}.map-card svg{width:100%;height:auto;display:block;background:#dce5c9}
+.side{padding:clamp(15px,2.5vw,24px);display:flex;flex-direction:column;gap:1rem}.clock{font-size:clamp(2.6rem,7vw,4rem);font-weight:550;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--mint)}.clock-label,.note{color:var(--muted);font-size:.83rem}.state{border-block:1px solid var(--line);padding:.9rem 0;min-height:120px}.place{font-size:1.15rem;font-weight:700;margin:.2rem 0}.activity{margin:0;overflow-wrap:anywhere}
+fieldset{margin:0;border:0;padding:0;min-width:0}legend{margin-bottom:.5rem;font-weight:650}.choices{display:flex;gap:.45rem;flex-wrap:wrap}.choice{position:relative}.choice input{position:absolute;opacity:0}.choice span{display:block;cursor:pointer;border:1px solid var(--line);padding:.4rem .65rem;border-radius:8px;font-size:.9rem}.choice input:checked+span{color:#14271b;background:var(--mint);border-color:var(--mint)}.choice input:focus-visible+span{outline:2px solid #e4cc9a;outline-offset:3px}.arrival{font-size:.88rem;margin:.6rem 0 0;color:var(--muted)}
+.transport{grid-column:1/-1;padding:1rem 1.2rem}.timeline label{display:block;color:var(--muted);font-size:.87rem}.timeline input{width:100%;margin:.6rem 0;accent-color:#c6e3aa}.ends,.controls,.shortcuts{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.ends{justify-content:space-between;font-size:.8rem;color:var(--muted)}.controls{margin:.8rem 0 0}.play{background:var(--mint);color:#14271b;border-color:var(--mint);min-width:76px;font-weight:700}.play:hover{background:#e5f3c9}.shortcuts{margin:.65rem 0 0}.shortcuts button{font-size:.83rem}.note{margin:.8rem 0 0}
+.map-label{font:600 34px system-ui,sans-serif;fill:#294435;paint-order:stroke;stroke:#e4ebd4;stroke-width:8;stroke-linejoin:round}.district{fill:#607754;font:600 37px serif;letter-spacing:6px;text-anchor:middle}.map-reference{color:#35483b;fill:currentColor;font:600 28px system-ui}.road{fill:none;stroke:#f6eee0;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}.route{fill:none;stroke:#51734e;stroke-width:10;stroke-dasharray:18 14;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-row:1}.transport{grid-row:2}.state{min-height:auto}}
+.notebook{grid-column:1/-1;padding:1rem 1.2rem}.notebook header,.notebook article{padding:0}.notebook-status{margin:.4rem 0 .75rem;color:var(--muted);font-size:.88rem}.notebook-entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.8rem}.notebook article{padding:.75rem .9rem;background:#283e31;border:1px solid var(--line);border-radius:10px}.notebook h3{font-size:1.02rem;margin:.6rem 0 .3rem}.notebook p,.notebook summary{font-size:.9rem}.notebook summary{color:var(--mint);cursor:pointer}.notebook button{font-size:.82rem}.notebook-link{display:inline-block;margin-top:.45rem;font-size:.86rem}.notebook-link[hidden]{display:none}
+.date{font-size:1.08rem;font-weight:650;margin:0}.date-context{color:var(--muted);font-size:.86rem;margin:.12rem 0 .55rem}.date-controls,.date-fields{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}.date-fields{margin-top:.45rem}.date-fields input{width:6ch;background:#263c30;border:1px solid var(--line);border-radius:6px;padding:.3rem}.date-fields label{font-size:.85rem}.date-picker{margin-top:.45rem;font-size:.85rem}.date-picker summary{cursor:pointer;color:var(--mint)}
+.layout[hidden]{display:none}.closed-card{max-width:570px;margin:1rem auto;padding:clamp(18px,5vw,36px)}.closed-card h2{font-family:serif;font-size:1.65rem;color:var(--mint)}.closed-card input{width:7ch;background:#263c30;border:1px solid var(--line);border-radius:6px;padding:.4rem}.closed-form{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin-top:1rem}.closed-form button{min-width:88px}#closed-error{color:#f4beaa}
+</style>
+</head>
+<body><main>
+<header>
+<nav aria-label="関連資料"><a href="index.html">ノラセラの暮らし</a><a href="norasera-map.html">市街地図</a><a href="norasera-map.html#forest-loop">森林の散策路</a><a href="milna-school.html">家と学校の間取り</a></nav>
+<h1>ミルナの一日</h1>
+</header>
+<div class="layout" id="open-view">
+<section class="card map-card" aria-label="ミルナの位置">
+<div class="map-header"><h2>ノラセラ</h2><span>屋内にいるときは建物の位置を表示</span></div>
+<svg id="map" role="img" aria-label="ノラセラの概略図とミルナの位置">
+<rect width="100%" height="100%" fill="#f3ebd8"/>
+
+<defs>
+  <pattern id="woods" width="60" height="52" patternUnits="userSpaceOnUse">
+    <path d="M10 22l9-16 9 16h-6v7h-6v-7zm29 23 8-15 8 15h-5v5h-6v-5z" fill="#58785c" opacity=".53"/>
+  </pattern>
+  <pattern id="housing" width="65" height="68" patternUnits="userSpaceOnUse">
+    <rect x="9" y="9" width="20" height="14" rx="2" fill="#c7aa88"/>
+    <rect x="35" y="32" width="15" height="18" rx="2" fill="#c7aa88"/>
+    <circle cx="20" cy="47" r="5" fill="#a2a378"/>
+  </pattern>
+  <pattern id="fields" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+    <path d="M0 1H26" stroke="#cbbb76" stroke-width="4" opacity=".65"/>
+  </pattern>
+</defs>
+<path d="M0 0H2000V245L1770 253 1618 192 1490 223 1280 229 1200 280 1050 310 920 286 728 338 534 291 450 320 290 310 160 365 0 316Z" fill="#a9bd91"/>
+<path d="M0 0H2000V245L1770 253 1618 192 1490 223 1280 229 1200 280 1050 310 920 286 728 338 534 291 450 320 290 310 160 365 0 316Z" fill="url(#woods)"/>
+<path d="M60 490L465 398 555 504 676 582 656 777 516 856 146 911 60 765Z M1690 850L1940 801 1993 927 1963 1102 1750 1112Z" fill="#eadeca"/>
+<path d="M60 490L465 398 555 504 676 582 656 777 516 856 146 911 60 765Z M1690 850L1940 801 1993 927 1963 1102 1750 1112Z" fill="url(#housing)"/>
+<path d="M699 444Q801 387 908 443T936 590Q806 641 685 573Z" fill="#c5d3a1" stroke="#a2b58c" stroke-width="4"/>
+<path d="M1280 380q115-95 234-19t48 123q-159 47-266-5zm46 40q105-69 185 0m-149 26q66-34 109-3" transform="translate(120 0)" fill="none" stroke="#b5ad84" stroke-width="4"/>
+<path d="M27 1250L450 1305 512 1540H0Z M1665 1430L1760 1475 2000 1520V1540H1630Z" fill="url(#fields)"/>
+<path d="M1550 -20C1436 173 1535 308 1325 494S1227 737 1267 886 1165 1068 1182 1220 1120 1440 1150 1560" fill="none" stroke="#aac5c7" stroke-width="28"/>
+<path d="M1550 -20C1436 173 1535 308 1325 494S1227 737 1267 886 1165 1068 1182 1220 1120 1440 1150 1560" fill="none" stroke="#d1e4db" stroke-width="11"/>
+<g class="district"><text x="620" y="166">タルナ大森林</text><text x="282" y="910">北西住宅街</text><text x="970" y="1035">中心街</text><text x="1520" y="773">東部</text><text x="375" y="1405">南部農地</text></g>
+<g class="map-reference">
+  <path d="M1867 188V89l-13 23m13-23 13 23" fill="none" stroke="currentColor" stroke-width="6"/>
+  <text x="1867" y="73" text-anchor="middle">北</text>
+  <path d="M80 1456v-10h300v10m-150-10v10" fill="none" stroke="currentColor" stroke-width="5"/>
+  <text x="80" y="1500">0</text><text x="380" y="1500" text-anchor="end">300 m</text>
+</g>
+
+<g id="map-roads"></g><g id="map-route"></g><g id="map-places"></g>
+<g id="map-marker" visibility="hidden"><circle r="33" fill="#f4bd86" opacity=".47"/><circle r="18" fill="#965324" stroke="#fff2d6" stroke-width="7"/></g>
+</svg>
+</section>
+<section class="card side" aria-label="ミルナの日課">
+<div>
+<p class="date" id="local-date"></p><p class="date-context" id="day-kind"></p>
+<div class="date-controls"><button type="button" id="previous-day">前の日</button><button type="button" id="next-day">次の日</button><label>天気 <select id="weather"></select></label></div>
+<details class="date-picker"><summary>日付を指定</summary>
+<form id="select-date" class="date-fields">
+<label>共暦 <input id="local-year" type="number" min="1" max="9999" required> 年</label>
+<label>月 <select id="local-month"></select></label>
+<label>日 <input id="local-day" type="number" min="1" required></label>
+<button type="submit">移動</button>
+</form></details>
+</div>
+<div><div class="clock-label">ノラセラの現地時刻</div><time class="clock" id="clock"></time><p class="note" id="reopen-summary" hidden></p></div>
+<div class="state"><h2 id="location-label">居場所</h2><p class="place" id="place"></p><p class="activity" id="activity"></p><a class="notebook-link" id="notebook-link" href="#field-notebook" hidden>観察ノートを開く</a></div>
+<fieldset id="afternoon-choices"><legend>放課後の帰り方</legend><div class="choices" id="options"></div><p class="arrival" id="arrival"></p></fieldset>
+</section>
+<section class="card transport" aria-label="時刻の操作">
+<div class="timeline"><label for="seek">再生時刻</label><input type="range" id="seek" step="1"><div class="ends"><span id="start"></span><span id="end"></span></div></div>
+<div class="controls">
+<button class="play" id="play" type="button">再生</button>
+<button id="back" type="button">−5分</button><button id="forward" type="button">＋5分</button>
+<label for="speed">速度</label><select id="speed"><option value="1">1分／秒</option><option value="3" selected>3分／秒</option><option value="10">10分／秒</option></select>
+<button id="close-lid" type="button">コンパクトを閉じる</button>
+</div>
+<div class="shortcuts" id="shortcuts"></div>
+<p class="note"><span id="day-note"></span> <a href="simulation.json">日課のJSON</a></p>
+</section>
+<section class="card notebook" id="field-notebook" aria-labelledby="notebook-title" hidden>
+<h2 id="notebook-title">ミルナの観察ノート</h2>
+<p class="notebook-status" id="notebook-status"></p>
+<div class="notebook-entries" id="notebook-entries"></div>
+</section>
+<section class="card notebook" id="craft-history" aria-labelledby="craft-title" hidden>
+<h2 id="craft-title">工作の進み具合</h2><p id="craft-progress"></p><p id="craft-items" hidden></p>
+</section>
+</div>
+<section class="card closed-card" id="closed-view" aria-labelledby="closed-title" hidden>
+<h2 id="closed-title">コンパクトを閉じています</h2>
+<p id="closed-at"></p>
+<form class="closed-form" id="reopen-form">
+<label><input id="closed-hours" type="number" min="0" step="1" required> 時間</label>
+<label><input id="closed-minutes" type="number" min="0" step="1" required> 分</label>
+<button class="play" type="submit">開く</button>
+</form>
+<p class="note">閉じていた時間を指定して開きます。上限は<span id="closed-limit"></span>日です。</p>
+<p id="closed-error" role="alert" hidden></p>
+</section>
+<noscript><p>再生にはJavaScriptが必要です。</p></noscript>
+</main>
+<script type="application/json" id="simulation-data">{"schema_version":1,"status":"design_proposal","sources":["norasera-map.json","milna-school.json","school-calendar.json","../calendar/parameters.json"],"calendar":{"civil":{"era_name_ja":"共暦","regular_month_count":12,"regular_month_days":30,"common_year_end_days":5,"leap_year_end_days":6,"leap_rule":"divisible_by_4_except_100_unless_400","year_end_custom":{"ja_working_name":"年渡り","days_ja":["振り返りの日","恵みの日","団らんの日","贈り物の日","迎光の日"],"leap_day":{"ja":"余白の日","position":"before_the_five_days"},"all_days_public_holiday":null}},"civil_time":{"status":"agreed","hours_per_day":24,"minutes_per_hour":60,"seconds_per_minute":60},"weekdays":[{"id":"Dinahoro","name_ja":"ディナホロ","kind":"weekday"},{"id":"Dinamaku","name_ja":"ディナマク","kind":"weekday"},{"id":"Dinamira","name_ja":"ディナミラ","kind":"weekday"},{"id":"Dinasera","name_ja":"ディナセラ","kind":"weekday"},{"id":"Dinatowa","name_ja":"ディナトワ","kind":"weekday"},{"id":"Dinalowa","name_ja":"ディナロワ","kind":"weekend"},{"id":"Dinalopi","name_ja":"ディナロピ","kind":"weekend"}],"school":{"schema_version":1,"start_date":{"year":2460,"month":4,"day":1,"weekday_id":"Dinahoro","status":"provisional_simulation_anchor"},"school_year_start":{"month":4,"day":1},"breaks":[{"id":"summer","name":"夏休み","from":{"month":7,"day":11},"through":{"month":8,"day":10}},{"id":"winter","name":"冬休み","from":{"month":12,"day":21},"through":{"month":1,"day":10}},{"id":"spring","name":"春休み","from":{"month":3,"day":21},"through":{"month":3,"day":30}}],"day_routines":{"school_day":"milna_school_day","weekend":"milna_home_rest_day","school_break":"milna_home_rest_day"},"routine_selection":{"default_weather":"dry","weather_options":{"dry":"雨なし","rain":"雨"},"school_routes_by_weekday":{"Dinahoro":"direct","Dinamaku":"plaza","Dinamira":"library","Dinasera":"direct","Dinatowa":"plaza"},"school_route_on_rain":{"plaza":"direct"},"rest_routines_by_weekday":{"Dinalowa":"milna_home_rest_day","Dinalopi":"milna_rest_day"},"rest_routine_on_rain":{"milna_rest_day":"milna_home_rest_day"}}}},"continuity":{"closed_lid":{"max_elapsed_days":7},"projects":{"bookstand":{"name":"小さな本立て","stages":["厚紙を切り、台と背板の形を作る。","台と背板を組み立て、色をつけて乾かす。","乾いた面を見て、残りの色を塗る。本を立てて仕上がりを確かめる。"]},"forest-ornament":{"name":"木の実と枝の飾り","stages":["枝の組み合わせを考え、ひもで土台を結ぶ。","土台に木の実を留め、つるせるように仕上げる。"]}},"follow_ups":[{"id":"use-bookstand","project_id":"bookstand","days_after_completion":1,"at_event_id":"bedtime-reading","place_id":"home-2f/milna","activity":"昨日作った本立てに、しおりを挟んだ読みかけの本を置く。少し読んでから、またそこへ戻す。","item":{"id":"current-book","name":"読みかけの本","location_name":"小さな本立て"}}],"work_sessions":{"milna_school_day":{"free-time":{"resume_unfinished":true,"project_id":"bookstand"}},"milna_home_rest_day":{"craft":{"project_id":"bookstand"},"craft-afternoon":{"project_id":"bookstand"}},"milna_rest_day":{"craft":{"project_id":"forest-ornament"},"craft-afternoon":{"project_id":"forest-ornament"}}}},"town_id":"norasera","town_map":{"width_m":2000,"height_m":1540,"reference_walking_speed_m_per_min":75},"floors":{"home-1f":{"parent_place_id":"milna-home","name":"ミルナの家・1階","size_m":[10,8]},"home-2f":{"parent_place_id":"milna-home","name":"ミルナの家・2階","size_m":[10,8]},"school-1f":{"parent_place_id":"school","name":"ノラセラ初等学校・1階","size_m":[44,26]},"school-2f":{"parent_place_id":"school","name":"ノラセラ初等学校・2階","size_m":[44,26]}},"places":{"milna-home":{"name":"ミルナの家","kind":"home","town_position_m":[410,555],"floor_connection":{"floor_id":"home-1f","rect_m":[0,8,10,1.15]}},"school":{"name":"ノラセラ初等学校","kind":"civic","town_position_m":[770,795],"floor_connection":{"floor_id":"school-1f","rect_m":[-8,10,8,4]}},"plaza":{"name":"中央広場","kind":"civic","town_position_m":[950,915]},"library":{"name":"図書館","kind":"civic","town_position_m":[1130,960]},"market-bridge":{"name":"市場橋","kind":"civic","town_position_m":[1270,925]},"market":{"name":"市場","kind":"civic","town_position_m":[1460,915]},"forest-entry":{"name":"森林入口","kind":"nature","town_position_m":[1050,310]},"forest-grove":{"name":"混交林の広場","kind":"nature","town_position_m":[820,165],"observation":"広葉樹の葉と針葉樹の葉を見比べ、落ちている球果の形を描く。"},"forest-stream":{"name":"沢の観察台","kind":"nature","town_position_m":[1455,115],"observation":"沢を流れる水と、流れに乗った落ち葉の向きを見る。"},"forest-fallen-tree":{"name":"苔むした倒木","kind":"nature","town_position_m":[1215,250],"observation":"倒木についた苔と、苔のない木肌の色や模様を見比べる。"},"grandmother-meeting":{"name":"エルナの家","kind":"home","town_position_m":[215,735]},"passenger-station":{"name":"ノラセラ駅","kind":"transit","town_position_m":[1010,1255]},"freight-station":{"name":"ノラセラ貨物駅","kind":"transit","town_position_m":[1330,1320]},"logistics-yard":{"name":"物流・宅配集配所","kind":"transit","town_position_m":[1480,1410]},"market-warehouse":{"name":"市場倉庫","kind":"transit","town_position_m":[1600,955]},"delivery-area":{"name":"住宅街への配送口","kind":"home","town_position_m":[1810,1050]},"botanical-institute":{"name":"植物研究所","kind":"civic","town_position_m":[1570,650]},"nature-park":{"name":"自然公園","kind":"nature","town_position_m":[805,495]},"stargazing-hill":{"name":"星見の丘","kind":"nature","town_position_m":[1510,397]},"workshops":{"name":"技術工房・車両整備","kind":"transit","town_position_m":[680,1390]},"home-1f/living":{"name":"居間","kind":"shared","floor_id":"home-1f","parent_place_id":"milna-home","rect_m":[0,0,4.8,3.7]},"home-1f/kitchen":{"name":"台所・食堂","kind":"shared","floor_id":"home-1f","parent_place_id":"milna-home","rect_m":[4.8,0,5.2,3.7]},"home-1f/hall":{"name":"廊下","kind":"hall","floor_id":"home-1f","parent_place_id":"milna-home","rect_m":[0,3.7,10,1.1]},"home-1f/workshop":{"name":"工作室","kind":"shared","floor_id":"home-1f","parent_place_id":"milna-home","rect_m":[0,4.8,3.1,3.2]},"home-1f/entry":{"name":"玄関","kind":"hall","floor_id":"home-1f","parent_place_id":"milna-home","rect_m":[3.1,4.8,2.1,3.2]},"home-1f/stairs":{"name":"階段","kind":"staff","floor_id":"home-1f","parent_place_id":"milna-home","rect_m":[5.2,4.8,1.8,3.2]},"home-1f/bath":{"name":"洗面・浴室","kind":"service","floor_id":"home-1f","parent_place_id":"milna-home","rect_m":[7,4.8,3,3.2]},"home-1f/garden":{"name":"北｜庭・家庭菜園","kind":"outdoors","floor_id":"home-1f","parent_place_id":"milna-home","rect_m":[0,-1.45,10,1.45]},"home-2f/milna":{"name":"ミルナの部屋","kind":"private","floor_id":"home-2f","parent_place_id":"milna-home","rect_m":[0,0,4.2,3.7]},"home-2f/parents":{"name":"両親の部屋","kind":"private","floor_id":"home-2f","parent_place_id":"milna-home","rect_m":[4.2,0,5.8,3.7]},"home-2f/hall":{"name":"廊下","kind":"hall","floor_id":"home-2f","parent_place_id":"milna-home","rect_m":[0,3.7,10,1.1]},"home-2f/nor":{"name":"ノルの部屋","kind":"private","floor_id":"home-2f","parent_place_id":"milna-home","rect_m":[0,4.8,3.1,3.2]},"home-2f/storage":{"name":"家族収納","kind":"service","floor_id":"home-2f","parent_place_id":"milna-home","rect_m":[3.1,4.8,2.1,3.2]},"home-2f/stairs":{"name":"階段","kind":"staff","floor_id":"home-2f","parent_place_id":"milna-home","rect_m":[5.2,4.8,1.8,3.2]},"home-2f/toilet":{"name":"トイレ","kind":"service","floor_id":"home-2f","parent_place_id":"milna-home","rect_m":[7,4.8,3,3.2]},"school-1f/grade-2":{"name":"2年教室","kind":"private","floor_id":"school-1f","parent_place_id":"school","rect_m":[0,0,11,10]},"school-1f/lower":{"name":"低学年教室","kind":"private","floor_id":"school-1f","parent_place_id":"school","rect_m":[11,0,11,10]},"school-1f/study":{"name":"学習室","kind":"private","floor_id":"school-1f","parent_place_id":"school","rect_m":[22,0,11,10]},"school-1f/school-library":{"name":"学校図書室","kind":"shared","floor_id":"school-1f","parent_place_id":"school","rect_m":[33,0,11,10]},"school-1f/entry":{"name":"昇降口","kind":"hall","floor_id":"school-1f","parent_place_id":"school","rect_m":[0,10,6,4]},"school-1f/hall":{"name":"廊下","kind":"hall","floor_id":"school-1f","parent_place_id":"school","rect_m":[6,10,38,4]},"school-1f/west-stairs":{"name":"西階段","kind":"staff","floor_id":"school-1f","parent_place_id":"school","rect_m":[0,14,5,12]},"school-1f/staff":{"name":"職員室・事務","kind":"staff","floor_id":"school-1f","parent_place_id":"school","rect_m":[5,14,10,12]},"school-1f/clinic":{"name":"保健室","kind":"service","floor_id":"school-1f","parent_place_id":"school","rect_m":[15,14,4,12]},"school-1f/toilet":{"name":"トイレ","kind":"service","floor_id":"school-1f","parent_place_id":"school","rect_m":[19,14,4,12]},"school-1f/lunch":{"name":"食堂","kind":"shared","floor_id":"school-1f","parent_place_id":"school","rect_m":[23,14,12,12]},"school-1f/lift":{"name":"昇降機","kind":"service","floor_id":"school-1f","parent_place_id":"school","rect_m":[35,14,4,12]},"school-1f/east-stairs":{"name":"東階段","kind":"staff","floor_id":"school-1f","parent_place_id":"school","rect_m":[39,14,5,12]},"school-1f/schoolyard":{"name":"北｜校庭","kind":"outdoors","floor_id":"school-1f","parent_place_id":"school","rect_m":[0,-4.8,44,4.8]},"school-1f/gym":{"name":"体育館","kind":"shared","floor_id":"school-1f","parent_place_id":"school","rect_m":[50,0,17,25]},"school-1f/gym-corridor":{"name":"渡り廊下","kind":"hall","floor_id":"school-1f","parent_place_id":"school","rect_m":[44,10,6,4]},"school-2f/classrooms-a":{"name":"普通教室 A","kind":"private","floor_id":"school-2f","parent_place_id":"school","rect_m":[0,0,11,10]},"school-2f/classrooms-b":{"name":"普通教室 B","kind":"private","floor_id":"school-2f","parent_place_id":"school","rect_m":[11,0,11,10]},"school-2f/classrooms-c":{"name":"普通教室 C","kind":"private","floor_id":"school-2f","parent_place_id":"school","rect_m":[22,0,11,10]},"school-2f/classrooms-d":{"name":"普通教室 D","kind":"private","floor_id":"school-2f","parent_place_id":"school","rect_m":[33,0,11,10]},"school-2f/hall":{"name":"廊下","kind":"hall","floor_id":"school-2f","parent_place_id":"school","rect_m":[0,10,44,4]},"school-2f/west-stairs":{"name":"西階段","kind":"staff","floor_id":"school-2f","parent_place_id":"school","rect_m":[0,14,5,12]},"school-2f/science":{"name":"理科・エラ科学","kind":"shared","floor_id":"school-2f","parent_place_id":"school","rect_m":[5,14,10,12]},"school-2f/toilet":{"name":"トイレ","kind":"service","floor_id":"school-2f","parent_place_id":"school","rect_m":[15,14,4,12]},"school-2f/storage":{"name":"教材庫","kind":"service","floor_id":"school-2f","parent_place_id":"school","rect_m":[19,14,4,12]},"school-2f/arts":{"name":"工作・音楽室","kind":"shared","floor_id":"school-2f","parent_place_id":"school","rect_m":[23,14,12,12]},"school-2f/lift":{"name":"昇降機","kind":"service","floor_id":"school-2f","parent_place_id":"school","rect_m":[35,14,4,12]},"school-2f/east-stairs":{"name":"東階段","kind":"staff","floor_id":"school-2f","parent_place_id":"school","rect_m":[39,14,5,12]}},"movement":{"bidirectional":true,"edges":{"home-school":{"from":"milna-home","to":"school","kind":"town_walk","duration_minutes":8,"distance_m":600.0,"points_m":[[410,555],[590,555],[590,680],[710,680],[710,795],[770,795]]},"school-plaza":{"from":"school","to":"plaza","kind":"town_walk","duration_minutes":4,"distance_m":300.0,"points_m":[[770,795],[770,875],[950,875],[950,915]]},"plaza-library":{"from":"plaza","to":"library","kind":"town_walk","duration_minutes":3,"distance_m":225.0,"points_m":[[950,915],[1030,915],[1030,960],[1130,960]]},"library-market":{"from":"library","to":"market","kind":"town_walk","duration_minutes":5,"distance_m":375.0,"points_m":[[1130,960],[1130,925],[1270,925],[1460,925],[1460,915]]},"home-forest":{"from":"milna-home","to":"forest-entry","kind":"town_walk","duration_minutes":15,"distance_m":1125.0,"points_m":[[410,555],[410,440],[290,440],[290,310],[1050,310]]},"forest-entry-grove":{"from":"forest-entry","to":"forest-grove","kind":"town_walk","duration_minutes":5,"distance_m":375.0,"points_m":[[1050,310],[1050,230],[950,230],[950,165],[820,165]]},"forest-grove-stream":{"from":"forest-grove","to":"forest-stream","kind":"town_walk","duration_minutes":10,"distance_m":750.0,"points_m":[[820,165],[820,110],[1020,110],[1020,82.5],[1455,82.5],[1455,115]]},"forest-stream-fallen-tree":{"from":"forest-stream","to":"forest-fallen-tree","kind":"town_walk","duration_minutes":5,"distance_m":375.0,"points_m":[[1455,115],[1340,115],[1340,185],[1215,185],[1215,250]]},"forest-fallen-tree-entry":{"from":"forest-fallen-tree","to":"forest-entry","kind":"town_walk","duration_minutes":3,"distance_m":225.0,"points_m":[[1215,250],[1215,267],[1110,267],[1110,292],[1050,292],[1050,310]]},"home-grandmother":{"from":"milna-home","to":"grandmother-meeting","kind":"town_walk","duration_minutes":5,"distance_m":375.0,"points_m":[[410,555],[215,555],[215,735]]},"door:home-1f/living:home-1f/hall":{"from":"home-1f/living","to":"home-1f/hall","kind":"door","floor_id":"home-1f","door_position_m":[2.35,3.7],"duration_minutes":null},"door:home-1f/kitchen:home-1f/hall":{"from":"home-1f/kitchen","to":"home-1f/hall","kind":"door","floor_id":"home-1f","door_position_m":[7.05,3.7],"duration_minutes":null},"door:home-1f/hall:home-1f/workshop":{"from":"home-1f/hall","to":"home-1f/workshop","kind":"door","floor_id":"home-1f","door_position_m":[1.6,4.8],"duration_minutes":null},"door:home-1f/hall:home-1f/entry":{"from":"home-1f/hall","to":"home-1f/entry","kind":"door","floor_id":"home-1f","door_position_m":[4.18,4.8],"duration_minutes":null},"door:home-1f/hall:home-1f/stairs":{"from":"home-1f/hall","to":"home-1f/stairs","kind":"door","floor_id":"home-1f","door_position_m":[6.1,4.8],"duration_minutes":null},"door:home-1f/hall:home-1f/bath":{"from":"home-1f/hall","to":"home-1f/bath","kind":"door","floor_id":"home-1f","door_position_m":[8,4.8],"duration_minutes":null},"door:home-1f/entry:milna-home":{"from":"home-1f/entry","to":"milna-home","kind":"door","floor_id":"home-1f","door_position_m":[4.18,8],"duration_minutes":null},"door:home-1f/kitchen:home-1f/garden":{"from":"home-1f/kitchen","to":"home-1f/garden","kind":"door","floor_id":"home-1f","door_position_m":[7.8,0],"duration_minutes":null},"door:home-1f/entry:home-1f/stairs":{"from":"home-1f/entry","to":"home-1f/stairs","kind":"door","floor_id":"home-1f","door_position_m":[5.2,5.65],"duration_minutes":null},"door:home-2f/milna:home-2f/hall":{"from":"home-2f/milna","to":"home-2f/hall","kind":"door","floor_id":"home-2f","door_position_m":[3.5,3.7],"duration_minutes":null},"door:home-2f/parents:home-2f/hall":{"from":"home-2f/parents","to":"home-2f/hall","kind":"door","floor_id":"home-2f","door_position_m":[6.3,3.7],"duration_minutes":null},"door:home-2f/hall:home-2f/nor":{"from":"home-2f/hall","to":"home-2f/nor","kind":"door","floor_id":"home-2f","door_position_m":[2.2,4.8],"duration_minutes":null},"door:home-2f/hall:home-2f/storage":{"from":"home-2f/hall","to":"home-2f/storage","kind":"door","floor_id":"home-2f","door_position_m":[4.18,4.8],"duration_minutes":null},"door:home-2f/hall:home-2f/stairs":{"from":"home-2f/hall","to":"home-2f/stairs","kind":"door","floor_id":"home-2f","door_position_m":[6.1,4.8],"duration_minutes":null},"door:home-2f/hall:home-2f/toilet":{"from":"home-2f/hall","to":"home-2f/toilet","kind":"door","floor_id":"home-2f","door_position_m":[8,4.8],"duration_minutes":null},"door:school-1f/grade-2:school-1f/entry":{"from":"school-1f/grade-2","to":"school-1f/entry","kind":"door","floor_id":"school-1f","door_position_m":[5,10],"duration_minutes":null},"door:school-1f/lower:school-1f/hall":{"from":"school-1f/lower","to":"school-1f/hall","kind":"door","floor_id":"school-1f","door_position_m":[16,10],"duration_minutes":null},"door:school-1f/study:school-1f/hall":{"from":"school-1f/study","to":"school-1f/hall","kind":"door","floor_id":"school-1f","door_position_m":[27,10],"duration_minutes":null},"door:school-1f/school-library:school-1f/hall":{"from":"school-1f/school-library","to":"school-1f/hall","kind":"door","floor_id":"school-1f","door_position_m":[39,10],"duration_minutes":null},"door:school-1f/entry:school-1f/west-stairs":{"from":"school-1f/entry","to":"school-1f/west-stairs","kind":"door","floor_id":"school-1f","door_position_m":[3,14],"duration_minutes":null},"door:school-1f/hall:school-1f/staff":{"from":"school-1f/hall","to":"school-1f/staff","kind":"door","floor_id":"school-1f","door_position_m":[9,14],"duration_minutes":null},"door:school-1f/hall:school-1f/clinic":{"from":"school-1f/hall","to":"school-1f/clinic","kind":"door","floor_id":"school-1f","door_position_m":[17,14],"duration_minutes":null},"door:school-1f/hall:school-1f/toilet":{"from":"school-1f/hall","to":"school-1f/toilet","kind":"door","floor_id":"school-1f","door_position_m":[21,14],"duration_minutes":null},"door:school-1f/hall:school-1f/lunch":{"from":"school-1f/hall","to":"school-1f/lunch","kind":"door","floor_id":"school-1f","door_position_m":[29,14],"duration_minutes":null},"door:school-1f/hall:school-1f/lift":{"from":"school-1f/hall","to":"school-1f/lift","kind":"door","floor_id":"school-1f","door_position_m":[37,14],"duration_minutes":null},"door:school-1f/hall:school-1f/east-stairs":{"from":"school-1f/hall","to":"school-1f/east-stairs","kind":"door","floor_id":"school-1f","door_position_m":[41.5,14],"duration_minutes":null},"door:school-1f/entry:school":{"from":"school-1f/entry","to":"school","kind":"door","floor_id":"school-1f","door_position_m":[0,12],"duration_minutes":null},"door:school-1f/entry:school-1f/hall":{"from":"school-1f/entry","to":"school-1f/hall","kind":"door","floor_id":"school-1f","door_position_m":[6,12],"duration_minutes":null},"door:school-1f/hall:school-1f/gym-corridor":{"from":"school-1f/hall","to":"school-1f/gym-corridor","kind":"door","floor_id":"school-1f","door_position_m":[44,12],"duration_minutes":null},"door:school-1f/gym:school-1f/gym-corridor":{"from":"school-1f/gym","to":"school-1f/gym-corridor","kind":"door","floor_id":"school-1f","door_position_m":[50,12],"duration_minutes":null},"door:school-2f/classrooms-a:school-2f/hall":{"from":"school-2f/classrooms-a","to":"school-2f/hall","kind":"door","floor_id":"school-2f","door_position_m":[5,10],"duration_minutes":null},"door:school-2f/classrooms-b:school-2f/hall":{"from":"school-2f/classrooms-b","to":"school-2f/hall","kind":"door","floor_id":"school-2f","door_position_m":[16,10],"duration_minutes":null},"door:school-2f/classrooms-c:school-2f/hall":{"from":"school-2f/classrooms-c","to":"school-2f/hall","kind":"door","floor_id":"school-2f","door_position_m":[27,10],"duration_minutes":null},"door:school-2f/classrooms-d:school-2f/hall":{"from":"school-2f/classrooms-d","to":"school-2f/hall","kind":"door","floor_id":"school-2f","door_position_m":[39,10],"duration_minutes":null},"door:school-2f/hall:school-2f/west-stairs":{"from":"school-2f/hall","to":"school-2f/west-stairs","kind":"door","floor_id":"school-2f","door_position_m":[3,14],"duration_minutes":null},"door:school-2f/hall:school-2f/science":{"from":"school-2f/hall","to":"school-2f/science","kind":"door","floor_id":"school-2f","door_position_m":[9,14],"duration_minutes":null},"door:school-2f/hall:school-2f/toilet":{"from":"school-2f/hall","to":"school-2f/toilet","kind":"door","floor_id":"school-2f","door_position_m":[17,14],"duration_minutes":null},"door:school-2f/hall:school-2f/storage":{"from":"school-2f/hall","to":"school-2f/storage","kind":"door","floor_id":"school-2f","door_position_m":[21,14],"duration_minutes":null},"door:school-2f/hall:school-2f/arts":{"from":"school-2f/hall","to":"school-2f/arts","kind":"door","floor_id":"school-2f","door_position_m":[29,14],"duration_minutes":null},"door:school-2f/hall:school-2f/lift":{"from":"school-2f/hall","to":"school-2f/lift","kind":"door","floor_id":"school-2f","door_position_m":[37,14],"duration_minutes":null},"door:school-2f/hall:school-2f/east-stairs":{"from":"school-2f/hall","to":"school-2f/east-stairs","kind":"door","floor_id":"school-2f","door_position_m":[41.5,14],"duration_minutes":null},"home:stairs":{"from":"home-1f/stairs","to":"home-2f/stairs","kind":"stairs","duration_minutes":null},"school:west-stairs":{"from":"school-1f/west-stairs","to":"school-2f/west-stairs","kind":"stairs","duration_minutes":null},"school:east-stairs":{"from":"school-1f/east-stairs","to":"school-2f/east-stairs","kind":"stairs","duration_minutes":null},"school:lift":{"from":"school-1f/lift","to":"school-2f/lift","kind":"lift","duration_minutes":null}}},"regional_access":{"passenger_place_id":"passenger-station","freight_place_id":"freight-station","rail_route_id":"R2","road_route_id":"D2"},"routines":{"milna_school_day":{"applies_on":"school_day","clock":"norasera_local","time_unit":"minute_of_day","events":[{"id":"wake","minute_of_day":420,"place_id":"home-2f/milna","activity":"庭側の自室で起きる。"},{"id":"wash","minute_of_day":425,"place_id":"home-1f/bath","activity":"玄関脇の階段で1階に下り、洗面する。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/hall","to":"home-1f/bath"}]},{"id":"breakfast","minute_of_day":435,"place_id":"home-1f/kitchen","activity":"台所・食堂で朝食を取る。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/bath","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"get-ready","minute_of_day":455,"place_id":"home-2f/milna","activity":"自室に戻って制服に着替え、鞄と持ち物を確認する。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"shoes","minute_of_day":485,"place_id":"home-1f/entry","activity":"玄関で靴を履き、忘れ物がないか確認する。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/entry:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/entry"}]},{"id":"leave-home","minute_of_day":490,"place_id":"milna-home","activity":"玄関から通りへ出る。","path_from_previous":[{"edge_id":"door:home-1f/entry:milna-home","from":"home-1f/entry","to":"milna-home"}]},{"id":"arrive-at-gate","minute_of_day":498,"place_id":"school","activity":"学校の西門に着く。昇降口で上履きに替え、1階の2年教室へ向かう。","path_from_previous":[{"edge_id":"home-school","from":"milna-home","to":"school"}]},{"id":"arrive-in-class","minute_of_day":501,"place_id":"school-1f/grade-2","activity":"教室に入り、鞄を置いて授業の準備をする。","path_from_previous":[{"edge_id":"door:school-1f/entry:school","from":"school","to":"school-1f/entry"},{"edge_id":"door:school-1f/grade-2:school-1f/entry","from":"school-1f/entry","to":"school-1f/grade-2"}]},{"id":"class-start","minute_of_day":510,"place_id":"school-1f/grade-2","activity":"授業開始。"},{"id":"lunch","minute_of_day":720,"place_id":"school-1f/lunch","activity":"1階の食堂で昼食。","path_from_previous":[{"edge_id":"door:school-1f/grade-2:school-1f/entry","from":"school-1f/grade-2","to":"school-1f/entry"},{"edge_id":"door:school-1f/entry:school-1f/hall","from":"school-1f/entry","to":"school-1f/hall"},{"edge_id":"door:school-1f/hall:school-1f/lunch","from":"school-1f/hall","to":"school-1f/lunch"}]},{"id":"clear-lunch","minute_of_day":745,"place_id":"school-1f/lunch","activity":"食器を返し、使った席を片づける。"},{"id":"lunch-break","minute_of_day":755,"place_id":"school-1f/school-library","activity":"昼休み。学校図書室で本を選んで読む。","path_from_previous":[{"edge_id":"door:school-1f/hall:school-1f/lunch","from":"school-1f/lunch","to":"school-1f/hall"},{"edge_id":"door:school-1f/school-library:school-1f/hall","from":"school-1f/hall","to":"school-1f/school-library"}]},{"id":"prepare-science","minute_of_day":790,"place_id":"school-2f/science","activity":"2階の理科室へ移動し、観察の準備をする。","path_from_previous":[{"edge_id":"door:school-1f/school-library:school-1f/hall","from":"school-1f/school-library","to":"school-1f/hall"},{"edge_id":"door:school-1f/hall:school-1f/lift","from":"school-1f/hall","to":"school-1f/lift"},{"edge_id":"school:lift","from":"school-1f/lift","to":"school-2f/lift"},{"edge_id":"door:school-2f/hall:school-2f/lift","from":"school-2f/lift","to":"school-2f/hall"},{"edge_id":"door:school-2f/hall:school-2f/science","from":"school-2f/hall","to":"school-2f/science"}]},{"id":"fifth-period","minute_of_day":800,"place_id":"school-2f/science","activity":"5時限目の自然科学。葉の形を観察して記録する。"},{"id":"afternoon-break","minute_of_day":850,"place_id":"school-1f/grade-2","activity":"5時限目を終え、教室に戻って休憩する。","path_from_previous":[{"edge_id":"door:school-2f/hall:school-2f/science","from":"school-2f/science","to":"school-2f/hall"},{"edge_id":"door:school-2f/hall:school-2f/west-stairs","from":"school-2f/hall","to":"school-2f/west-stairs"},{"edge_id":"school:west-stairs","from":"school-2f/west-stairs","to":"school-1f/west-stairs"},{"edge_id":"door:school-1f/entry:school-1f/west-stairs","from":"school-1f/west-stairs","to":"school-1f/entry"},{"edge_id":"door:school-1f/grade-2:school-1f/entry","from":"school-1f/entry","to":"school-1f/grade-2"}]},{"id":"classroom-cleanup","minute_of_day":865,"place_id":"school-1f/grade-2","activity":"班で教室の机と床を片づける。"},{"id":"closing-homeroom","minute_of_day":880,"place_id":"school-1f/grade-2","activity":"帰りの会。連絡事項を確認し、持ち帰るものをそろえる。"}],"scheduled_morning_moves":[{"from_event_id":"leave-home","to_event_id":"arrive-at-gate","kind":"town_walk"},{"from_event_id":"arrive-at-gate","to_event_id":"arrive-in-class","kind":"school_entry"}],"afternoon_options":{"direct":{"name":"直接帰る","steps":[{"kind":"move","start_minute":900,"end_minute":903,"from":"school-1f/grade-2","to":"school","path":[{"edge_id":"door:school-1f/grade-2:school-1f/entry","from":"school-1f/grade-2","to":"school-1f/entry"},{"edge_id":"door:school-1f/entry:school","from":"school-1f/entry","to":"school"}]},{"kind":"move","start_minute":903,"end_minute":911,"from":"school","to":"milna-home","path":[{"edge_id":"home-school","from":"school","to":"milna-home"}]}],"home_arrival_minute":911,"after_arrival_path":[{"edge_id":"door:home-1f/entry:milna-home","from":"milna-home","to":"home-1f/entry"},{"edge_id":"door:home-1f/entry:home-1f/stairs","from":"home-1f/entry","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}],"home_events":[{"id":"arrive-home","minute_of_day":911,"place_id":"milna-home","activity":"帰宅。玄関で靴を脱ぐ。"},{"id":"change-at-home","minute_of_day":914,"place_id":"home-2f/milna","activity":"自室に鞄を置き、制服から部屋着に着替える。","path_from_previous":[{"edge_id":"door:home-1f/entry:milna-home","from":"milna-home","to":"home-1f/entry"},{"edge_id":"door:home-1f/entry:home-1f/stairs","from":"home-1f/entry","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"snack","minute_of_day":921,"place_id":"home-1f/kitchen","activity":"台所・食堂でおやつを食べる。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"homework","minute_of_day":936,"place_id":"home-2f/milna","activity":"自室の机で宿題をする。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"free-time","minute_of_day":966,"place_id":"home-1f/workshop","activity":"自由時間。工作室で作りかけの工作を進める。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/hall","to":"home-1f/workshop"}]},{"id":"help-dinner","minute_of_day":1095,"place_id":"home-1f/kitchen","activity":"食卓に食器を並べ、夕食の支度を手伝う。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/workshop","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"dinner","minute_of_day":1110,"place_id":"home-1f/kitchen","activity":"家族と夕食を取る。"},{"id":"family-time","minute_of_day":1145,"place_id":"home-1f/living","activity":"居間で家族と話したり、弟のノルと遊んだりする。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/hall","to":"home-1f/living"}]},{"id":"bath","minute_of_day":1180,"place_id":"home-1f/bath","activity":"入浴し、パジャマに着替えて歯を磨く。","path_from_previous":[{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/living","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/hall","to":"home-1f/bath"}]},{"id":"prepare-bag","minute_of_day":1210,"place_id":"home-2f/milna","activity":"自室で翌日の鞄と制服を整える。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/bath","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"bedtime-reading","minute_of_day":1235,"place_id":"home-2f/milna","activity":"自室で本を読む。"},{"id":"bedtime","minute_of_day":1260,"place_id":"home-2f/milna","activity":"照明を消して眠る。"}]},"plaza":{"name":"中央広場に寄る","steps":[{"kind":"move","start_minute":900,"end_minute":903,"from":"school-1f/grade-2","to":"school","path":[{"edge_id":"door:school-1f/grade-2:school-1f/entry","from":"school-1f/grade-2","to":"school-1f/entry"},{"edge_id":"door:school-1f/entry:school","from":"school-1f/entry","to":"school"}]},{"kind":"move","start_minute":903,"end_minute":907,"from":"school","to":"plaza","path":[{"edge_id":"school-plaza","from":"school","to":"plaza"}]},{"kind":"stay","place_id":"plaza","start_minute":907,"end_minute":917},{"kind":"move","start_minute":917,"end_minute":929,"from":"plaza","to":"milna-home","path":[{"edge_id":"school-plaza","from":"plaza","to":"school"},{"edge_id":"home-school","from":"school","to":"milna-home"}]}],"home_arrival_minute":929,"after_arrival_path":[{"edge_id":"door:home-1f/entry:milna-home","from":"milna-home","to":"home-1f/entry"},{"edge_id":"door:home-1f/entry:home-1f/stairs","from":"home-1f/entry","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}],"home_events":[{"id":"arrive-home","minute_of_day":929,"place_id":"milna-home","activity":"帰宅。玄関で靴を脱ぐ。"},{"id":"change-at-home","minute_of_day":932,"place_id":"home-2f/milna","activity":"自室に鞄を置き、制服から部屋着に着替える。","path_from_previous":[{"edge_id":"door:home-1f/entry:milna-home","from":"milna-home","to":"home-1f/entry"},{"edge_id":"door:home-1f/entry:home-1f/stairs","from":"home-1f/entry","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"snack","minute_of_day":939,"place_id":"home-1f/kitchen","activity":"台所・食堂でおやつを食べる。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"homework","minute_of_day":954,"place_id":"home-2f/milna","activity":"自室の机で宿題をする。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"free-time","minute_of_day":984,"place_id":"home-1f/workshop","activity":"自由時間。工作室で作りかけの工作を進める。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/hall","to":"home-1f/workshop"}]},{"id":"help-dinner","minute_of_day":1095,"place_id":"home-1f/kitchen","activity":"食卓に食器を並べ、夕食の支度を手伝う。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/workshop","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"dinner","minute_of_day":1110,"place_id":"home-1f/kitchen","activity":"家族と夕食を取る。"},{"id":"family-time","minute_of_day":1145,"place_id":"home-1f/living","activity":"居間で家族と話したり、弟のノルと遊んだりする。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/hall","to":"home-1f/living"}]},{"id":"bath","minute_of_day":1180,"place_id":"home-1f/bath","activity":"入浴し、パジャマに着替えて歯を磨く。","path_from_previous":[{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/living","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/hall","to":"home-1f/bath"}]},{"id":"prepare-bag","minute_of_day":1210,"place_id":"home-2f/milna","activity":"自室で翌日の鞄と制服を整える。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/bath","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"bedtime-reading","minute_of_day":1235,"place_id":"home-2f/milna","activity":"自室で本を読む。"},{"id":"bedtime","minute_of_day":1260,"place_id":"home-2f/milna","activity":"照明を消して眠る。"}]},"library":{"name":"図書館に寄る","steps":[{"kind":"move","start_minute":900,"end_minute":903,"from":"school-1f/grade-2","to":"school","path":[{"edge_id":"door:school-1f/grade-2:school-1f/entry","from":"school-1f/grade-2","to":"school-1f/entry"},{"edge_id":"door:school-1f/entry:school","from":"school-1f/entry","to":"school"}]},{"kind":"move","start_minute":903,"end_minute":910,"from":"school","to":"library","path":[{"edge_id":"school-plaza","from":"school","to":"plaza"},{"edge_id":"plaza-library","from":"plaza","to":"library"}]},{"kind":"stay","place_id":"library","start_minute":910,"end_minute":930},{"kind":"move","start_minute":930,"end_minute":945,"from":"library","to":"milna-home","path":[{"edge_id":"plaza-library","from":"library","to":"plaza"},{"edge_id":"school-plaza","from":"plaza","to":"school"},{"edge_id":"home-school","from":"school","to":"milna-home"}]}],"home_arrival_minute":945,"after_arrival_path":[{"edge_id":"door:home-1f/entry:milna-home","from":"milna-home","to":"home-1f/entry"},{"edge_id":"door:home-1f/entry:home-1f/stairs","from":"home-1f/entry","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}],"home_events":[{"id":"arrive-home","minute_of_day":945,"place_id":"milna-home","activity":"帰宅。玄関で靴を脱ぐ。"},{"id":"change-at-home","minute_of_day":948,"place_id":"home-2f/milna","activity":"自室に鞄を置き、制服から部屋着に着替える。","path_from_previous":[{"edge_id":"door:home-1f/entry:milna-home","from":"milna-home","to":"home-1f/entry"},{"edge_id":"door:home-1f/entry:home-1f/stairs","from":"home-1f/entry","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"snack","minute_of_day":955,"place_id":"home-1f/kitchen","activity":"台所・食堂でおやつを食べる。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"homework","minute_of_day":970,"place_id":"home-2f/milna","activity":"自室の机で宿題をする。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"free-time","minute_of_day":1000,"place_id":"home-1f/workshop","activity":"自由時間。工作室で作りかけの工作を進める。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/hall","to":"home-1f/workshop"}]},{"id":"help-dinner","minute_of_day":1095,"place_id":"home-1f/kitchen","activity":"食卓に食器を並べ、夕食の支度を手伝う。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/workshop","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"dinner","minute_of_day":1110,"place_id":"home-1f/kitchen","activity":"家族と夕食を取る。"},{"id":"family-time","minute_of_day":1145,"place_id":"home-1f/living","activity":"居間で家族と話したり、弟のノルと遊んだりする。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/hall","to":"home-1f/living"}]},{"id":"bath","minute_of_day":1180,"place_id":"home-1f/bath","activity":"入浴し、パジャマに着替えて歯を磨く。","path_from_previous":[{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/living","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/hall","to":"home-1f/bath"}]},{"id":"prepare-bag","minute_of_day":1210,"place_id":"home-2f/milna","activity":"自室で翌日の鞄と制服を整える。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/bath","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"bedtime-reading","minute_of_day":1235,"place_id":"home-2f/milna","activity":"自室で本を読む。"},{"id":"bedtime","minute_of_day":1260,"place_id":"home-2f/milna","activity":"照明を消して眠る。"}]}}},"milna_rest_day":{"applies_on":"rest_day","clock":"norasera_local","time_unit":"minute_of_day","events":[{"id":"wake","minute_of_day":450,"place_id":"home-2f/milna","activity":"庭側の自室で起き、カーテンを開ける。"},{"id":"wash","minute_of_day":460,"place_id":"home-1f/bath","activity":"洗面し、身支度をする。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/hall","to":"home-1f/bath"}]},{"id":"breakfast","minute_of_day":480,"place_id":"home-1f/kitchen","activity":"台所・食堂で朝食を取る。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/bath","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"read-morning","minute_of_day":510,"place_id":"home-2f/milna","activity":"自室で本の続きを読む。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"garden","minute_of_day":540,"place_id":"home-1f/garden","activity":"庭の家庭菜園で水をやり、葉や土の様子を見る。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"},{"edge_id":"door:home-1f/kitchen:home-1f/garden","from":"home-1f/kitchen","to":"home-1f/garden"}]},{"id":"craft","minute_of_day":600,"place_id":"home-1f/workshop","activity":"工作室で木の実や枝を使った飾りを作る。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/garden","from":"home-1f/garden","to":"home-1f/kitchen"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/hall","to":"home-1f/workshop"}]},{"id":"tidy-workshop","minute_of_day":700,"place_id":"home-1f/workshop","activity":"道具と材料を片づける。"},{"id":"lunch","minute_of_day":720,"place_id":"home-1f/kitchen","activity":"家で昼食を取る。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/workshop","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"prepare-forest","minute_of_day":765,"place_id":"home-1f/entry","activity":"水筒と観察ノートを用意し、家族と出かける支度をする。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/entry","from":"home-1f/hall","to":"home-1f/entry"}]},{"id":"leave-home","minute_of_day":795,"place_id":"milna-home","activity":"家族と森林入口へ出発する。","path_from_previous":[{"edge_id":"door:home-1f/entry:milna-home","from":"home-1f/entry","to":"milna-home"}]},{"id":"forest-exploration","minute_of_day":810,"place_id":"forest-entry","activity":"森林入口に到着。家族と周回の散策路に入る。","path_from_previous":[{"edge_id":"home-forest","from":"milna-home","to":"forest-entry"}]},{"id":"observe-grove","minute_of_day":815,"place_id":"forest-grove","activity":"観察ノートに葉と球果の違いを記録する。","path_from_previous":[{"edge_id":"forest-entry-grove","from":"forest-entry","to":"forest-grove"}]},{"id":"leave-grove","minute_of_day":825,"place_id":"forest-grove","activity":"観察を終え、沢の観察台へ向かう。"},{"id":"observe-stream","minute_of_day":835,"place_id":"forest-stream","activity":"欄干から沢をのぞき、落ち葉が流れる様子を観察する。","path_from_previous":[{"edge_id":"forest-grove-stream","from":"forest-grove","to":"forest-stream"}]},{"id":"leave-stream","minute_of_day":850,"place_id":"forest-stream","activity":"観察台を出て、倒木のある曲がり角へ向かう。"},{"id":"observe-fallen-tree","minute_of_day":855,"place_id":"forest-fallen-tree","activity":"倒木の苔と木肌を見比べ、色や模様を描く。","path_from_previous":[{"edge_id":"forest-stream-fallen-tree","from":"forest-stream","to":"forest-fallen-tree"}]},{"id":"leave-fallen-tree","minute_of_day":865,"place_id":"forest-fallen-tree","activity":"観察ノートをしまい、森林入口へ戻る。"},{"id":"return-to-entrance","minute_of_day":868,"place_id":"forest-entry","activity":"入口に戻る。家族と観察ノートを見ながら出発の支度をする。","path_from_previous":[{"edge_id":"forest-fallen-tree-entry","from":"forest-fallen-tree","to":"forest-entry"}]},{"id":"leave-forest","minute_of_day":870,"place_id":"forest-entry","activity":"森林入口に戻り、家へ向かう。"},{"id":"arrive-home","minute_of_day":885,"place_id":"milna-home","activity":"帰宅。玄関で靴の泥を落とす。","path_from_previous":[{"edge_id":"home-forest","from":"forest-entry","to":"milna-home"}]},{"id":"wash-after-forest","minute_of_day":890,"place_id":"home-1f/bath","activity":"手を洗い、服についた葉をはらう。","path_from_previous":[{"edge_id":"door:home-1f/entry:milna-home","from":"milna-home","to":"home-1f/entry"},{"edge_id":"door:home-1f/hall:home-1f/entry","from":"home-1f/entry","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/hall","to":"home-1f/bath"}]},{"id":"snack","minute_of_day":900,"place_id":"home-1f/kitchen","activity":"台所・食堂でおやつを食べる。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/bath","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"read-afternoon","minute_of_day":930,"place_id":"home-2f/milna","activity":"自室で読書をし、観察ノートを見返す。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"craft-afternoon","minute_of_day":990,"place_id":"home-1f/workshop","activity":"工作室で午前中の飾りを仕上げる。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/hall","to":"home-1f/workshop"}]},{"id":"garden-evening","minute_of_day":1050,"place_id":"home-1f/garden","activity":"庭を見回り、使った園芸道具を片づける。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/workshop","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"},{"edge_id":"door:home-1f/kitchen:home-1f/garden","from":"home-1f/kitchen","to":"home-1f/garden"}]},{"id":"help-dinner","minute_of_day":1095,"place_id":"home-1f/kitchen","activity":"食卓に食器を並べ、夕食の支度を手伝う。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/garden","from":"home-1f/garden","to":"home-1f/kitchen"}]},{"id":"dinner","minute_of_day":1110,"place_id":"home-1f/kitchen","activity":"家族と夕食を取る。"},{"id":"family-time","minute_of_day":1145,"place_id":"home-1f/living","activity":"居間で家族と話したり、弟のノルと遊んだりする。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/hall","to":"home-1f/living"}]},{"id":"bath","minute_of_day":1180,"place_id":"home-1f/bath","activity":"入浴し、パジャマに着替えて歯を磨く。","path_from_previous":[{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/living","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/hall","to":"home-1f/bath"}]},{"id":"bedtime-reading","minute_of_day":1235,"place_id":"home-2f/milna","activity":"自室で本を読む。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/bath","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"bedtime","minute_of_day":1260,"place_id":"home-2f/milna","activity":"照明を消して眠る。"}],"scheduled_moves":[{"from_event_id":"leave-home","to_event_id":"forest-exploration","activity":"森林入口へ続く遊歩道を歩く。"},{"from_event_id":"forest-exploration","to_event_id":"observe-grove","activity":"入口から混交林の広場へ歩く。"},{"from_event_id":"leave-grove","to_event_id":"observe-stream","activity":"林内の歩道を進み、沢の観察台へ向かう。"},{"from_event_id":"leave-stream","to_event_id":"observe-fallen-tree","activity":"沢を離れ、苔むした倒木へ向かう。"},{"from_event_id":"leave-fallen-tree","to_event_id":"return-to-entrance","activity":"周回路を歩き、森林入口へ戻る。"},{"from_event_id":"leave-forest","to_event_id":"arrive-home","activity":"森林入口から家まで、来た道を歩いて帰る。"}],"field_notebook":{"review_event_id":"read-afternoon","share_with":"凜ちゃん","entries":[{"id":"leaves-and-cone","observation_event_id":"observe-grove","place_id":"forest-grove","minute_of_day":819,"title":"細い葉と、ひらいた球果","text":"広い葉には、まんなかから横にのびるすじがあった。針みたいな葉は細くて、先がつんとしていた。落ちていた球果は外側がひらいていて、横から見ると、かたい板が何枚も重なっていた。","tell_rin":"凜ちゃん、細い葉と広い葉が、すぐ近くで見つかったよ。落ちてた球果も横から描いてみたんだ。"},{"id":"leaf-in-the-stream","observation_event_id":"observe-stream","place_id":"forest-stream","minute_of_day":842,"title":"石のそばで回った落ち葉","text":"欄干から見ていたら、落ち葉が沢のまんなかをすっと流れた。石のそばまで来た一枚は、くるっと向きを変えてから流れていった。ノートには、はじめの向きと、回ったあとの向きを矢印で描いた。","tell_rin":"沢で落ち葉を目で追ってたら、石のそばでくるっと回ったの。凜ちゃんにも、どっちを向いたか矢印で見せたいな。"},{"id":"moss-and-bark","observation_event_id":"observe-fallen-tree","place_id":"forest-fallen-tree","minute_of_day":860,"title":"倒木の緑と茶色","text":"倒れた木の苔は、小さな緑が集まっていた。苔のないところは茶色で、木の向きに沿って長いすじが見えた。ノートの左に苔を点で描いて、右に木肌のすじを描いた。","tell_rin":"一本の倒木なのに、苔のところと木肌が見えるところで、描き方が変わったよ。こっちが点で、こっちが長い線。"}]}},"milna_home_rest_day":{"applies_on":"rest_day","clock":"norasera_local","time_unit":"minute_of_day","events":[{"id":"wake","minute_of_day":450,"place_id":"home-2f/milna","activity":"自室で起き、カーテンを開ける。"},{"id":"wash","minute_of_day":460,"place_id":"home-1f/bath","activity":"洗面し、身支度をする。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/hall","to":"home-1f/bath"}]},{"id":"breakfast","minute_of_day":480,"place_id":"home-1f/kitchen","activity":"家族と朝食を取る。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/bath","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"read-morning","minute_of_day":540,"place_id":"home-2f/milna","activity":"自室で本の続きを読む。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"craft","minute_of_day":600,"place_id":"home-1f/workshop","activity":"工作室で紙と厚紙を使い、小さな本立てを作る。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/hall","to":"home-1f/workshop"}]},{"id":"tidy-workshop","minute_of_day":700,"place_id":"home-1f/workshop","activity":"作業台の道具と材料を片づける。"},{"id":"lunch","minute_of_day":720,"place_id":"home-1f/kitchen","activity":"家族と昼食を取る。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/workshop","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"play-together","minute_of_day":795,"place_id":"home-1f/living","activity":"居間でノルと積み木を並べ、作った街に名前をつける。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/hall","to":"home-1f/living"}]},{"id":"craft-afternoon","minute_of_day":870,"place_id":"home-1f/workshop","activity":"工作室で本立てに色をつけ、乾かしておく。","path_from_previous":[{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/living","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/hall","to":"home-1f/workshop"}]},{"id":"snack","minute_of_day":900,"place_id":"home-1f/kitchen","activity":"台所・食堂でおやつを食べる。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/workshop","from":"home-1f/workshop","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"read-afternoon","minute_of_day":930,"place_id":"home-2f/milna","activity":"自室で読書する。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"help-at-home","minute_of_day":1050,"place_id":"home-1f/living","activity":"ノルと遊んだ積み木を片づける。","path_from_previous":[{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/milna","to":"home-2f/hall"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/hall","to":"home-2f/stairs"},{"edge_id":"home:stairs","from":"home-2f/stairs","to":"home-1f/stairs"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/stairs","to":"home-1f/hall"},{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/hall","to":"home-1f/living"}]},{"id":"help-dinner","minute_of_day":1095,"place_id":"home-1f/kitchen","activity":"食卓に食器を並べ、夕食の支度を手伝う。","path_from_previous":[{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/living","to":"home-1f/hall"},{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/hall","to":"home-1f/kitchen"}]},{"id":"dinner","minute_of_day":1110,"place_id":"home-1f/kitchen","activity":"家族と夕食を取る。"},{"id":"family-time","minute_of_day":1145,"place_id":"home-1f/living","activity":"居間で家族と話したり、弟のノルと遊んだりする。","path_from_previous":[{"edge_id":"door:home-1f/kitchen:home-1f/hall","from":"home-1f/kitchen","to":"home-1f/hall"},{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/hall","to":"home-1f/living"}]},{"id":"bath","minute_of_day":1180,"place_id":"home-1f/bath","activity":"入浴し、パジャマに着替えて歯を磨く。","path_from_previous":[{"edge_id":"door:home-1f/living:home-1f/hall","from":"home-1f/living","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/hall","to":"home-1f/bath"}]},{"id":"bedtime-reading","minute_of_day":1235,"place_id":"home-2f/milna","activity":"自室で本を読む。","path_from_previous":[{"edge_id":"door:home-1f/hall:home-1f/bath","from":"home-1f/bath","to":"home-1f/hall"},{"edge_id":"door:home-1f/hall:home-1f/stairs","from":"home-1f/hall","to":"home-1f/stairs"},{"edge_id":"home:stairs","from":"home-1f/stairs","to":"home-2f/stairs"},{"edge_id":"door:home-2f/hall:home-2f/stairs","from":"home-2f/stairs","to":"home-2f/hall"},{"edge_id":"door:home-2f/milna:home-2f/hall","from":"home-2f/hall","to":"home-2f/milna"}]},{"id":"bedtime","minute_of_day":1260,"place_id":"home-2f/milna","activity":"照明を消して眠る。"}],"scheduled_moves":[]}}}</script>
+<script>"use strict";
+
+const historyStorageKey = "rauna.milna.day-history.v1";
+
+function loadDayHistory() {
+  try {
+    const rows = JSON.parse(localStorage.getItem(historyStorageKey) || "[]");
+    return new Map(rows);
+  } catch {
+    return new Map();
+  }
+}
+
+function saveDayHistory(rows) {
+  try {
+    localStorage.setItem(historyStorageKey, JSON.stringify([...rows]));
+  } catch {
+    // The in-memory history also works in browsers that block local-file storage.
+  }
+}
+
+function projectHistory(rows, currentIndex, minute, continuity, scheduleFor) {
+  const notes = [];
+  const projects = new Map();
+  const items = new Map();
+  let activeWork = null;
+  let activeFollowUp = null;
+  let sequence = 0;
+  for (const [index, row] of [...rows].sort(([a], [b]) => a - b)) {
+    if (index > currentIndex) break;
+    const through = index === currentIndex ? Math.min(row.through, minute) : row.through;
+    const {routineId, events, notebook} = scheduleFor(row);
+    for (const entry of notebook?.entries || []) {
+      if (entry.minute_of_day <= through) notes.push({...entry, date: row.date, index});
+    }
+    const sessions = continuity.work_sessions[routineId] || {};
+    for (const [position, event] of events.entries()) {
+      const session = sessions[event.id];
+      if (!session || event.minute_of_day > through) continue;
+
+      let id = session.project_id;
+      if (session.resume_unfinished) {
+        const unfinished = [...projects.values()]
+          .filter(project => project.completed < continuity.projects[project.id].stages.length)
+          .sort((a, b) => b.last - a.last);
+        id = unfinished[0]?.id || id;
+      }
+      const definition = continuity.projects[id];
+      let project = projects.get(id);
+      const until = events[position + 1].minute_of_day;
+      if (project?.completed === definition.stages.length) {
+        if (index === currentIndex && through < until) {
+          activeWork = {name: definition.name, finished: true};
+        }
+        continue;
+      }
+      if (!project) {
+        project = {id, completed: 0};
+        projects.set(id, project);
+      }
+      project.last = sequence++;
+      const stage = definition.stages[project.completed];
+      if (until <= through) {
+        project.completed++;
+        if (project.completed === definition.stages.length) project.completedOn = index;
+      } else if (index === currentIndex) {
+        activeWork = {name: definition.name, stage, resumed: project.completed > 0};
+      }
+    }
+    for (const rule of continuity.follow_ups) {
+      const project = projects.get(rule.project_id);
+      if (index !== project?.completedOn + rule.days_after_completion) continue;
+      const position = events.findIndex(event => event.id === rule.at_event_id);
+      if (position < 0 || events[position].minute_of_day > through) continue;
+      items.set(rule.item.id, {...rule.item, place_id: rule.place_id});
+      if (index === currentIndex && through < events[position + 1].minute_of_day) activeFollowUp = rule;
+    }
+  }
+  return {notes, projects, activeWork, activeFollowUp, items};
+}
+</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("simulation-data").textContent);
+const calendar = data.calendar;
+const civil = calendar.civil;
+const minutesPerHour = calendar.civil_time.minutes_per_hour;
+const minutesPerDay = calendar.civil_time.hours_per_day * minutesPerHour;
+const closedLimitDays = data.continuity.closed_lid.max_elapsed_days;
+const school = calendar.school;
+const selection = school.routine_selection;
+let date = school.start_date;
+const routine = data.routines[school.day_routines.school_day];
+const forestDay = data.routines.milna_rest_day;
+const places = data.places;
+const edges = data.movement.edges;
+const events = routine.events;
+const options = routine.afternoon_options;
+const $ = id => document.getElementById(id);
+const seek = $("seek");
+let start = events[0].minute_of_day;
+let end = start;
+let minute = start;
+let choice = Object.keys(options)[0];
+let timer = null;
+let lastTick = null;
+const dayHistory = loadDayHistory();
+let historyKey;
+let historyResult;
+let closedAt;
+
+function isLeap(year) {
+  return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+}
+
+function daysInMonth(year, month) {
+  if (month !== 0) return civil.regular_month_days;
+  return isLeap(year) ? civil.leap_year_end_days : civil.common_year_end_days;
+}
+
+function dayInYear({month, day}) {
+  const monthIndex = month === 0 ? civil.regular_month_count : month - 1;
+  return monthIndex * civil.regular_month_days + day;
+}
+
+function civilIndex(value) {
+  const n = value.year - 1;
+  return n * (civil.regular_month_count * civil.regular_month_days + civil.common_year_end_days)
+    + Math.floor(n / 4) - Math.floor(n / 100) + Math.floor(n / 400) + dayInYear(value) - 1;
+}
+
+function dateInfo(value) {
+  const anchor = calendar.weekdays.findIndex(day => day.id === school.start_date.weekday_id);
+  const weekLength = calendar.weekdays.length;
+  const offset = civilIndex(value) - civilIndex(school.start_date) + anchor;
+  const weekday = calendar.weekdays[((offset % weekLength) + weekLength) % weekLength];
+  const ordinal = dayInYear(value);
+  const vacation = school.breaks.find(period => {
+    const first = dayInYear(period.from);
+    const last = dayInYear(period.through);
+    return first <= last ? ordinal >= first && ordinal <= last : ordinal >= first || ordinal <= last;
+  });
+  return {weekday, vacation, kind: vacation ? "school_break" : weekday.kind === "weekend" ? "weekend" : "school_day"};
+}
+
+function adjacentDate(value, delta) {
+  let {year, month, day} = value;
+  day += delta;
+  if (day > daysInMonth(year, month)) {
+    if (month === 0) { year++; month = 1; }
+    else month = month === civil.regular_month_count ? 0 : month + 1;
+    day = 1;
+  } else if (day === 0) {
+    if (month === 1) { year--; month = 0; }
+    else month = month === 0 ? civil.regular_month_count : month - 1;
+    day = daysInMonth(year, month);
+  }
+  return {year, month, day};
+}
+
+function stepDate(delta) {
+  const next = adjacentDate(date, delta);
+  if (next.year < 1 || next.year > 9999) return;
+  if (delta > 0) {
+    const row = historyRow(date);
+    row.through = Math.max(row.through, end);
+  }
+  setDate(next);
+}
+
+function formatDate(value) {
+  const prefix = civil.era_name_ja + value.year + "年 ";
+  if (value.month !== 0) return prefix + "第" + value.month + "月" + value.day + "日";
+  const extra = isLeap(value.year) ? 1 : 0;
+  const custom = civil.year_end_custom;
+  const name = extra && value.day === 1 ? custom.leap_day.ja : custom.days_ja[value.day - 1 - extra];
+  return prefix + custom.ja_working_name + "・" + name;
+}
+
+function formatTime(value) {
+  const whole = Math.floor(value);
+  return Math.floor(whole / minutesPerHour) + ":" + String(whole % minutesPerHour).padStart(2, "0");
+}
+
+function svgElement(name, attributes, parent) {
+  const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  parent.append(element);
+  return element;
+}
+
+const pointsAttribute = points => points.map(point => point.join(",")).join(" ");
+
+function townPosition(id) {
+  const place = places[id];
+  return place.town_position_m || places[place.parent_place_id]?.town_position_m;
+}
+
+function townPositionAt(step, time) {
+  const street = step.path.filter(part => edges[part.edge_id].kind === "town_walk");
+  if (!street.length) return townPosition(step.from);
+  let elapsed = time - step.start_minute;
+  for (const part of street) {
+    const edge = edges[part.edge_id];
+    if (elapsed > edge.duration_minutes) {
+      elapsed -= edge.duration_minutes;
+      continue;
+    }
+    const points = part.from === edge.from ? edge.points_m : [...edge.points_m].reverse();
+    let distance = edge.distance_m * elapsed / edge.duration_minutes;
+    for (let i = 1; i < points.length; i++) {
+      const [x, y] = points[i - 1];
+      const [nx, ny] = points[i];
+      const length = Math.hypot(nx - x, ny - y);
+      if (distance <= length) return [x + (nx - x) * distance / length, y + (ny - y) * distance / length];
+      distance -= length;
+    }
+    return points.at(-1);
+  }
+  return townPosition(step.to);
+}
+
+function timedMoves(events, moves) {
+  return moves.map(move => {
+    const from = events.find(event => event.id === move.from_event_id);
+    const to = events.find(event => event.id === move.to_event_id);
+    return {
+      from: from.place_id, to: to.place_id, path: to.path_from_previous,
+      start_minute: from.minute_of_day, end_minute: to.minute_of_day,
+      activity: move.activity || (move.kind === "town_walk" ? "通学路を歩いて学校へ向かう。" : "昇降口で上履きに替え、2年教室へ向かう。")
+    };
+  });
+}
+
+const morningMoves = timedMoves(events, routine.scheduled_morning_moves);
+let currentDay = dateInfo(date);
+const isHoliday = () => school.day_routines[currentDay.kind] !== school.day_routines.school_day;
+let restDay;
+let restMoves = [];
+const notebook = forestDay.field_notebook;
+const reviewMinute = forestDay.events.find(event => event.id === notebook.review_event_id).minute_of_day;
+let displayedNotes;
+
+function movementState(step, time, activity) {
+  return {
+    place: places[step.from].name + " → " + places[step.to].name,
+    activity, position: townPositionAt(step, time), label: "移動中"
+  };
+}
+
+function eventState(events, time) {
+  const event = events.findLast(item => item.minute_of_day <= time);
+  return {place: places[event.place_id].name, activity: event.activity, position: townPosition(event.place_id)};
+}
+
+function stateAt(time, branch) {
+  if (time < start || time > end) {
+    const bedtime = (isHoliday() ? restDay.events : options[branch].home_events).at(-1);
+    return {place: places[bedtime.place_id].name, activity: "自室で眠っている。", position: townPosition(bedtime.place_id)};
+  }
+  for (const move of isHoliday() ? restMoves : morningMoves) {
+    if (time >= move.start_minute && time < move.end_minute) return movementState(move, time, move.activity);
+  }
+  if (isHoliday()) return eventState(restDay.events, time);
+
+  const option = options[branch];
+  for (const [index, step] of option.steps.entries()) {
+    if (time < step.start_minute || time >= step.end_minute) continue;
+    if (step.kind === "stay") {
+      return {place: places[step.place_id].name, activity: branch === "library" ? "図書館に立ち寄る。" : "広場で過ごす。", position: townPosition(step.place_id)};
+    }
+    const activity = index === 0 ? "授業を終え、昇降口で靴を替えて西門へ向かう。" :
+      step.to === "milna-home" ? "通りを歩いて家へ帰る。" : places[step.to].name + "へ歩いて向かう。";
+    return movementState(step, time, activity);
+  }
+
+  return eventState(time >= option.home_arrival_minute ? option.home_events : events, time);
+}
+
+function drawBaseMap() {
+  $("map").setAttribute("viewBox", "0 0 " + data.town_map.width_m + " " + data.town_map.height_m);
+  for (const edge of Object.values(edges)) {
+    if (edge.kind === "town_walk") svgElement("polyline", {points: pointsAttribute(edge.points_m), class: "road"}, $("map-roads"));
+  }
+  for (const id of ["milna-home", "school", "plaza", "library", "forest-entry", "forest-grove", "forest-stream", "forest-fallen-tree", "passenger-station"]) {
+    const [x, y] = townPosition(id);
+    svgElement("circle", {cx: x, cy: y, r: 13, fill: "#527052", stroke: "#fff4de", "stroke-width": 5}, $("map-places"));
+    const offset = id === "plaza" ? [-24, 74] : id === "library" ? [30, 54] : [0, -32];
+    const label = svgElement("text", {x: x + offset[0], y: y + offset[1], class: "map-label", "text-anchor": "middle"}, $("map-places"));
+    label.textContent = id === "school" ? "初等学校" : places[id].name;
+  }
+}
+
+function drawOption() {
+  $("map-route").replaceChildren();
+  const steps = isHoliday() ? restMoves : options[choice].steps;
+  const used = new Set(steps.flatMap(step => (step.path || []).map(part => part.edge_id)));
+  for (const key of used) {
+    const edge = edges[key];
+    if (edge.kind === "town_walk") svgElement("polyline", {points: pointsAttribute(edge.points_m), class: "route"}, $("map-route"));
+  }
+  $("arrival").textContent = "帰宅予定 " + formatTime(options[choice].home_arrival_minute);
+}
+
+function renderNotebook(time, entries) {
+  const forestToday = isHoliday() && Boolean(restDay.field_notebook);
+  $("field-notebook").hidden = !forestToday && !entries.length;
+  $("notebook-link").hidden = !entries.length;
+  const reviewed = forestToday && time >= reviewMinute;
+  const key = entries.map(entry => entry.index + ":" + entry.id).join(",");
+  $("notebook-status").textContent = reviewed
+    ? formatTime(reviewMinute) + "に自室で今日の記録を読み返す。"
+    : entries.length ? "これまでの記録 " + entries.length + "件" : "森で観察すると、ここに記録が増えます。";
+  if (displayedNotes === key) return;
+  displayedNotes = key;
+  $("notebook-entries").replaceChildren();
+  for (const entry of entries) {
+    const card = document.createElement("article");
+    const jumpButton = document.createElement("button");
+    jumpButton.type = "button";
+    jumpButton.textContent = formatDate(entry.date) + " " + formatTime(entry.minute_of_day) + " " + places[entry.place_id].name;
+    jumpButton.addEventListener("click", () => {
+      setDate(entry.date);
+      jump(entry.minute_of_day);
+    });
+    const title = document.createElement("h3");
+    title.textContent = entry.title;
+    const text = document.createElement("p");
+    text.textContent = entry.text;
+    const detail = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = notebook.share_with + "に話すなら";
+    const topic = document.createElement("p");
+    topic.textContent = entry.tell_rin;
+    detail.append(summary, topic);
+    card.append(jumpButton, title, text, detail);
+    $("notebook-entries").append(card);
+  }
+}
+
+function render() {
+  const time = Math.floor(minute);
+  const index = civilIndex(date);
+  const row = dayHistory.get(index);
+  row.through = Math.max(row.through, time);
+  const key = index + ":" + time;
+  if (key !== historyKey) {
+    historyKey = key;
+    historyResult = projectHistory(dayHistory, index, time, data.continuity, scheduleFor);
+  }
+  const state = stateAt(minute, choice);
+  const work = historyResult.activeWork;
+  if (work) {
+    state.activity = work.finished ? work.name + "は完成。工作室の道具を片づける。"
+      : work.name + (work.resumed ? "の続き。 " : "を作り始める。 ") + work.stage;
+  }
+  if (historyResult.activeFollowUp) state.activity = historyResult.activeFollowUp.activity;
+  $("craft-items").hidden = historyResult.items.size === 0;
+  $("craft-items").textContent = [...historyResult.items.values()].map(item =>
+    item.name + "は" + places[item.place_id].name + "の" + item.location_name + "に置いてある。"
+  ).join(" ");
+  $("craft-history").hidden = historyResult.projects.size === 0;
+  $("craft-progress").textContent = [...historyResult.projects.values()].map(project => {
+    const definition = data.continuity.projects[project.id];
+    return definition.name + " " + project.completed + "／" + definition.stages.length + "工程";
+  }).join("　");
+  seek.value = time;
+  seek.setAttribute("aria-valuetext", formatTime(time));
+  $("clock").textContent = formatTime(time);
+  $("location-label").textContent = state.label || "居場所";
+  $("place").textContent = state.place;
+  $("activity").textContent = state.activity;
+  const marker = $("map-marker");
+  marker.setAttribute("visibility", state.position ? "visible" : "hidden");
+  if (state.position) marker.setAttribute("transform", "translate(" + state.position.join(" ") + ")");
+  renderNotebook(time, historyResult.notes);
+}
+
+function pause() {
+  if (timer !== null) cancelAnimationFrame(timer);
+  timer = null;
+  lastTick = null;
+  $("play").textContent = "再生";
+  saveDayHistory(dayHistory);
+}
+
+function jump(value) {
+  pause();
+  minute = Math.min(minutesPerDay - 1, Math.max(0, value));
+  render();
+  saveDayHistory(dayHistory);
+}
+
+function tick(now) {
+  if (lastTick !== null) minute = Math.min(end, minute + (now - lastTick) * Number($("speed").value) / 1000);
+  lastTick = now;
+  render();
+  if (minute < end) timer = requestAnimationFrame(tick);
+  else pause();
+}
+
+for (const [key, option] of Object.entries(options)) {
+  const label = document.createElement("label");
+  label.className = "choice";
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = "afternoon";
+  input.value = key;
+  input.checked = key === choice;
+  input.addEventListener("change", () => {
+    choice = key;
+    dayHistory.get(civilIndex(date)).route = key;
+    historyKey = undefined;
+    saveDayHistory(dayHistory);
+    drawOption();
+    render();
+  });
+  const caption = document.createElement("span");
+  caption.textContent = option.name;
+  label.append(input, caption);
+  $("options").append(label);
+}
+function scheduleFor(row) {
+  const day = dateInfo(row.date);
+  const wet = row.weather === "rain";
+  const weekday = day.weekday.id;
+  if (day.kind === "school_day") {
+    const expected = selection.school_routes_by_weekday[weekday];
+    const substitute = wet && selection.school_route_on_rain[expected];
+    const route = row.route || substitute || expected;
+    return {routineId: school.day_routines.school_day, events: options[route].home_events, route, replaced: Boolean(substitute)};
+  }
+  const expected = selection.rest_routines_by_weekday[weekday] || school.day_routines[day.kind];
+  const substitute = wet && selection.rest_routine_on_rain[expected];
+  const routineId = substitute || expected;
+  const rest = data.routines[routineId];
+  return {routineId, events: rest.events, notebook: rest.field_notebook, replaced: Boolean(substitute)};
+}
+
+function selectDay({targetTime} = {}) {
+  historyKey = undefined;
+  const plan = scheduleFor(dayHistory.get(civilIndex(date)));
+  const {replaced} = plan;
+  if (isHoliday()) {
+    restDay = data.routines[plan.routineId];
+    restMoves = timedMoves(restDay.events, restDay.scheduled_moves);
+  } else {
+    choice = plan.route;
+    for (const input of $("options").querySelectorAll("input")) input.checked = input.value === choice;
+  }
+  const selectedEvents = isHoliday() ? restDay.events : events;
+  const evening = isHoliday() ? restDay.events : options[choice].home_events;
+  const at = id => selectedEvents.find(event => event.id === id).minute_of_day;
+  start = selectedEvents[0].minute_of_day;
+  end = evening.at(-1).minute_of_day;
+  seek.min = 0;
+  seek.max = minutesPerDay - 1;
+  $("start").textContent = formatTime(0);
+  $("end").textContent = formatTime(minutesPerDay - 1);
+  $("local-date").textContent = formatDate(date);
+  const category = currentDay.vacation?.name || (isHoliday() ? "週末" : "学校のある日");
+  $("day-kind").textContent = currentDay.weekday.name_ja + " · " + category;
+  $("afternoon-choices").hidden = isHoliday();
+  let shortcuts;
+  if (!isHoliday()) {
+    const reason = replaced ? "雨で広場に寄る予定を変更。" : "";
+    $("day-note").textContent = reason + "曜日と天気で選んだ帰り方は「" + options[choice].name + "」。ボタンで別の帰り方も試せます。";
+    shortcuts = [["登校", at("leave-home")], ["昼食", at("lunch")], ["放課後", options[choice].steps[0].start_minute]];
+  } else if (restDay.field_notebook) {
+    $("day-note").textContent = "家族と森へ出かける日です。";
+    shortcuts = [["園芸", at("garden")], ["工作", at("craft")], ["森へ出発", at("leave-home")], ["森林入口", at("forest-exploration")], ["ノートを見返す", at(notebook.review_event_id)]];
+  } else {
+    $("day-note").textContent = replaced ? "雨なので、森への散策を家で過ごす日課に切り替えました。" : "家で過ごす日です。";
+    shortcuts = [["工作", at("craft")], ["ノルと遊ぶ", at("play-together")], ["読書", at("read-afternoon")]];
+  }
+  $("shortcuts").replaceChildren();
+  for (const [label, time] of [["起床", start], ...shortcuts,
+    ["夕食", evening.find(event => event.id === "dinner").minute_of_day], ["就寝", end]]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label + " " + formatTime(time);
+    button.addEventListener("click", () => jump(time));
+    $("shortcuts").append(button);
+  }
+  drawOption();
+  jump(targetTime ?? start);
+}
+
+function updateDayLimit() {
+  $("local-day").max = daysInMonth(Number($("local-year").value), Number($("local-month").value));
+}
+
+function historyRow(value) {
+  const index = civilIndex(value);
+  if (!dayHistory.has(index)) dayHistory.set(index, {date: value, weather: selection.default_weather, through: 0});
+  return dayHistory.get(index);
+}
+
+function setDate(value, targetTime) {
+  date = value;
+  currentDay = dateInfo(date);
+  $("reopen-summary").hidden = true;
+  $("weather").value = historyRow(date).weather;
+  $("local-year").value = date.year;
+  $("local-month").value = date.month;
+  updateDayLimit();
+  $("local-day").value = date.day;
+  $("previous-day").disabled = civilIndex(date) === 0;
+  $("next-day").disabled = date.year === 9999 && date.month === 0 && date.day === daysInMonth(date.year, 0);
+  selectDay({targetTime});
+}
+
+for (let month = 1; month <= civil.regular_month_count; month++) {
+  $("local-month").add(new Option("第" + month + "月", month));
+}
+$("local-month").add(new Option(civil.year_end_custom.ja_working_name, 0));
+for (const [value, label] of Object.entries(selection.weather_options)) {
+  $("weather").add(new Option(label, value));
+}
+$("weather").addEventListener("change", () => {
+  const row = dayHistory.get(civilIndex(date));
+  row.weather = $("weather").value;
+  delete row.route;
+  selectDay({targetTime: minute});
+});
+$("previous-day").addEventListener("click", () => stepDate(-1));
+$("next-day").addEventListener("click", () => stepDate(1));
+$("local-year").addEventListener("input", updateDayLimit);
+$("local-month").addEventListener("change", updateDayLimit);
+$("select-date").addEventListener("submit", event => {
+  event.preventDefault();
+  setDate({year: Number($("local-year").value), month: Number($("local-month").value), day: Number($("local-day").value)});
+});
+seek.addEventListener("input", () => jump(Number(seek.value)));
+$("back").addEventListener("click", () => jump(Math.floor(minute) - 5));
+$("forward").addEventListener("click", () => jump(Math.floor(minute) + 5));
+$("play").addEventListener("click", () => {
+  if (timer !== null) {
+    pause();
+    return;
+  }
+  if (minute >= end) minute = start;
+  $("play").textContent = "一時停止";
+  timer = requestAnimationFrame(tick);
+});
+$("closed-limit").textContent = closedLimitDays;
+$("closed-hours").max = closedLimitDays * calendar.civil_time.hours_per_day;
+$("closed-minutes").max = minutesPerHour - 1;
+$("close-lid").addEventListener("click", () => {
+  pause();
+  closedAt = {date, minute: Math.floor(minute)};
+  $("closed-at").textContent = formatDate(date) + " " + formatTime(minute) + "に閉じました。";
+  $("closed-hours").value = 1;
+  $("closed-minutes").value = 0;
+  $("closed-error").hidden = true;
+  $("open-view").hidden = true;
+  $("closed-view").hidden = false;
+  $("closed-hours").focus();
+});
+$("reopen-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const hours = Number($("closed-hours").value);
+  const minutes = Number($("closed-minutes").value);
+  const elapsed = hours * minutesPerHour + minutes;
+  if (elapsed > closedLimitDays * minutesPerDay) {
+    $("closed-error").textContent = "閉じていた時間を" + closedLimitDays + "日以内にしてください。";
+    $("closed-error").hidden = false;
+    return;
+  }
+  let until = closedAt.minute + elapsed;
+  let arrival = closedAt.date;
+  const completedDates = [];
+  while (until >= minutesPerDay) {
+    completedDates.push(arrival);
+    arrival = adjacentDate(arrival, 1);
+    until -= minutesPerDay;
+  }
+  if (arrival.year > 9999) {
+    $("closed-error").textContent = "試作で進められる日付の範囲を超えています。";
+    $("closed-error").hidden = false;
+    return;
+  }
+  for (const past of completedDates) historyRow(past).through = minutesPerDay - 1;
+  setDate(arrival, until);
+  $("reopen-summary").textContent = hours + "時間" + minutes + "分ぶりに開きました。";
+  $("reopen-summary").hidden = false;
+  $("closed-view").hidden = true;
+  $("open-view").hidden = false;
+  $("close-lid").focus({preventScroll: true});
+});
+window.addEventListener("pagehide", () => saveDayHistory(dayHistory));
+drawBaseMap();
+setDate(school.start_date);
+</script>
+</body>
+</html>

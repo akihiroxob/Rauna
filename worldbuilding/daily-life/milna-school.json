@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "status": "design_proposal",
+  "continuity": {
+    "closed_lid": {"max_elapsed_days":7},
+    "projects": {
+      "bookstand": {"name":"小さな本立て","stages":[
+        "厚紙を切り、台と背板の形を作る。",
+        "台と背板を組み立て、色をつけて乾かす。",
+        "乾いた面を見て、残りの色を塗る。本を立てて仕上がりを確かめる。"
+      ]},
+      "forest-ornament": {"name":"木の実と枝の飾り","stages":[
+        "枝の組み合わせを考え、ひもで土台を結ぶ。",
+        "土台に木の実を留め、つるせるように仕上げる。"
+      ]}
+    },
+    "follow_ups": [
+      {
+        "id":"use-bookstand",
+        "project_id":"bookstand",
+        "days_after_completion":1,
+        "at_event_id":"bedtime-reading",
+        "place_id":"home-2f/milna",
+        "activity":"昨日作った本立てに、しおりを挟んだ読みかけの本を置く。少し読んでから、またそこへ戻す。",
+        "item":{"id":"current-book","name":"読みかけの本","location_name":"小さな本立て"}
+      }
+    ],
+    "work_sessions": {
+      "milna_school_day":{"free-time":{"resume_unfinished":true,"project_id":"bookstand"}},
+      "milna_home_rest_day":{"craft":{"project_id":"bookstand"},"craft-afternoon":{"project_id":"bookstand"}},
+      "milna_rest_day":{"craft":{"project_id":"forest-ornament"},"craft-afternoon":{"project_id":"forest-ornament"}}
+    }
+  },
+  "town_nodes": {"home": "milna-home", "school": "school", "plaza": "plaza", "library": "library"},
+  "plans": [
+    {
+      "id": "home-1f", "name": "ミルナの家・1階", "size_m": [10, 8], "view_box": [-0.65,-1.75,11.3,11.25], "scale_m": 2,
+      "context": [
+        {"id":"garden", "name": "北｜庭・家庭菜園", "rect": [0,-1.45,10,1.45], "kind": "outdoors"},
+        {"place_id":"milna-home", "name": "南｜通り・通学路へ", "rect": [0,8,10,1.15], "kind": "outside"}
+      ],
+      "rooms": [
+        {"id":"living","name":"居間","rect":[0,0,4.8,3.7],"kind":"shared"},
+        {"id":"kitchen","name":"台所・食堂","rect":[4.8,0,5.2,3.7],"kind":"shared"},
+        {"id":"hall","name":"廊下","rect":[0,3.7,10,1.1],"kind":"hall","label":[8.9,4.23]},
+        {"id":"workshop","name":"工作室","rect":[0,4.8,3.1,3.2],"kind":"shared"},
+        {"id":"entry","name":"玄関","rect":[3.1,4.8,2.1,3.2],"kind":"hall","label":[4.13,7.18]},
+        {"id":"stairs","name":"階段","rect":[5.2,4.8,1.8,3.2],"kind":"staff","label":[6.12,7.24]},
+        {"id":"bath","name":"洗面・浴室","rect":[7,4.8,3,3.2],"kind":"service"}
+      ],
+      "openings": [[2.35,3.7,0.9,"h"],[7.05,3.7,1,"h"],[1.6,4.8,0.85,"h"],[4.18,4.8,1,"h"],[6.1,4.8,0.85,"h"],[8,4.8,0.85,"h"],[4.18,8,1.05,"h"],[7.8,0,1.15,"h"],[5.2,5.65,0.85,"v"]],
+      "furniture": [
+        {"rect":[0.45,0.48,2.1,0.68],"name":"ソファ"},
+        {"rect":[6.12,0.92,2.2,1],"name":"食卓"},
+        {"rect":[0.38,5.09,1.62,0.62],"name":"作業台"},
+        {"rect":[7.18,5.54,1.15,0.46],"name":"洗面台"},
+        {"rect":[8.3,6.92,1.26,0.63],"name":"浴槽"}
+      ],
+      "flows": {"morning": [[[6.1,5.35],[6.1,4.23],[8,4.23],[8,5.55]],[[8,5.55],[8,4.23],[7.05,4.23],[7.05,2.23]],[[7.05,2.23],[7.05,4.23],[6.1,4.23],[6.1,5.35]],[[6.1,5.35],[6.1,5.65],[4.18,5.65],[4.18,8.61]]], "return": [[[4.18,8.61],[4.18,5.65],[6.1,5.65]]]}
+    },
+    {
+      "id": "home-2f", "name": "ミルナの家・2階", "size_m": [10, 8], "view_box": [-0.65,-1.75,11.3,11.25], "scale_m": 2,
+      "context": [{"name":"北｜庭側","rect":[0,-1.45,10,1.45],"kind":"outdoors"},{"name":"南｜通り側","rect":[0,8,10,1.15],"kind":"outside"}],
+      "rooms": [
+        {"id":"milna","name":"ミルナの部屋","rect":[0,0,4.2,3.7],"kind":"private","label":[1.85,2.7]},
+        {"id":"parents","name":"両親の部屋","rect":[4.2,0,5.8,3.7],"kind":"private"},
+        {"id":"hall","name":"廊下","rect":[0,3.7,10,1.1],"kind":"hall","label":[8.9,4.23]},
+        {"id":"nor","name":"ノルの部屋","rect":[0,4.8,3.1,3.2],"kind":"private"},
+        {"id":"storage","name":"家族収納","rect":[3.1,4.8,2.1,3.2],"kind":"service"},
+        {"id":"stairs","name":"階段","rect":[5.2,4.8,1.8,3.2],"kind":"staff","label":[6.12,7.24]},
+        {"id":"toilet","name":"トイレ","rect":[7,4.8,3,3.2],"kind":"service"}
+      ],
+      "openings": [[3.5,3.7,0.85,"h"],[6.3,3.7,0.85,"h"],[2.2,4.8,0.85,"h"],[4.18,4.8,0.85,"h"],[6.1,4.8,0.85,"h"],[8,4.8,0.85,"h"]],
+      "furniture": [
+        {"rect":[0.4,0.48,0.92,1.53],"name":"ベッド"},
+        {"rect":[2.42,0.34,1.36,0.54],"name":"机"},
+        {"rect":[0.24,3.2,1.22,0.32],"name":"本棚"},
+        {"rect":[2.16,0,1.88,0.065],"name":"庭側の窓"}
+      ],
+      "flows": {"morning": [[[3.15,1.75],[3.5,1.75],[3.5,4.23],[6.1,4.23],[6.1,5.55]]], "return": [[[6.1,5.55],[6.1,4.23],[3.5,4.23],[3.5,1.75],[3.15,1.75]]]}
+    },
+    {
+      "id":"school-1f","name":"ノラセラ初等学校・1階","size_m":[44,26],"view_box":[-9,-6,80,38],"scale_m":10,
+      "context":[
+        {"id":"schoolyard","name":"北｜校庭","rect":[0,-4.8,44,4.8],"kind":"outdoors"},
+        {"place_id":"school","name":"西の校門","rect":[-8,10,8,4],"kind":"outside","label":[-4,8.85]},
+        {"id":"gym","name":"体育館","rect":[50,0,17,25],"kind":"shared"},
+        {"id":"gym-corridor","name":"渡り廊下","rect":[44,10,6,4],"kind":"hall","label":[47,15.7]}
+      ],
+      "rooms":[
+        {"id":"grade-2","name":"2年教室","rect":[0,0,11,10],"kind":"private"},
+        {"id":"lower","name":"低学年教室","rect":[11,0,11,10],"kind":"private"},
+        {"id":"study","name":"学習室","rect":[22,0,11,10],"kind":"private"},
+        {"id":"school-library","name":"学校図書室","rect":[33,0,11,10],"kind":"shared"},
+        {"id":"entry","name":"昇降口","rect":[0,10,6,4],"kind":"hall","label":[2.9,10.9]},
+        {"id":"hall","name":"廊下","rect":[6,10,38,4],"kind":"hall","label":[24,11.1]},
+        {"id":"west-stairs","name":"西階段","rect":[0,14,5,12],"kind":"staff"},
+        {"id":"staff","name":"職員室・事務","rect":[5,14,10,12],"kind":"staff"},
+        {"id":"clinic","name":"保健室","rect":[15,14,4,12],"kind":"service"},
+        {"id":"toilet","name":"トイレ","rect":[19,14,4,12],"kind":"service"},
+        {"id":"lunch","name":"食堂","rect":[23,14,12,12],"kind":"shared"},
+        {"id":"lift","name":"昇降機","rect":[35,14,4,12],"kind":"service"},
+        {"id":"east-stairs","name":"東階段","rect":[39,14,5,12],"kind":"staff"}
+      ],
+      "openings":[[5,10,2,"h"],[16,10,2,"h"],[27,10,2,"h"],[39,10,2,"h"],[3,14,2,"h"],[9,14,2,"h"],[17,14,1.5,"h"],[21,14,1.5,"h"],[29,14,2,"h"],[37,14,1.5,"h"],[41.5,14,2,"h"],[0,12,2.5,"v"],[6,12,3,"v"],[44,12,3,"v"],[50,12,3,"v"]],
+      "furniture":[{"rect":[1,1,3,1],"name":"教卓"},{"rect":[1.6,8.3,4.2,0.65],"name":"学用品棚"},{"rect":[0.7,13.2,4.6,0.48],"name":"靴箱"},{"rect":[25,21.6,8,1.35],"name":"配膳台"}],
+      "flows":{"morning":[[[-7,12],[3.3,12],[5,12],[5,6.85]]],"return":[[[5,6.85],[5,12],[3.3,12],[-7,12]]],"lunch":[[[5,6.85],[5,12],[29,12],[29,18.2]]]}
+    },
+    {
+      "id":"school-2f","name":"ノラセラ初等学校・2階","size_m":[44,26],"view_box":[-9,-6,80,38],"scale_m":10,
+      "context":[{"name":"体育館（1階）","rect":[50,0,17,25],"kind":"outside"}],
+      "rooms":[
+        {"id":"classrooms-a","name":"普通教室 A","rect":[0,0,11,10],"kind":"private"},
+        {"id":"classrooms-b","name":"普通教室 B","rect":[11,0,11,10],"kind":"private"},
+        {"id":"classrooms-c","name":"普通教室 C","rect":[22,0,11,10],"kind":"private"},
+        {"id":"classrooms-d","name":"普通教室 D","rect":[33,0,11,10],"kind":"private"},
+        {"id":"hall","name":"廊下","rect":[0,10,44,4],"kind":"hall"},
+        {"id":"west-stairs","name":"西階段","rect":[0,14,5,12],"kind":"staff"},
+        {"id":"science","name":"理科・エラ科学","rect":[5,14,10,12],"kind":"shared"},
+        {"id":"toilet","name":"トイレ","rect":[15,14,4,12],"kind":"service"},
+        {"id":"storage","name":"教材庫","rect":[19,14,4,12],"kind":"service"},
+        {"id":"arts","name":"工作・音楽室","rect":[23,14,12,12],"kind":"shared"},
+        {"id":"lift","name":"昇降機","rect":[35,14,4,12],"kind":"service"},
+        {"id":"east-stairs","name":"東階段","rect":[39,14,5,12],"kind":"staff"}
+      ],
+      "openings":[[5,10,2,"h"],[16,10,2,"h"],[27,10,2,"h"],[39,10,2,"h"],[3,14,2,"h"],[9,14,2,"h"],[17,14,1.5,"h"],[21,14,1.5,"h"],[29,14,2,"h"],[37,14,1.5,"h"],[41.5,14,2,"h"]],
+      "furniture":[],
+      "flows":{}
+    }
+  ],
+  "morning": [
+    {"id":"wake","at":"07:00","place_id":"home-2f/milna","activity":"庭側の自室で起きる。"},
+    {"id":"wash","at":"07:05","place_id":"home-1f/bath","activity":"玄関脇の階段で1階に下り、洗面する。"},
+    {"id":"breakfast","at":"07:15","place_id":"home-1f/kitchen","activity":"台所・食堂で朝食を取る。"},
+    {"id":"get-ready","at":"07:35","place_id":"home-2f/milna","activity":"自室に戻って制服に着替え、鞄と持ち物を確認する。"},
+    {"id":"shoes","at":"08:05","place_id":"home-1f/entry","activity":"玄関で靴を履き、忘れ物がないか確認する。"},
+    {"id":"leave-home","at":"08:10","place_id":"milna-home","activity":"玄関から通りへ出る。"},
+    {"id":"arrive-at-gate","at":"08:18","place_id":"school","activity":"学校の西門に着く。昇降口で上履きに替え、1階の2年教室へ向かう。"},
+    {"id":"arrive-in-class","at":"08:21","place_id":"school-1f/grade-2","activity":"教室に入り、鞄を置いて授業の準備をする。"},
+    {"id":"class-start","at":"08:30","place_id":"school-1f/grade-2","activity":"授業開始。"},
+    {"id":"lunch","at":"12:00","place_id":"school-1f/lunch","activity":"1階の食堂で昼食。"}
+  ],
+  "after_lunch": [
+    {"id":"clear-lunch","at":"12:25","place_id":"school-1f/lunch","activity":"食器を返し、使った席を片づける。"},
+    {"id":"lunch-break","at":"12:35","place_id":"school-1f/school-library","activity":"昼休み。学校図書室で本を選んで読む。"},
+    {"id":"prepare-science","at":"13:10","place_id":"school-2f/science","activity":"2階の理科室へ移動し、観察の準備をする。"},
+    {"id":"fifth-period","at":"13:20","place_id":"school-2f/science","activity":"5時限目の自然科学。葉の形を観察して記録する。"},
+    {"id":"afternoon-break","at":"14:10","place_id":"school-1f/grade-2","activity":"5時限目を終え、教室に戻って休憩する。"},
+    {"id":"classroom-cleanup","at":"14:25","place_id":"school-1f/grade-2","activity":"班で教室の机と床を片づける。"},
+    {"id":"closing-homeroom","at":"14:40","place_id":"school-1f/grade-2","activity":"帰りの会。連絡事項を確認し、持ち帰るものをそろえる。"}
+  ],
+  "afternoon": {
+    "class_end": "15:00",
+    "class_end_place_id": "school-1f/grade-2",
+    "school_exit_minutes": 3,
+    "routes": [
+      {"id":"direct","name":"直接帰る","stops":["school","home"],"stay_minutes":0},
+      {"id":"plaza","name":"中央広場に寄る","stops":["school","plaza","home"],"stay_minutes":10},
+      {"id":"library","name":"図書館に寄る","stops":["school","library","home"],"stay_minutes":20}
+    ]
+  },
+  "holiday": {
+    "events": [
+      {"id":"wake","at":"07:30","place_id":"home-2f/milna","activity":"庭側の自室で起き、カーテンを開ける。"},
+      {"id":"wash","at":"07:40","place_id":"home-1f/bath","activity":"洗面し、身支度をする。"},
+      {"id":"breakfast","at":"08:00","place_id":"home-1f/kitchen","activity":"台所・食堂で朝食を取る。"},
+      {"id":"read-morning","at":"08:30","place_id":"home-2f/milna","activity":"自室で本の続きを読む。"},
+      {"id":"garden","at":"09:00","place_id":"home-1f/garden","activity":"庭の家庭菜園で水をやり、葉や土の様子を見る。"},
+      {"id":"craft","at":"10:00","place_id":"home-1f/workshop","activity":"工作室で木の実や枝を使った飾りを作る。"},
+      {"id":"tidy-workshop","at":"11:40","place_id":"home-1f/workshop","activity":"道具と材料を片づける。"},
+      {"id":"lunch","at":"12:00","place_id":"home-1f/kitchen","activity":"家で昼食を取る。"},
+      {"id":"prepare-forest","at":"12:45","place_id":"home-1f/entry","activity":"水筒と観察ノートを用意し、家族と出かける支度をする。"},
+      {"id":"leave-home","at":"13:15","place_id":"milna-home","activity":"家族と森林入口へ出発する。"},
+      {"id":"forest-exploration","at":"13:30","place_id":"forest-entry","activity":"森林入口に到着。家族と周回の散策路に入る。"},
+      {"id":"observe-grove","at":"13:35","place_id":"forest-grove","activity":"観察ノートに葉と球果の違いを記録する。"},
+      {"id":"leave-grove","at":"13:45","place_id":"forest-grove","activity":"観察を終え、沢の観察台へ向かう。"},
+      {"id":"observe-stream","at":"13:55","place_id":"forest-stream","activity":"欄干から沢をのぞき、落ち葉が流れる様子を観察する。"},
+      {"id":"leave-stream","at":"14:10","place_id":"forest-stream","activity":"観察台を出て、倒木のある曲がり角へ向かう。"},
+      {"id":"observe-fallen-tree","at":"14:15","place_id":"forest-fallen-tree","activity":"倒木の苔と木肌を見比べ、色や模様を描く。"},
+      {"id":"leave-fallen-tree","at":"14:25","place_id":"forest-fallen-tree","activity":"観察ノートをしまい、森林入口へ戻る。"},
+      {"id":"return-to-entrance","at":"14:28","place_id":"forest-entry","activity":"入口に戻る。家族と観察ノートを見ながら出発の支度をする。"},
+      {"id":"leave-forest","at":"14:30","place_id":"forest-entry","activity":"森林入口に戻り、家へ向かう。"},
+      {"id":"arrive-home","at":"14:45","place_id":"milna-home","activity":"帰宅。玄関で靴の泥を落とす。"},
+      {"id":"wash-after-forest","at":"14:50","place_id":"home-1f/bath","activity":"手を洗い、服についた葉をはらう。"},
+      {"id":"snack","at":"15:00","place_id":"home-1f/kitchen","activity":"台所・食堂でおやつを食べる。"},
+      {"id":"read-afternoon","at":"15:30","place_id":"home-2f/milna","activity":"自室で読書をし、観察ノートを見返す。"},
+      {"id":"craft-afternoon","at":"16:30","place_id":"home-1f/workshop","activity":"工作室で午前中の飾りを仕上げる。"},
+      {"id":"garden-evening","at":"17:30","place_id":"home-1f/garden","activity":"庭を見回り、使った園芸道具を片づける。"}
+    ],
+    "scheduled_moves": [
+      {"from_event_id":"leave-home","to_event_id":"forest-exploration","activity":"森林入口へ続く遊歩道を歩く。"},
+      {"from_event_id":"forest-exploration","to_event_id":"observe-grove","activity":"入口から混交林の広場へ歩く。"},
+      {"from_event_id":"leave-grove","to_event_id":"observe-stream","activity":"林内の歩道を進み、沢の観察台へ向かう。"},
+      {"from_event_id":"leave-stream","to_event_id":"observe-fallen-tree","activity":"沢を離れ、苔むした倒木へ向かう。"},
+      {"from_event_id":"leave-fallen-tree","to_event_id":"return-to-entrance","activity":"周回路を歩き、森林入口へ戻る。"},
+      {"from_event_id":"leave-forest","to_event_id":"arrive-home","activity":"森林入口から家まで、来た道を歩いて帰る。"}
+    ],
+    "shared_evening_event_ids": ["help-dinner","dinner","family-time","bath","bedtime-reading","bedtime"],
+    "at_home": {
+      "events":[
+        {"id":"wake","at":"07:30","place_id":"home-2f/milna","activity":"自室で起き、カーテンを開ける。"},
+        {"id":"wash","at":"07:40","place_id":"home-1f/bath","activity":"洗面し、身支度をする。"},
+        {"id":"breakfast","at":"08:00","place_id":"home-1f/kitchen","activity":"家族と朝食を取る。"},
+        {"id":"read-morning","at":"09:00","place_id":"home-2f/milna","activity":"自室で本の続きを読む。"},
+        {"id":"craft","at":"10:00","place_id":"home-1f/workshop","activity":"工作室で紙と厚紙を使い、小さな本立てを作る。"},
+        {"id":"tidy-workshop","at":"11:40","place_id":"home-1f/workshop","activity":"作業台の道具と材料を片づける。"},
+        {"id":"lunch","at":"12:00","place_id":"home-1f/kitchen","activity":"家族と昼食を取る。"},
+        {"id":"play-together","at":"13:15","place_id":"home-1f/living","activity":"居間でノルと積み木を並べ、作った街に名前をつける。"},
+        {"id":"craft-afternoon","at":"14:30","place_id":"home-1f/workshop","activity":"工作室で本立てに色をつけ、乾かしておく。"},
+        {"id":"snack","at":"15:00","place_id":"home-1f/kitchen","activity":"台所・食堂でおやつを食べる。"},
+        {"id":"read-afternoon","at":"15:30","place_id":"home-2f/milna","activity":"自室で読書する。"},
+        {"id":"help-at-home","at":"17:30","place_id":"home-1f/living","activity":"ノルと遊んだ積み木を片づける。"}
+      ]
+    },
+    "field_notebook": {
+      "review_event_id":"read-afternoon",
+      "share_with":"凜ちゃん",
+      "entries":[
+        {
+          "id":"leaves-and-cone","observation_event_id":"observe-grove","at":"13:39",
+          "title":"細い葉と、ひらいた球果",
+          "text":"広い葉には、まんなかから横にのびるすじがあった。針みたいな葉は細くて、先がつんとしていた。落ちていた球果は外側がひらいていて、横から見ると、かたい板が何枚も重なっていた。",
+          "tell_rin":"凜ちゃん、細い葉と広い葉が、すぐ近くで見つかったよ。落ちてた球果も横から描いてみたんだ。"
+        },
+        {
+          "id":"leaf-in-the-stream","observation_event_id":"observe-stream","at":"14:02",
+          "title":"石のそばで回った落ち葉",
+          "text":"欄干から見ていたら、落ち葉が沢のまんなかをすっと流れた。石のそばまで来た一枚は、くるっと向きを変えてから流れていった。ノートには、はじめの向きと、回ったあとの向きを矢印で描いた。",
+          "tell_rin":"沢で落ち葉を目で追ってたら、石のそばでくるっと回ったの。凜ちゃんにも、どっちを向いたか矢印で見せたいな。"
+        },
+        {
+          "id":"moss-and-bark","observation_event_id":"observe-fallen-tree","at":"14:20",
+          "title":"倒木の緑と茶色",
+          "text":"倒れた木の苔は、小さな緑が集まっていた。苔のないところは茶色で、木の向きに沿って長いすじが見えた。ノートの左に苔を点で描いて、右に木肌のすじを描いた。",
+          "tell_rin":"一本の倒木なのに、苔のところと木肌が見えるところで、描き方が変わったよ。こっちが点で、こっちが長い線。"
+        }
+      ]
+    }
+  },
+  "home_evening": {
+    "after_arrival": [
+      {"id":"arrive-home","offset_minutes":0,"place_id":"milna-home","activity":"帰宅。玄関で靴を脱ぐ。"},
+      {"id":"change-at-home","offset_minutes":3,"place_id":"home-2f/milna","activity":"自室に鞄を置き、制服から部屋着に着替える。"},
+      {"id":"snack","offset_minutes":10,"place_id":"home-1f/kitchen","activity":"台所・食堂でおやつを食べる。"},
+      {"id":"homework","offset_minutes":25,"place_id":"home-2f/milna","activity":"自室の机で宿題をする。"},
+      {"id":"free-time","offset_minutes":55,"place_id":"home-1f/workshop","activity":"自由時間。工作室で作りかけの工作を進める。"}
+    ],
+    "fixed": [
+      {"id":"help-dinner","at":"18:15","place_id":"home-1f/kitchen","activity":"食卓に食器を並べ、夕食の支度を手伝う。"},
+      {"id":"dinner","at":"18:30","place_id":"home-1f/kitchen","activity":"家族と夕食を取る。"},
+      {"id":"family-time","at":"19:05","place_id":"home-1f/living","activity":"居間で家族と話したり、弟のノルと遊んだりする。"},
+      {"id":"bath","at":"19:40","place_id":"home-1f/bath","activity":"入浴し、パジャマに着替えて歯を磨く。"},
+      {"id":"prepare-bag","at":"20:10","place_id":"home-2f/milna","activity":"自室で翌日の鞄と制服を整える。"},
+      {"id":"bedtime-reading","at":"20:35","place_id":"home-2f/milna","activity":"自室で本を読む。"},
+      {"id":"bedtime","at":"21:00","place_id":"home-2f/milna","activity":"照明を消して眠る。"}
+    ]
+  }
+}

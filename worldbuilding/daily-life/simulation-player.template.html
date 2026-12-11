@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミルナの一日 | ラウナ</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#e7eee4;background:#162721;color-scheme:dark;--mint:#d3ecb4;--line:#3e5447;--muted:#b4c3b6}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{color:inherit;background:#253b30;border:1px solid #496151;border-radius:8px;padding:.42rem .7rem}button{cursor:pointer}button:hover{background:#365243}a{color:var(--mint);text-underline-offset:.24em}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #e4cc9a;outline-offset:3px}
+main{max-width:1240px;margin:auto;padding:clamp(16px,4vw,44px)}header nav{display:flex;flex-wrap:wrap;gap:.7rem 1.3rem;font-size:.85rem}h1{font-family:serif;font-size:clamp(2.35rem,6vw,4.4rem);font-weight:550;letter-spacing:.075em;line-height:1.15;margin:.6rem 0 1.4rem}h2{margin:0;font-size:1rem;color:var(--muted);font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.85fr);gap:18px}.card{background:#20352b;border:1px solid var(--line);border-radius:16px;min-width:0}.map-card{overflow:hidden}.map-header{padding:.9rem 1.15rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.map-header span{color:var(--muted);font-size:.85rem}.map-card svg{width:100%;height:auto;display:block;background:#dce5c9}
+.side{padding:clamp(15px,2.5vw,24px);display:flex;flex-direction:column;gap:1rem}.clock{font-size:clamp(2.6rem,7vw,4rem);font-weight:550;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--mint)}.clock-label,.note{color:var(--muted);font-size:.83rem}.state{border-block:1px solid var(--line);padding:.9rem 0;min-height:120px}.place{font-size:1.15rem;font-weight:700;margin:.2rem 0}.activity{margin:0;overflow-wrap:anywhere}
+fieldset{margin:0;border:0;padding:0;min-width:0}legend{margin-bottom:.5rem;font-weight:650}.choices{display:flex;gap:.45rem;flex-wrap:wrap}.choice{position:relative}.choice input{position:absolute;opacity:0}.choice span{display:block;cursor:pointer;border:1px solid var(--line);padding:.4rem .65rem;border-radius:8px;font-size:.9rem}.choice input:checked+span{color:#14271b;background:var(--mint);border-color:var(--mint)}.choice input:focus-visible+span{outline:2px solid #e4cc9a;outline-offset:3px}.arrival{font-size:.88rem;margin:.6rem 0 0;color:var(--muted)}
+.transport{grid-column:1/-1;padding:1rem 1.2rem}.timeline label{display:block;color:var(--muted);font-size:.87rem}.timeline input{width:100%;margin:.6rem 0;accent-color:#c6e3aa}.ends,.controls,.shortcuts{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.ends{justify-content:space-between;font-size:.8rem;color:var(--muted)}.controls{margin:.8rem 0 0}.play{background:var(--mint);color:#14271b;border-color:var(--mint);min-width:76px;font-weight:700}.play:hover{background:#e5f3c9}.shortcuts{margin:.65rem 0 0}.shortcuts button{font-size:.83rem}.note{margin:.8rem 0 0}
+.map-label{font:600 34px system-ui,sans-serif;fill:#294435;paint-order:stroke;stroke:#e4ebd4;stroke-width:8;stroke-linejoin:round}.district{fill:#607754;font:600 37px serif;letter-spacing:6px;text-anchor:middle}.map-reference{color:#35483b;fill:currentColor;font:600 28px system-ui}.road{fill:none;stroke:#f6eee0;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}.route{fill:none;stroke:#51734e;stroke-width:10;stroke-dasharray:18 14;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-row:1}.transport{grid-row:2}.state{min-height:auto}}
+.notebook{grid-column:1/-1;padding:1rem 1.2rem}.notebook header,.notebook article{padding:0}.notebook-status{margin:.4rem 0 .75rem;color:var(--muted);font-size:.88rem}.notebook-entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.8rem}.notebook article{padding:.75rem .9rem;background:#283e31;border:1px solid var(--line);border-radius:10px}.notebook h3{font-size:1.02rem;margin:.6rem 0 .3rem}.notebook p,.notebook summary{font-size:.9rem}.notebook summary{color:var(--mint);cursor:pointer}.notebook button{font-size:.82rem}.notebook-link{display:inline-block;margin-top:.45rem;font-size:.86rem}.notebook-link[hidden]{display:none}
+.date{font-size:1.08rem;font-weight:650;margin:0}.date-context{color:var(--muted);font-size:.86rem;margin:.12rem 0 .55rem}.date-controls,.date-fields{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}.date-fields{margin-top:.45rem}.date-fields input{width:6ch;background:#263c30;border:1px solid var(--line);border-radius:6px;padding:.3rem}.date-fields label{font-size:.85rem}.date-picker{margin-top:.45rem;font-size:.85rem}.date-picker summary{cursor:pointer;color:var(--mint)}
+.layout[hidden]{display:none}.closed-card{max-width:570px;margin:1rem auto;padding:clamp(18px,5vw,36px)}.closed-card h2{font-family:serif;font-size:1.65rem;color:var(--mint)}.closed-card input{width:7ch;background:#263c30;border:1px solid var(--line);border-radius:6px;padding:.4rem}.closed-form{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin-top:1rem}.closed-form button{min-width:88px}#closed-error{color:#f4beaa}
+</style>
+</head>
+<body><main>
+<header>
+<nav aria-label="関連資料"><a href="index.html">ノラセラの暮らし</a><a href="norasera-map.html">市街地図</a><a href="norasera-map.html#forest-loop">森林の散策路</a><a href="milna-school.html">家と学校の間取り</a></nav>
+<h1>ミルナの一日</h1>
+</header>
+<div class="layout" id="open-view">
+<section class="card map-card" aria-label="ミルナの位置">
+<div class="map-header"><h2>ノラセラ</h2><span>屋内にいるときは建物の位置を表示</span></div>
+<svg id="map" role="img" aria-label="ノラセラの概略図とミルナの位置">
+<rect width="100%" height="100%" fill="#f3ebd8"/>
+@@TOWN_TERRAIN@@
+<g id="map-roads"></g><g id="map-route"></g><g id="map-places"></g>
+<g id="map-marker" visibility="hidden"><circle r="33" fill="#f4bd86" opacity=".47"/><circle r="18" fill="#965324" stroke="#fff2d6" stroke-width="7"/></g>
+</svg>
+</section>
+<section class="card side" aria-label="ミルナの日課">
+<div>
+<p class="date" id="local-date"></p><p class="date-context" id="day-kind"></p>
+<div class="date-controls"><button type="button" id="previous-day">前の日</button><button type="button" id="next-day">次の日</button><label>天気 <select id="weather"></select></label></div>
+<details class="date-picker"><summary>日付を指定</summary>
+<form id="select-date" class="date-fields">
+<label>共暦 <input id="local-year" type="number" min="1" max="9999" required> 年</label>
+<label>月 <select id="local-month"></select></label>
+<label>日 <input id="local-day" type="number" min="1" required></label>
+<button type="submit">移動</button>
+</form></details>
+</div>
+<div><div class="clock-label">ノラセラの現地時刻</div><time class="clock" id="clock"></time><p class="note" id="reopen-summary" hidden></p></div>
+<div class="state"><h2 id="location-label">居場所</h2><p class="place" id="place"></p><p class="activity" id="activity"></p><a class="notebook-link" id="notebook-link" href="#field-notebook" hidden>観察ノートを開く</a></div>
+<fieldset id="afternoon-choices"><legend>放課後の帰り方</legend><div class="choices" id="options"></div><p class="arrival" id="arrival"></p></fieldset>
+</section>
+<section class="card transport" aria-label="時刻の操作">
+<div class="timeline"><label for="seek">再生時刻</label><input type="range" id="seek" step="1"><div class="ends"><span id="start"></span><span id="end"></span></div></div>
+<div class="controls">
+<button class="play" id="play" type="button">再生</button>
+<button id="back" type="button">−5分</button><button id="forward" type="button">＋5分</button>
+<label for="speed">速度</label><select id="speed"><option value="1">1分／秒</option><option value="3" selected>3分／秒</option><option value="10">10分／秒</option></select>
+<button id="close-lid" type="button">コンパクトを閉じる</button>
+</div>
+<div class="shortcuts" id="shortcuts"></div>
+<p class="note"><span id="day-note"></span> <a href="simulation.json">日課のJSON</a></p>
+</section>
+<section class="card notebook" id="field-notebook" aria-labelledby="notebook-title" hidden>
+<h2 id="notebook-title">ミルナの観察ノート</h2>
+<p class="notebook-status" id="notebook-status"></p>
+<div class="notebook-entries" id="notebook-entries"></div>
+</section>
+<section class="card notebook" id="craft-history" aria-labelledby="craft-title" hidden>
+<h2 id="craft-title">工作の進み具合</h2><p id="craft-progress"></p><p id="craft-items" hidden></p>
+</section>
+</div>
+<section class="card closed-card" id="closed-view" aria-labelledby="closed-title" hidden>
+<h2 id="closed-title">コンパクトを閉じています</h2>
+<p id="closed-at"></p>
+<form class="closed-form" id="reopen-form">
+<label><input id="closed-hours" type="number" min="0" step="1" required> 時間</label>
+<label><input id="closed-minutes" type="number" min="0" step="1" required> 分</label>
+<button class="play" type="submit">開く</button>
+</form>
+<p class="note">閉じていた時間を指定して開きます。上限は<span id="closed-limit"></span>日です。</p>
+<p id="closed-error" role="alert" hidden></p>
+</section>
+<noscript><p>再生にはJavaScriptが必要です。</p></noscript>
+</main>
+<script type="application/json" id="simulation-data">@@SIMULATION_DATA@@</script>
+<script>@@HISTORY_SCRIPT@@</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("simulation-data").textContent);
+const calendar = data.calendar;
+const civil = calendar.civil;
+const minutesPerHour = calendar.civil_time.minutes_per_hour;
+const minutesPerDay = calendar.civil_time.hours_per_day * minutesPerHour;
+const closedLimitDays = data.continuity.closed_lid.max_elapsed_days;
+const school = calendar.school;
+const selection = school.routine_selection;
+let date = school.start_date;
+const routine = data.routines[school.day_routines.school_day];
+const forestDay = data.routines.milna_rest_day;
+const places = data.places;
+const edges = data.movement.edges;
+const events = routine.events;
+const options = routine.afternoon_options;
+const $ = id => document.getElementById(id);
+const seek = $("seek");
+let start = events[0].minute_of_day;
+let end = start;
+let minute = start;
+let choice = Object.keys(options)[0];
+let timer = null;
+let lastTick = null;
+const dayHistory = loadDayHistory();
+let historyKey;
+let historyResult;
+let closedAt;
+
+function isLeap(year) {
+  return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+}
+
+function daysInMonth(year, month) {
+  if (month !== 0) return civil.regular_month_days;
+  return isLeap(year) ? civil.leap_year_end_days : civil.common_year_end_days;
+}
+
+function dayInYear({month, day}) {
+  const monthIndex = month === 0 ? civil.regular_month_count : month - 1;
+  return monthIndex * civil.regular_month_days + day;
+}
+
+function civilIndex(value) {
+  const n = value.year - 1;
+  return n * (civil.regular_month_count * civil.regular_month_days + civil.common_year_end_days)
+    + Math.floor(n / 4) - Math.floor(n / 100) + Math.floor(n / 400) + dayInYear(value) - 1;
+}
+
+function dateInfo(value) {
+  const anchor = calendar.weekdays.findIndex(day => day.id === school.start_date.weekday_id);
+  const weekLength = calendar.weekdays.length;
+  const offset = civilIndex(value) - civilIndex(school.start_date) + anchor;
+  const weekday = calendar.weekdays[((offset % weekLength) + weekLength) % weekLength];
+  const ordinal = dayInYear(value);
+  const vacation = school.breaks.find(period => {
+    const first = dayInYear(period.from);
+    const last = dayInYear(period.through);
+    return first <= last ? ordinal >= first && ordinal <= last : ordinal >= first || ordinal <= last;
+  });
+  return {weekday, vacation, kind: vacation ? "school_break" : weekday.kind === "weekend" ? "weekend" : "school_day"};
+}
+
+function adjacentDate(value, delta) {
+  let {year, month, day} = value;
+  day += delta;
+  if (day > daysInMonth(year, month)) {
+    if (month === 0) { year++; month = 1; }
+    else month = month === civil.regular_month_count ? 0 : month + 1;
+    day = 1;
+  } else if (day === 0) {
+    if (month === 1) { year--; month = 0; }
+    else month = month === 0 ? civil.regular_month_count : month - 1;
+    day = daysInMonth(year, month);
+  }
+  return {year, month, day};
+}
+
+function stepDate(delta) {
+  const next = adjacentDate(date, delta);
+  if (next.year < 1 || next.year > 9999) return;
+  if (delta > 0) {
+    const row = historyRow(date);
+    row.through = Math.max(row.through, end);
+  }
+  setDate(next);
+}
+
+function formatDate(value) {
+  const prefix = civil.era_name_ja + value.year + "年 ";
+  if (value.month !== 0) return prefix + "第" + value.month + "月" + value.day + "日";
+  const extra = isLeap(value.year) ? 1 : 0;
+  const custom = civil.year_end_custom;
+  const name = extra && value.day === 1 ? custom.leap_day.ja : custom.days_ja[value.day - 1 - extra];
+  return prefix + custom.ja_working_name + "・" + name;
+}
+
+function formatTime(value) {
+  const whole = Math.floor(value);
+  return Math.floor(whole / minutesPerHour) + ":" + String(whole % minutesPerHour).padStart(2, "0");
+}
+
+function svgElement(name, attributes, parent) {
+  const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  parent.append(element);
+  return element;
+}
+
+const pointsAttribute = points => points.map(point => point.join(",")).join(" ");
+
+function townPosition(id) {
+  const place = places[id];
+  return place.town_position_m || places[place.parent_place_id]?.town_position_m;
+}
+
+function townPositionAt(step, time) {
+  const street = step.path.filter(part => edges[part.edge_id].kind === "town_walk");
+  if (!street.length) return townPosition(step.from);
+  let elapsed = time - step.start_minute;
+  for (const part of street) {
+    const edge = edges[part.edge_id];
+    if (elapsed > edge.duration_minutes) {
+      elapsed -= edge.duration_minutes;
+      continue;
+    }
+    const points = part.from === edge.from ? edge.points_m : [...edge.points_m].reverse();
+    let distance = edge.distance_m * elapsed / edge.duration_minutes;
+    for (let i = 1; i < points.length; i++) {
+      const [x, y] = points[i - 1];
+      const [nx, ny] = points[i];
+      const length = Math.hypot(nx - x, ny - y);
+      if (distance <= length) return [x + (nx - x) * distance / length, y + (ny - y) * distance / length];
+      distance -= length;
+    }
+    return points.at(-1);
+  }
+  return townPosition(step.to);
+}
+
+function timedMoves(events, moves) {
+  return moves.map(move => {
+    const from = events.find(event => event.id === move.from_event_id);
+    const to = events.find(event => event.id === move.to_event_id);
+    return {
+      from: from.place_id, to: to.place_id, path: to.path_from_previous,
+      start_minute: from.minute_of_day, end_minute: to.minute_of_day,
+      activity: move.activity || (move.kind === "town_walk" ? "通学路を歩いて学校へ向かう。" : "昇降口で上履きに替え、2年教室へ向かう。")
+    };
+  });
+}
+
+const morningMoves = timedMoves(events, routine.scheduled_morning_moves);
+let currentDay = dateInfo(date);
+const isHoliday = () => school.day_routines[currentDay.kind] !== school.day_routines.school_day;
+let restDay;
+let restMoves = [];
+const notebook = forestDay.field_notebook;
+const reviewMinute = forestDay.events.find(event => event.id === notebook.review_event_id).minute_of_day;
+let displayedNotes;
+
+function movementState(step, time, activity) {
+  return {
+    place: places[step.from].name + " → " + places[step.to].name,
+    activity, position: townPositionAt(step, time), label: "移動中"
+  };
+}
+
+function eventState(events, time) {
+  const event = events.findLast(item => item.minute_of_day <= time);
+  return {place: places[event.place_id].name, activity: event.activity, position: townPosition(event.place_id)};
+}
+
+function stateAt(time, branch) {
+  if (time < start || time > end) {
+    const bedtime = (isHoliday() ? restDay.events : options[branch].home_events).at(-1);
+    return {place: places[bedtime.place_id].name, activity: "自室で眠っている。", position: townPosition(bedtime.place_id)};
+  }
+  for (const move of isHoliday() ? restMoves : morningMoves) {
+    if (time >= move.start_minute && time < move.end_minute) return movementState(move, time, move.activity);
+  }
+  if (isHoliday()) return eventState(restDay.events, time);
+
+  const option = options[branch];
+  for (const [index, step] of option.steps.entries()) {
+    if (time < step.start_minute || time >= step.end_minute) continue;
+    if (step.kind === "stay") {
+      return {place: places[step.place_id].name, activity: branch === "library" ? "図書館に立ち寄る。" : "広場で過ごす。", position: townPosition(step.place_id)};
+    }
+    const activity = index === 0 ? "授業を終え、昇降口で靴を替えて西門へ向かう。" :
+      step.to === "milna-home" ? "通りを歩いて家へ帰る。" : places[step.to].name + "へ歩いて向かう。";
+    return movementState(step, time, activity);
+  }
+
+  return eventState(time >= option.home_arrival_minute ? option.home_events : events, time);
+}
+
+function drawBaseMap() {
+  $("map").setAttribute("viewBox", "0 0 " + data.town_map.width_m + " " + data.town_map.height_m);
+  for (const edge of Object.values(edges)) {
+    if (edge.kind === "town_walk") svgElement("polyline", {points: pointsAttribute(edge.points_m), class: "road"}, $("map-roads"));
+  }
+  for (const id of ["milna-home", "school", "plaza", "library", "forest-entry", "forest-grove", "forest-stream", "forest-fallen-tree", "passenger-station"]) {
+    const [x, y] = townPosition(id);
+    svgElement("circle", {cx: x, cy: y, r: 13, fill: "#527052", stroke: "#fff4de", "stroke-width": 5}, $("map-places"));
+    const offset = id === "plaza" ? [-24, 74] : id === "library" ? [30, 54] : [0, -32];
+    const label = svgElement("text", {x: x + offset[0], y: y + offset[1], class: "map-label", "text-anchor": "middle"}, $("map-places"));
+    label.textContent = id === "school" ? "初等学校" : places[id].name;
+  }
+}
+
+function drawOption() {
+  $("map-route").replaceChildren();
+  const steps = isHoliday() ? restMoves : options[choice].steps;
+  const used = new Set(steps.flatMap(step => (step.path || []).map(part => part.edge_id)));
+  for (const key of used) {
+    const edge = edges[key];
+    if (edge.kind === "town_walk") svgElement("polyline", {points: pointsAttribute(edge.points_m), class: "route"}, $("map-route"));
+  }
+  $("arrival").textContent = "帰宅予定 " + formatTime(options[choice].home_arrival_minute);
+}
+
+function renderNotebook(time, entries) {
+  const forestToday = isHoliday() && Boolean(restDay.field_notebook);
+  $("field-notebook").hidden = !forestToday && !entries.length;
+  $("notebook-link").hidden = !entries.length;
+  const reviewed = forestToday && time >= reviewMinute;
+  const key = entries.map(entry => entry.index + ":" + entry.id).join(",");
+  $("notebook-status").textContent = reviewed
+    ? formatTime(reviewMinute) + "に自室で今日の記録を読み返す。"
+    : entries.length ? "これまでの記録 " + entries.length + "件" : "森で観察すると、ここに記録が増えます。";
+  if (displayedNotes === key) return;
+  displayedNotes = key;
+  $("notebook-entries").replaceChildren();
+  for (const entry of entries) {
+    const card = document.createElement("article");
+    const jumpButton = document.createElement("button");
+    jumpButton.type = "button";
+    jumpButton.textContent = formatDate(entry.date) + " " + formatTime(entry.minute_of_day) + " " + places[entry.place_id].name;
+    jumpButton.addEventListener("click", () => {
+      setDate(entry.date);
+      jump(entry.minute_of_day);
+    });
+    const title = document.createElement("h3");
+    title.textContent = entry.title;
+    const text = document.createElement("p");
+    text.textContent = entry.text;
+    const detail = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = notebook.share_with + "に話すなら";
+    const topic = document.createElement("p");
+    topic.textContent = entry.tell_rin;
+    detail.append(summary, topic);
+    card.append(jumpButton, title, text, detail);
+    $("notebook-entries").append(card);
+  }
+}
+
+function render() {
+  const time = Math.floor(minute);
+  const index = civilIndex(date);
+  const row = dayHistory.get(index);
+  row.through = Math.max(row.through, time);
+  const key = index + ":" + time;
+  if (key !== historyKey) {
+    historyKey = key;
+    historyResult = projectHistory(dayHistory, index, time, data.continuity, scheduleFor);
+  }
+  const state = stateAt(minute, choice);
+  const work = historyResult.activeWork;
+  if (work) {
+    state.activity = work.finished ? work.name + "は完成。工作室の道具を片づける。"
+      : work.name + (work.resumed ? "の続き。 " : "を作り始める。 ") + work.stage;
+  }
+  if (historyResult.activeFollowUp) state.activity = historyResult.activeFollowUp.activity;
+  $("craft-items").hidden = historyResult.items.size === 0;
+  $("craft-items").textContent = [...historyResult.items.values()].map(item =>
+    item.name + "は" + places[item.place_id].name + "の" + item.location_name + "に置いてある。"
+  ).join(" ");
+  $("craft-history").hidden = historyResult.projects.size === 0;
+  $("craft-progress").textContent = [...historyResult.projects.values()].map(project => {
+    const definition = data.continuity.projects[project.id];
+    return definition.name + " " + project.completed + "／" + definition.stages.length + "工程";
+  }).join("　");
+  seek.value = time;
+  seek.setAttribute("aria-valuetext", formatTime(time));
+  $("clock").textContent = formatTime(time);
+  $("location-label").textContent = state.label || "居場所";
+  $("place").textContent = state.place;
+  $("activity").textContent = state.activity;
+  const marker = $("map-marker");
+  marker.setAttribute("visibility", state.position ? "visible" : "hidden");
+  if (state.position) marker.setAttribute("transform", "translate(" + state.position.join(" ") + ")");
+  renderNotebook(time, historyResult.notes);
+}
+
+function pause() {
+  if (timer !== null) cancelAnimationFrame(timer);
+  timer = null;
+  lastTick = null;
+  $("play").textContent = "再生";
+  saveDayHistory(dayHistory);
+}
+
+function jump(value) {
+  pause();
+  minute = Math.min(minutesPerDay - 1, Math.max(0, value));
+  render();
+  saveDayHistory(dayHistory);
+}
+
+function tick(now) {
+  if (lastTick !== null) minute = Math.min(end, minute + (now - lastTick) * Number($("speed").value) / 1000);
+  lastTick = now;
+  render();
+  if (minute < end) timer = requestAnimationFrame(tick);
+  else pause();
+}
+
+for (const [key, option] of Object.entries(options)) {
+  const label = document.createElement("label");
+  label.className = "choice";
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = "afternoon";
+  input.value = key;
+  input.checked = key === choice;
+  input.addEventListener("change", () => {
+    choice = key;
+    dayHistory.get(civilIndex(date)).route = key;
+    historyKey = undefined;
+    saveDayHistory(dayHistory);
+    drawOption();
+    render();
+  });
+  const caption = document.createElement("span");
+  caption.textContent = option.name;
+  label.append(input, caption);
+  $("options").append(label);
+}
+function scheduleFor(row) {
+  const day = dateInfo(row.date);
+  const wet = row.weather === "rain";
+  const weekday = day.weekday.id;
+  if (day.kind === "school_day") {
+    const expected = selection.school_routes_by_weekday[weekday];
+    const substitute = wet && selection.school_route_on_rain[expected];
+    const route = row.route || substitute || expected;
+    return {routineId: school.day_routines.school_day, events: options[route].home_events, route, replaced: Boolean(substitute)};
+  }
+  const expected = selection.rest_routines_by_weekday[weekday] || school.day_routines[day.kind];
+  const substitute = wet && selection.rest_routine_on_rain[expected];
+  const routineId = substitute || expected;
+  const rest = data.routines[routineId];
+  return {routineId, events: rest.events, notebook: rest.field_notebook, replaced: Boolean(substitute)};
+}
+
+function selectDay({targetTime} = {}) {
+  historyKey = undefined;
+  const plan = scheduleFor(dayHistory.get(civilIndex(date)));
+  const {replaced} = plan;
+  if (isHoliday()) {
+    restDay = data.routines[plan.routineId];
+    restMoves = timedMoves(restDay.events, restDay.scheduled_moves);
+  } else {
+    choice = plan.route;
+    for (const input of $("options").querySelectorAll("input")) input.checked = input.value === choice;
+  }
+  const selectedEvents = isHoliday() ? restDay.events : events;
+  const evening = isHoliday() ? restDay.events : options[choice].home_events;
+  const at = id => selectedEvents.find(event => event.id === id).minute_of_day;
+  start = selectedEvents[0].minute_of_day;
+  end = evening.at(-1).minute_of_day;
+  seek.min = 0;
+  seek.max = minutesPerDay - 1;
+  $("start").textContent = formatTime(0);
+  $("end").textContent = formatTime(minutesPerDay - 1);
+  $("local-date").textContent = formatDate(date);
+  const category = currentDay.vacation?.name || (isHoliday() ? "週末" : "学校のある日");
+  $("day-kind").textContent = currentDay.weekday.name_ja + " · " + category;
+  $("afternoon-choices").hidden = isHoliday();
+  let shortcuts;
+  if (!isHoliday()) {
+    const reason = replaced ? "雨で広場に寄る予定を変更。" : "";
+    $("day-note").textContent = reason + "曜日と天気で選んだ帰り方は「" + options[choice].name + "」。ボタンで別の帰り方も試せます。";
+    shortcuts = [["登校", at("leave-home")], ["昼食", at("lunch")], ["放課後", options[choice].steps[0].start_minute]];
+  } else if (restDay.field_notebook) {
+    $("day-note").textContent = "家族と森へ出かける日です。";
+    shortcuts = [["園芸", at("garden")], ["工作", at("craft")], ["森へ出発", at("leave-home")], ["森林入口", at("forest-exploration")], ["ノートを見返す", at(notebook.review_event_id)]];
+  } else {
+    $("day-note").textContent = replaced ? "雨なので、森への散策を家で過ごす日課に切り替えました。" : "家で過ごす日です。";
+    shortcuts = [["工作", at("craft")], ["ノルと遊ぶ", at("play-together")], ["読書", at("read-afternoon")]];
+  }
+  $("shortcuts").replaceChildren();
+  for (const [label, time] of [["起床", start], ...shortcuts,
+    ["夕食", evening.find(event => event.id === "dinner").minute_of_day], ["就寝", end]]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label + " " + formatTime(time);
+    button.addEventListener("click", () => jump(time));
+    $("shortcuts").append(button);
+  }
+  drawOption();
+  jump(targetTime ?? start);
+}
+
+function updateDayLimit() {
+  $("local-day").max = daysInMonth(Number($("local-year").value), Number($("local-month").value));
+}
+
+function historyRow(value) {
+  const index = civilIndex(value);
+  if (!dayHistory.has(index)) dayHistory.set(index, {date: value, weather: selection.default_weather, through: 0});
+  return dayHistory.get(index);
+}
+
+function setDate(value, targetTime) {
+  date = value;
+  currentDay = dateInfo(date);
+  $("reopen-summary").hidden = true;
+  $("weather").value = historyRow(date).weather;
+  $("local-year").value = date.year;
+  $("local-month").value = date.month;
+  updateDayLimit();
+  $("local-day").value = date.day;
+  $("previous-day").disabled = civilIndex(date) === 0;
+  $("next-day").disabled = date.year === 9999 && date.month === 0 && date.day === daysInMonth(date.year, 0);
+  selectDay({targetTime});
+}
+
+for (let month = 1; month <= civil.regular_month_count; month++) {
+  $("local-month").add(new Option("第" + month + "月", month));
+}
+$("local-month").add(new Option(civil.year_end_custom.ja_working_name, 0));
+for (const [value, label] of Object.entries(selection.weather_options)) {
+  $("weather").add(new Option(label, value));
+}
+$("weather").addEventListener("change", () => {
+  const row = dayHistory.get(civilIndex(date));
+  row.weather = $("weather").value;
+  delete row.route;
+  selectDay({targetTime: minute});
+});
+$("previous-day").addEventListener("click", () => stepDate(-1));
+$("next-day").addEventListener("click", () => stepDate(1));
+$("local-year").addEventListener("input", updateDayLimit);
+$("local-month").addEventListener("change", updateDayLimit);
+$("select-date").addEventListener("submit", event => {
+  event.preventDefault();
+  setDate({year: Number($("local-year").value), month: Number($("local-month").value), day: Number($("local-day").value)});
+});
+seek.addEventListener("input", () => jump(Number(seek.value)));
+$("back").addEventListener("click", () => jump(Math.floor(minute) - 5));
+$("forward").addEventListener("click", () => jump(Math.floor(minute) + 5));
+$("play").addEventListener("click", () => {
+  if (timer !== null) {
+    pause();
+    return;
+  }
+  if (minute >= end) minute = start;
+  $("play").textContent = "一時停止";
+  timer = requestAnimationFrame(tick);
+});
+$("closed-limit").textContent = closedLimitDays;
+$("closed-hours").max = closedLimitDays * calendar.civil_time.hours_per_day;
+$("closed-minutes").max = minutesPerHour - 1;
+$("close-lid").addEventListener("click", () => {
+  pause();
+  closedAt = {date, minute: Math.floor(minute)};
+  $("closed-at").textContent = formatDate(date) + " " + formatTime(minute) + "に閉じました。";
+  $("closed-hours").value = 1;
+  $("closed-minutes").value = 0;
+  $("closed-error").hidden = true;
+  $("open-view").hidden = true;
+  $("closed-view").hidden = false;
+  $("closed-hours").focus();
+});
+$("reopen-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const hours = Number($("closed-hours").value);
+  const minutes = Number($("closed-minutes").value);
+  const elapsed = hours * minutesPerHour + minutes;
+  if (elapsed > closedLimitDays * minutesPerDay) {
+    $("closed-error").textContent = "閉じていた時間を" + closedLimitDays + "日以内にしてください。";
+    $("closed-error").hidden = false;
+    return;
+  }
+  let until = closedAt.minute + elapsed;
+  let arrival = closedAt.date;
+  const completedDates = [];
+  while (until >= minutesPerDay) {
+    completedDates.push(arrival);
+    arrival = adjacentDate(arrival, 1);
+    until -= minutesPerDay;
+  }
+  if (arrival.year > 9999) {
+    $("closed-error").textContent = "試作で進められる日付の範囲を超えています。";
+    $("closed-error").hidden = false;
+    return;
+  }
+  for (const past of completedDates) historyRow(past).through = minutesPerDay - 1;
+  setDate(arrival, until);
+  $("reopen-summary").textContent = hours + "時間" + minutes + "分ぶりに開きました。";
+  $("reopen-summary").hidden = false;
+  $("closed-view").hidden = true;
+  $("open-view").hidden = false;
+  $("close-lid").focus({preventScroll: true});
+});
+window.addEventListener("pagehide", () => saveDayHistory(dayHistory));
+drawBaseMap();
+setDate(school.start_date);
+</script>
+</body>
+</html>

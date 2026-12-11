@@ -1,0 +1,63 @@
+{
+  "schema_version": "0.1",
+  "status": "design_proposal",
+  "map": {"width_m": 2000, "height_m": 1540, "reference_walking_speed_m_per_min": 75},
+  "regional_node": "norasera",
+  "places": {
+    "milna-home": {"name": "ミルナの家", "at": [410, 555], "kind": "home", "label": [410, 519]},
+    "school": {"name": "ノラセラ初等学校", "at": [770, 795], "kind": "civic", "label": [700, 751]},
+    "plaza": {"name": "中央広場", "at": [950, 915], "kind": "civic", "label": [921, 961]},
+    "library": {"name": "図書館", "at": [1130, 960], "kind": "civic", "label": [1130, 914]},
+    "market-bridge": {"name": "市場橋", "at": [1270, 925], "kind": "civic", "label": [1286, 985], "span": [[1235, 925], [1305, 925]]},
+    "market": {"name": "市場", "at": [1460, 915], "kind": "civic", "label": [1460, 870]},
+    "forest-entry": {"name": "森林入口", "at": [1050, 310], "kind": "nature", "label": [1070, 268]},
+    "forest-grove": {"name": "混交林の広場", "at": [820, 165], "kind": "nature", "label": [820, 128], "observation": "広葉樹の葉と針葉樹の葉を見比べ、落ちている球果の形を描く。"},
+    "forest-stream": {"name": "沢の観察台", "at": [1455, 115], "kind": "nature", "label": [1420, 70], "observation": "沢を流れる水と、流れに乗った落ち葉の向きを見る。"},
+    "forest-fallen-tree": {"name": "苔むした倒木", "at": [1215, 250], "kind": "nature", "label": [1220, 203], "observation": "倒木についた苔と、苔のない木肌の色や模様を見比べる。"},
+    "grandmother-meeting": {"name": "エルナの家", "at": [215, 735], "kind": "home", "label": [218, 787]},
+    "passenger-station": {"name": "ノラセラ駅", "at": [1010, 1255], "kind": "transit", "label": [973, 1199]},
+    "freight-station": {"name": "ノラセラ貨物駅", "at": [1330, 1320], "kind": "transit", "label": [1330, 1259]},
+    "logistics-yard": {"name": "物流・宅配集配所", "at": [1480, 1410], "kind": "transit", "label": [1480, 1483]},
+    "market-warehouse": {"name": "市場倉庫", "at": [1600, 955], "kind": "transit", "label": [1611, 1008]},
+    "delivery-area": {"name": "住宅街への配送口", "at": [1810, 1050], "kind": "home", "label": [1790, 1106]},
+    "botanical-institute": {"name": "植物研究所", "at": [1570, 650], "kind": "civic", "label": [1570, 601]},
+    "nature-park": {"name": "自然公園", "at": [805, 495], "kind": "nature", "label": [805, 451]},
+    "stargazing-hill": {"name": "星見の丘", "at": [1510, 397], "kind": "nature", "label": [1510, 354]},
+    "workshops": {"name": "技術工房・車両整備", "at": [680, 1390], "kind": "transit", "label": [680, 1450]}
+  },
+  "walking_edges": {
+    "home-school": {"from": "milna-home", "to": "school", "via": [[590, 555], [590, 680], [710, 680], [710, 795]], "minutes": 8},
+    "school-plaza": {"from": "school", "to": "plaza", "via": [[770, 875], [950, 875]], "minutes": 4},
+    "plaza-library": {"from": "plaza", "to": "library", "via": [[1030, 915], [1030, 960]], "minutes": 3},
+    "library-market": {"from": "library", "to": "market", "via": [[1130, 925], [1270, 925], [1460, 925]], "minutes": 5},
+    "home-forest": {"from": "milna-home", "to": "forest-entry", "via": [[410, 440], [290, 440], [290, 310]], "minutes": 15},
+    "forest-entry-grove": {"from": "forest-entry", "to": "forest-grove", "via": [[1050, 230], [950, 230], [950, 165]], "minutes": 5},
+    "forest-grove-stream": {"from": "forest-grove", "to": "forest-stream", "via": [[820, 110], [1020, 110], [1020, 82.5], [1455, 82.5]], "minutes": 10},
+    "forest-stream-fallen-tree": {"from": "forest-stream", "to": "forest-fallen-tree", "via": [[1340, 115], [1340, 185], [1215, 185]], "minutes": 5},
+    "forest-fallen-tree-entry": {"from": "forest-fallen-tree", "to": "forest-entry", "via": [[1215, 267], [1110, 267], [1110, 292], [1050, 292]], "minutes": 3},
+    "home-grandmother": {"from": "milna-home", "to": "grandmother-meeting", "via": [[215, 555]], "minutes": 5}
+  },
+  "walking_routes": [
+    {"id": "school", "edges": ["home-school"]},
+    {"id": "plaza", "edges": ["home-school", "school-plaza"]},
+    {"id": "plaza-from-school", "edges": ["school-plaza"]},
+    {"id": "library-from-home", "edges": ["home-school", "school-plaza", "plaza-library"]},
+    {"id": "library-from-school", "edges": ["school-plaza", "plaza-library"]},
+    {"id": "market-from-library", "edges": ["library-market"]},
+    {"id": "market-from-home", "edges": ["home-school", "school-plaza", "plaza-library", "library-market"]},
+    {"id": "forest", "edges": ["home-forest"]},
+    {"id": "forest-loop", "label": "タルナ大森林の周回", "edges": ["forest-entry-grove", "forest-grove-stream", "forest-stream-fallen-tree", "forest-fallen-tree-entry"]},
+    {"id": "grandmother", "edges": ["home-grandmother"]}
+  ],
+  "regional_links": {
+    "rail": {"route": "R2", "points": [[0, 1140], [235, 1160], [515, 1278], [1010, 1278], [1275, 1278], [1755, 1420], [2000, 1495]], "freight_siding": [[1240, 1320], [1330, 1320], [1415, 1320], [1470, 1336], [1755, 1420]]},
+    "road": {"route": "D2", "points": [[2000, 1375], [1770, 1375], [1670, 1280], [1670, 1130], [1460, 1130], [1220, 1130], [1010, 1130], [1010, 1255]]}
+  },
+  "fia_arrival": {
+    "journey": "fia-move",
+    "passenger_stop": "passenger-station",
+    "freight_stop": "freight-station",
+    "truck_destination": "delivery-area",
+    "truck_via": [[1395, 1360], [1565, 1360], [1670, 1280], [1670, 1130], [1810, 1130]]
+  }
+}

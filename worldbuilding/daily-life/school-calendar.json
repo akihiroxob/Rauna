@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "start_date": {
+    "year": 2460, "month": 4, "day": 1,
+    "weekday_id": "Dinahoro", "status": "provisional_simulation_anchor"
+  },
+  "school_year_start": {"month": 4, "day": 1},
+  "breaks": [
+    {"id":"summer","name":"夏休み","from":{"month":7,"day":11},"through":{"month":8,"day":10}},
+    {"id":"winter","name":"冬休み","from":{"month":12,"day":21},"through":{"month":1,"day":10}},
+    {"id":"spring","name":"春休み","from":{"month":3,"day":21},"through":{"month":3,"day":30}}
+  ],
+  "day_routines": {
+    "school_day":"milna_school_day",
+    "weekend":"milna_home_rest_day",
+    "school_break":"milna_home_rest_day"
+  },
+  "routine_selection": {
+    "default_weather":"dry",
+    "weather_options":{"dry":"雨なし","rain":"雨"},
+    "school_routes_by_weekday":{
+      "Dinahoro":"direct",
+      "Dinamaku":"plaza",
+      "Dinamira":"library",
+      "Dinasera":"direct",
+      "Dinatowa":"plaza"
+    },
+    "school_route_on_rain":{"plaza":"direct"},
+    "rest_routines_by_weekday":{
+      "Dinalowa":"milna_home_rest_day",
+      "Dinalopi":"milna_rest_day"
+    },
+    "rest_routine_on_rain":{"milna_rest_day":"milna_home_rest_day"}
+  }
+}
