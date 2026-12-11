@@ -160,12 +160,7 @@ impl Face {
                 (184, 341),
                 JAPAN_DATE,
                 "0123456789·",
-                &format!(
-                    "{:04} · {:02} · {:02}",
-                    date.year(),
-                    date.month(),
-                    date.day()
-                ),
+                &format!("{:04}·{:02}·{:02}", date.year(), date.month(), date.day()),
                 DATE_INK,
             );
             label::<64, 24>(frame, (184, 367), JAPAN_WEEKDAYS, weekday, WEEKDAY_INK);
@@ -238,11 +233,15 @@ fn text<const W: usize, const H: usize>(
     text: &str,
     color: u16,
 ) {
-    let start = x - text.chars().count() * W / 2;
-    for (index, character) in text.chars().enumerate() {
+    // The middle dot is narrower than a digit in both date atlases.
+    let advance = |character| if character == '·' { W / 2 } else { W };
+    let mut left = x - text.chars().map(advance).sum::<usize>() / 2;
+    for character in text.chars() {
+        let width = advance(character);
         if let Some(glyph) = glyphs.chars().position(|item| item == character) {
-            label::<W, H>(frame, (start + index * W + W / 2, y), atlas, glyph, color);
+            label::<W, H>(frame, (left + width / 2, y), atlas, glyph, color);
         }
+        left += width;
     }
 }
 
