@@ -176,8 +176,10 @@ try writeSliderLevels("volume", minimum: 0)
 
 let back = ##"<path d="M44 216 L23 233 L44 250" fill="none" stroke="#d1be94" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>"##
 
-for enabled in [false, true] {
-    let status = enabled ? "未接続" : "オフ"
+for (name, status, enabled) in [
+    ("wifi_off", "オフ", false), ("wifi_on", "未接続", true),
+    ("wifi_connected", "接続中", true), ("wifi_reconnecting", "接続中…", true)
+] {
     let indicator = enabled ? 337 : 296
     let slash = enabled ? "" : " M-31 -29 L31 30"
     let searchFill = enabled ? "#c8b58a" : "#3b5547"
@@ -187,15 +189,15 @@ for enabled in [false, true] {
     <g transform="translate(233 154)" fill="none" stroke="#d1be94" stroke-width="3" stroke-linecap="round">
       <path d="M-37 -9 Q0 -38 37 -9 M-25 4 Q0 -16 25 4 M-13 16 Q0 6 13 16 M0 29 h.1\(slash)"/>
     </g>
-    <text x="233" y="235" text-anchor="middle" font-size="23">\(status)</text>
+    <text x="233" y="217" text-anchor="middle" font-size="23">\(status)</text>
     <rect x="90" y="274" width="286" height="54" rx="13" fill="#3b5547"/>
     <text x="111" y="308" font-size="21">Wi-Fi</text>
     <rect x="275" y="282" width="83" height="38" rx="19" fill="#53685b"/>
     <circle cx="\(indicator)" cy="301" r="15" fill="#dfcca0"/>
     <rect x="98" y="347" width="270" height="54" rx="13" fill="\(searchFill)"/>
-    <text x="233" y="381" text-anchor="middle" font-size="19" fill="\(searchInk)">接続先を探す</text>
+    <text x="233" y="381" text-anchor="middle" font-size="19" fill="\(searchInk)">\(name == "wifi_connected" ? "接続先を変更" : "接続先を探す")</text>
     """
-    try writePreview(enabled ? "wifi_on" : "wifi_off", svg: rootScreen(title: "Wi-Fi", content: content))
+    try writePreview(name, svg: rootScreen(title: "Wi-Fi", content: content))
 }
 
 for (name, label) in [("networks", ""), ("networks_searching", "検索中…"),
@@ -240,3 +242,48 @@ for index in 0..<95 {
     }
 }
 try masks.write(to: output.appendingPathComponent("ssid-glyphs.bin"), options: .atomic)
+
+let keyBoxes = (0..<9).map { index in
+    let x = 96 + index % 3 * 94
+    let y = 203 + index / 3 * 54
+    return #"<rect x="\#(x)" y="\#(y)" width="86" height="50" rx="9" fill="rgb(59,85,71)"/>"#
+}.joined()
+let modeTabs = zip(0..<4, ["abc", "ABC", "123", "記号"]).map { index, title in
+    let x = 100 + index * 67
+    return """
+    <rect x="\(x)" y="163" width="65" height="34" rx="7" fill="#324b3f"/>
+    <text x="\(x + 32)" y="186" text-anchor="middle" font-size="16">\(title)</text>
+    """
+}.joined()
+
+for ready in [false, true] {
+    let content = """
+    \(back)
+    <rect x="88" y="120" width="290" height="40" rx="9" fill="#3b5547"/>
+    <g fill="none" stroke="#eddfb9" stroke-width="1.8">
+      <path d="M338 140 Q350 125 362 140 Q350 155 338 140Z"/>
+      <circle cx="350" cy="140" r="3"/>
+    </g>
+    \(modeTabs)
+    \(keyBoxes)
+    <rect x="386" y="207" width="50" height="53" rx="12" fill="#3b5547"/>
+    <path d="M397 233 l8 -7 h17 v14 h-17z m11 -4 l7 8 m0 -8 l-7 8"
+          fill="none" stroke="#eddfb9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="125" y="372" width="216" height="46" rx="12" fill="\(ready ? "#c8b58a" : "#3b5547")"/>
+    <text x="233" y="402" text-anchor="middle" font-size="18" fill="\(ready ? "#192e25" : "#a5c4b0")">接続する</text>
+    """
+    try writePreview(ready ? "wifi_password_ready" : "wifi_password", svg: rootScreen(title: "パスワード", content: content))
+}
+
+for failed in [false, true] {
+    let action = failed ? """
+    <rect x="125" y="372" width="216" height="46" rx="12" fill="#c8b58a"/>
+    <text x="233" y="402" text-anchor="middle" font-size="18" fill="#192e25">もう一度試す</text>
+    """ : ""
+    let content = """
+    \(back)
+    <text x="233" y="220" text-anchor="middle" font-size="23">\(failed ? "接続できません" : "接続中…")</text>
+    \(action)
+    """
+    try writePreview(failed ? "wifi_connect_failed" : "wifi_connecting", svg: rootScreen(title: "Wi-Fi", content: content))
+}

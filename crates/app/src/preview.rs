@@ -2,7 +2,7 @@ use miniz_oxide::inflate::decompress_to_vec_zlib_with_limit;
 
 use crate::levels::{Level, Levels, STEP};
 use crate::ui::{DISPLAY_SIZE, Screen, Setting};
-use crate::wifi::{Scan, Wifi};
+use crate::wifi::{Scan, Security, Setup, WifiView};
 
 const ROW_BYTES: usize = DISPLAY_SIZE as usize * 2;
 const FRAME_BYTES: usize = ROW_BYTES * DISPLAY_SIZE as usize;
@@ -11,19 +11,25 @@ const SLIDER_ROW_BYTES: usize = 314 * 2;
 pub const SLIDER_ROWS: std::ops::Range<usize> = 120..312;
 
 /// Decodes a screen into full-screen little-endian RGB565 pixels.
-pub fn decode(screen: Screen, levels: Levels, wifi: &Wifi) -> Result<Vec<u8>, &'static str> {
+pub fn decode(screen: Screen, levels: Levels, wifi: &WifiView) -> Result<Vec<u8>, &'static str> {
     let source = match screen {
         Screen::Main => return Err("The main screen requires the 3D renderer"),
         Screen::Clock => include_bytes!("../../../assets/ui/clock.rgb565.zlib").as_slice(),
         Screen::Settings => include_bytes!("../../../assets/ui/settings.rgb565.zlib").as_slice(),
         Screen::Messages => include_bytes!("../../../assets/ui/messages.rgb565.zlib").as_slice(),
-        Screen::Setting(Setting::Wifi) if wifi.enabled() => {
+        Screen::Setting(Setting::Wifi) if wifi.connected.is_some() => {
+            include_bytes!("../../../assets/ui/wifi_connected.rgb565.zlib").as_slice()
+        }
+        Screen::Setting(Setting::Wifi) if wifi.connecting => {
+            include_bytes!("../../../assets/ui/wifi_reconnecting.rgb565.zlib").as_slice()
+        }
+        Screen::Setting(Setting::Wifi) if wifi.enabled => {
             include_bytes!("../../../assets/ui/wifi_on.rgb565.zlib").as_slice()
         }
         Screen::Setting(Setting::Wifi) => {
             include_bytes!("../../../assets/ui/wifi_off.rgb565.zlib").as_slice()
         }
-        Screen::WifiNetworks => match wifi.scan() {
+        Screen::WifiNetworks => match &wifi.scan {
             Scan::Searching(_) => {
                 include_bytes!("../../../assets/ui/networks_searching.rgb565.zlib").as_slice()
             }
@@ -34,6 +40,20 @@ pub fn decode(screen: Screen, levels: Levels, wifi: &Wifi) -> Result<Vec<u8>, &'
                 include_bytes!("../../../assets/ui/networks.rgb565.zlib").as_slice()
             }
             _ => include_bytes!("../../../assets/ui/networks_empty.rgb565.zlib").as_slice(),
+        },
+        Screen::WifiSetup => match wifi.setup {
+            Setup::Connecting => {
+                include_bytes!("../../../assets/ui/wifi_connecting.rgb565.zlib").as_slice()
+            }
+            Setup::Failed => {
+                include_bytes!("../../../assets/ui/wifi_connect_failed.rgb565.zlib").as_slice()
+            }
+            Setup::Password if wifi.can_connect => {
+                include_bytes!("../../../assets/ui/wifi_password_ready.rgb565.zlib").as_slice()
+            }
+            Setup::Password => {
+                include_bytes!("../../../assets/ui/wifi_password.rgb565.zlib").as_slice()
+            }
         },
         Screen::Setting(Setting::Brightness) => {
             include_bytes!("../../../assets/ui/brightness.rgb565.zlib").as_slice()
@@ -54,24 +74,67 @@ pub fn decode(screen: Screen, levels: Levels, wifi: &Wifi) -> Result<Vec<u8>, &'
     if let Some(level) = screen.level() {
         update_level(&mut rgb565, level, levels)?;
     }
-    if screen == Screen::WifiNetworks {
-        let (page, total, names) = wifi.page();
-        for (index, name) in names.iter().enumerate() {
-            let mut display: String = name.chars().take(22).collect();
-            if name.chars().count() > 22 {
-                display.truncate(
-                    display
-                        .char_indices()
-                        .nth(19)
-                        .map_or(display.len(), |(i, _)| i),
-                );
-                display.push_str("...");
+    match screen {
+        Screen::WifiNetworks => {
+            let (page, total, networks) = wifi.page();
+            for (index, network) in networks.iter().enumerate() {
+                let y = 128 + index * 48;
+                draw_network_text(&mut rgb565, 101, y, &truncate(&network.name, 20));
+                if wifi.connected.as_ref() == Some(network) {
+                    draw_network_text(&mut rgb565, 352, y, "+");
+                } else if wifi.saved.as_ref() == Some(network) {
+                    draw_network_text(&mut rgb565, 352, y, "*");
+                } else if network.security != Security::Open {
+                    draw_lock(&mut rgb565, 352, y + 4);
+                }
             }
-            draw_network_text(&mut rgb565, 101, 128 + index * 48, &display);
+            if total > 1 {
+                draw_network_text(&mut rgb565, 215, 319, &format!("{}/{total}", page + 1));
+            }
         }
-        if total > 1 {
-            draw_network_text(&mut rgb565, 215, 319, &format!("{}/{total}", page + 1));
+        Screen::WifiSetup => {
+            if let Some(network) = &wifi.selected {
+                centered(&mut rgb565, 96, &truncate(&network.name, 22));
+            }
+            if wifi.setup == Setup::Password {
+                let length = wifi.shown_password.len();
+                let text = &wifi.shown_password[length.saturating_sub(15)..];
+                draw_network_text(&mut rgb565, 101, 129, text);
+                if length > 0 {
+                    draw_network_text(&mut rgb565, 296, 129, &length.to_string());
+                }
+                let tab = 106 + wifi.mode.tab() * 67;
+                rectangle(&mut rgb565, tab, 192, 53, 2);
+                if !wifi.revealed {
+                    for i in 0..17 {
+                        rectangle(&mut rgb565, 341 + i, 131 + i, 2, 2);
+                    }
+                }
+                for (index, characters) in wifi.mode.keys().into_iter().enumerate() {
+                    let x = 96 + index % 3 * 94;
+                    let y = 203 + index / 3 * 54;
+                    if characters == " " {
+                        draw_network_text(&mut rgb565, x + 13, y + 14, "Space");
+                    } else {
+                        let offsets = [(37, 14), (12, 14), (37, -2), (62, 14), (37, 30)];
+                        for (character, (dx, dy)) in characters.chars().zip(offsets) {
+                            draw_network_text(
+                                &mut rgb565,
+                                x + dx,
+                                (y as i32 + dy) as usize,
+                                character.encode_utf8(&mut [0; 4]),
+                            );
+                        }
+                    }
+                }
+            }
         }
+        Screen::Setting(Setting::Wifi) => {
+            if let Some(network) = &wifi.connected {
+                centered(&mut rgb565, 229, &truncate(&network.name, 22));
+            }
+        }
+        _ => {}
     }
     Ok(rgb565)
 }
@@ -104,6 +167,42 @@ fn draw_network_text(frame: &mut [u8], start_x: usize, start_y: usize, text: &st
                 let b = blend(bg & 31, 23);
                 frame[at..at + 2].copy_from_slice(&((r << 11) | (g << 5) | b).to_le_bytes());
             }
+        }
+    }
+}
+
+fn truncate(text: &str, max: usize) -> String {
+    if text.chars().count() > max {
+        let mut short: String = text.chars().take(max - 3).collect();
+        short.push_str("...");
+        short
+    } else {
+        text.into()
+    }
+}
+
+fn centered(frame: &mut [u8], y: usize, text: &str) {
+    draw_network_text(
+        frame,
+        (DISPLAY_SIZE as usize - text.chars().count() * 12) / 2,
+        y,
+        text,
+    );
+}
+
+fn draw_lock(frame: &mut [u8], x: usize, y: usize) {
+    rectangle(frame, x + 2, y, 7, 2);
+    rectangle(frame, x + 2, y + 2, 2, 4);
+    rectangle(frame, x + 7, y + 2, 2, 4);
+    rectangle(frame, x, y + 6, 11, 8);
+}
+
+fn rectangle(frame: &mut [u8], x: usize, y: usize, w: usize, h: usize) {
+    let color = 0xeed7u16.to_le_bytes();
+    for row in y..y + h {
+        let start = row * ROW_BYTES + x * 2;
+        for pixel in frame[start..start + w * 2].as_chunks_mut::<2>().0 {
+            *pixel = color;
         }
     }
 }
@@ -145,29 +244,38 @@ pub fn update_level(frame: &mut [u8], level: Level, levels: Levels) -> Result<()
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::wifi::{Network, Wifi};
 
     #[test]
     fn wifi_results_render_names_and_track_the_current_page() {
         let mut wifi = Wifi::default();
         wifi.begin_scan();
         let request = wifi.request().unwrap();
-        let busy = decode(Screen::WifiNetworks, Levels::default(), &wifi).unwrap();
+        let busy = decode(Screen::WifiNetworks, Levels::default(), &wifi.view()).unwrap();
         assert!(
             wifi.complete(
                 request,
                 Ok(["ABC", "DEF", "GHI", "JKL", "MNO"]
-                    .map(str::to_owned)
+                    .map(|name| Network {
+                        name: name.into(),
+                        security: Security::Wpa2
+                    })
                     .to_vec())
             )
         );
-        let first = decode(Screen::WifiNetworks, Levels::default(), &wifi).unwrap();
+        let first = decode(Screen::WifiNetworks, Levels::default(), &wifi.view()).unwrap();
         assert_ne!(busy, first);
         wifi.scroll(true);
-        let second = decode(Screen::WifiNetworks, Levels::default(), &wifi).unwrap();
+        let second = decode(Screen::WifiNetworks, Levels::default(), &wifi.view()).unwrap();
         assert_ne!(first, second);
         assert_ne!(
             second,
-            decode(Screen::WifiNetworks, Levels::default(), &Wifi::default()).unwrap()
+            decode(
+                Screen::WifiNetworks,
+                Levels::default(),
+                &Wifi::default().view()
+            )
+            .unwrap()
         );
     }
 
@@ -180,7 +288,7 @@ mod tests {
             let mut frame = decode(
                 Screen::Setting(setting),
                 Levels::default(),
-                &Wifi::default(),
+                &Wifi::default().view(),
             )
             .unwrap();
             let mut previous = None;

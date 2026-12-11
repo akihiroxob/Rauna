@@ -47,9 +47,21 @@ fn main() {
     println!("Renderer initialized");
     println!("Model size: {} bytes", FOX.0.len());
 
-    let navigation = Arc::new(Mutex::new(Navigation::new(initial, wifi_initial)));
+    let mut initial_navigation = Navigation::new(initial, wifi_initial);
+    if let Some(store) = &settings_store {
+        match settings::load_network(store) {
+            Ok(saved) => initial_navigation.wifi_mut().restore(saved),
+            Err(error) => println!("Saved Wi-Fi connection could not be read: {error}"),
+        }
+    }
+    let settings_store = settings_store.map(|store| Arc::new(Mutex::new(store)));
+    let navigation = Arc::new(Mutex::new(initial_navigation));
     let peripherals = Peripherals::take().expect("Peripherals unavailable");
-    let wifi_available = match wifi::start(peripherals.modem, Arc::clone(&navigation)) {
+    let wifi_available = match wifi::start(
+        peripherals.modem,
+        Arc::clone(&navigation),
+        settings_store.clone(),
+    ) {
         Ok(()) => true,
         Err(error) => {
             println!("Wi-Fi setup failed: {error}");
@@ -80,28 +92,35 @@ fn main() {
 
         let (screen, levels, committed, wifi_enabled, wifi_view) = {
             let mut nav = navigation.lock().unwrap();
-            if !wifi_available && let Some(request) = nav.wifi().request() {
-                nav.wifi_mut().complete(request, Err(()));
+            if !wifi_available {
+                if let Some(request) = nav.wifi().request() {
+                    nav.wifi_mut().complete(request, Err(()));
+                }
+                if let Some(id) = nav.wifi().attempt().map(|attempt| attempt.id) {
+                    nav.finish_wifi_connection(id, false);
+                }
             }
             let screen = nav.screen();
             let wifi = nav.wifi();
             let redraw = screen != previous_screen
                 || (matches!(
                     screen,
-                    Screen::WifiNetworks | Screen::Setting(rauna_app::ui::Setting::Wifi)
+                    Screen::WifiNetworks
+                        | Screen::WifiSetup
+                        | Screen::Setting(rauna_app::ui::Setting::Wifi)
                 ) && wifi.revision() != wifi_revision);
             (
                 screen,
                 nav.levels(),
                 nav.committed_levels(),
                 wifi.enabled(),
-                redraw.then(|| wifi.clone()),
+                redraw.then(|| wifi.view()),
             )
         };
 
         if wifi_enabled != previous_wifi {
             if let Some(store) = &settings_store
-                && let Err(error) = settings::save_wifi(store, wifi_enabled)
+                && let Err(error) = settings::save_wifi(&store.lock().unwrap(), wifi_enabled)
             {
                 println!("Wi-Fi setting could not be saved: {error}");
             }
@@ -118,7 +137,7 @@ fn main() {
 
         if committed != previous_committed {
             if let Some(store) = &settings_store {
-                match settings::save(store, committed) {
+                match settings::save(&store.lock().unwrap(), committed) {
                     Ok(()) => println!(
                         "Settings saved: brightness={}% volume={}%",
                         committed.get(Level::Brightness),
@@ -142,10 +161,14 @@ fn main() {
 
             frames += 1;
         } else if let Some(wifi) = wifi_view {
-            wifi_revision = wifi.revision();
-            preview_frame =
-                preview::decode(screen, levels, &wifi).expect("Decoding preview failed");
-            display.draw_preview_rows(&preview_frame, 0..HEIGHT);
+            wifi_revision = wifi.revision;
+            let next = preview::decode(screen, levels, &wifi).expect("Decoding preview failed");
+            if screen == previous_screen {
+                display.draw_changed_rows(&preview_frame, &next);
+            } else {
+                display.draw_preview_rows(&next, 0..HEIGHT);
+            }
+            preview_frame = next;
         } else if let Some(level) = screen.level()
             && levels.get(level) != previous_levels.get(level)
         {

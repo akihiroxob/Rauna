@@ -35,6 +35,28 @@ impl Display {
         }
     }
 
+    pub fn draw_changed_rows(&mut self, previous: &[u8], next: &[u8]) {
+        // The panel's even-aligned windows allow updating rows in pairs.
+        const PAIR_BYTES: usize = WIDTH * 4;
+        let mut start = None;
+        for (pair, (old, new)) in previous
+            .as_chunks::<PAIR_BYTES>()
+            .0
+            .iter()
+            .zip(next.as_chunks::<PAIR_BYTES>().0)
+            .enumerate()
+        {
+            if old != new {
+                start.get_or_insert(pair * 2);
+            } else if let Some(first) = start.take() {
+                self.draw_preview_rows(next, first..pair * 2);
+            }
+        }
+        if let Some(first) = start {
+            self.draw_preview_rows(next, first..HEIGHT);
+        }
+    }
+
     pub fn draw_rows(&mut self, y: usize, rows: usize, pixels: &[u16]) {
         assert!(rows > 0 && rows <= TILE_ROWS);
         assert!(y <= HEIGHT - rows);

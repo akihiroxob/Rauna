@@ -39,20 +39,28 @@ pub fn start(
         .spawn(move || {
             let _reset = reset;
             let mut last = None;
+            let mut empty_sample = false;
             let mut wait_for_release = false;
             loop {
                 let event = match read_contact(&mut i2c) {
                     Ok(Some(point)) if !wait_for_release => {
-                        Some(if last.replace(point).is_some() {
-                            PointerEvent::Move(point)
-                        } else {
-                            PointerEvent::Down(point)
-                        })
+                        empty_sample = false;
+                        match last.replace(point) {
+                            Some(previous) if previous != point => Some(PointerEvent::Move(point)),
+                            Some(_) => None,
+                            None => Some(PointerEvent::Down(point)),
+                        }
                     }
                     Ok(Some(_)) => None,
                     Ok(None) => {
-                        wait_for_release = false;
-                        last.take().map(PointerEvent::Up)
+                        // Ignore a single empty report during an otherwise continuous touch.
+                        let confirmed = std::mem::replace(&mut empty_sample, true);
+                        if confirmed {
+                            wait_for_release = false;
+                            last.take().map(PointerEvent::Up)
+                        } else {
+                            None
+                        }
                     }
                     Err(_) => {
                         wait_for_release |= last.take().is_some();
@@ -62,7 +70,7 @@ pub fn start(
                 if let Some(event) = event {
                     navigation.lock().unwrap().handle(event);
                 }
-                thread::sleep(Duration::from_millis(10));
+                thread::sleep(Duration::from_millis(4));
             }
         })?;
     Ok(())

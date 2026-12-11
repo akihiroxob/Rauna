@@ -1,7 +1,7 @@
 use minifb::{MouseButton, MouseMode, Window};
 use rauna_app::levels::Levels;
 use rauna_app::ui::{Navigation, Point, PointerEvent, Screen};
-use rauna_app::wifi::Wifi;
+use rauna_app::wifi::WifiView;
 use rauna_renderer::{HEIGHT, WIDTH};
 
 use crate::rgb565_to_rgb888;
@@ -32,7 +32,7 @@ impl MouseInput {
 pub fn draw_preview(
     screen: Screen,
     levels: Levels,
-    wifi: &Wifi,
+    wifi: &WifiView,
     pixels: &mut [u32],
 ) -> Result<(), &'static str> {
     let rgb565 = rauna_app::preview::decode(screen, levels, wifi)?;
@@ -49,6 +49,7 @@ pub fn draw_preview(
 mod tests {
     use super::*;
     use rauna_app::ui::Setting;
+    use rauna_app::wifi::Wifi;
 
     #[test]
     fn all_previews_fill_the_circular_display() {
@@ -63,7 +64,13 @@ mod tests {
             Screen::Setting(Setting::DeviceInfo),
         ] {
             pixels.fill(u32::MAX);
-            draw_preview(screen, Levels::default(), &Wifi::default(), &mut pixels).unwrap();
+            draw_preview(
+                screen,
+                Levels::default(),
+                &Wifi::default().view(),
+                &mut pixels,
+            )
+            .unwrap();
             assert!(!pixels.contains(&u32::MAX));
             assert_ne!(pixels[HEIGHT / 2 * WIDTH + WIDTH / 2], 0);
             for (i, &pixel) in pixels.iter().enumerate() {

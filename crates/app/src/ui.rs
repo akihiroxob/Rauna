@@ -1,6 +1,7 @@
 use crate::levels::{Level, Levels, SLIDER_END, SLIDER_START};
 
-use crate::wifi::Wifi;
+use crate::wifi::{Credentials, Setup, Wifi};
+use crate::wifi_keyboard::{self, Mode};
 
 pub const DISPLAY_SIZE: i32 = 466;
 const EDGE_WIDTH: i32 = 56;
@@ -17,6 +18,7 @@ pub enum Screen {
     Messages,
     Setting(Setting),
     WifiNetworks,
+    WifiSetup,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -27,7 +29,7 @@ pub enum Setting {
     DeviceInfo,
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Eq, PartialEq)]
 pub struct Point {
     pub x: i32,
     pub y: i32,
@@ -102,6 +104,15 @@ impl Navigation {
 
     pub fn wifi_mut(&mut self) -> &mut Wifi {
         &mut self.wifi
+    }
+
+    pub fn finish_wifi_connection(&mut self, id: u32, success: bool) -> Option<Credentials> {
+        let attempt = self.wifi.finish(id, success)?;
+        if success && attempt.manual {
+            self.screen = Screen::Setting(Setting::Wifi);
+            return Some(attempt.credentials);
+        }
+        None
     }
 
     pub fn screen(&self) -> Screen {
@@ -187,6 +198,16 @@ impl Navigation {
                 self.wifi.begin_scan();
                 true
             }
+            Screen::WifiNetworks
+                if tap
+                    && (0..4).any(|row| {
+                        hits(87..379, 118 + 48 * row..160 + 48 * row)
+                            && self.wifi.choose(row as usize)
+                    }) =>
+            {
+                self.screen = Screen::WifiSetup;
+                true
+            }
             Screen::WifiNetworks => {
                 let dx = (end.x - start.x).unsigned_abs();
                 let dy = end.y - start.y;
@@ -196,6 +217,42 @@ impl Navigation {
                     && dy.unsigned_abs() >= 2 * dx
                 {
                     self.wifi.scroll(dy < 0);
+                }
+                true
+            }
+            Screen::WifiSetup if tap && hits(8..76, 182..280) => {
+                self.wifi.leave_setup();
+                self.screen = Screen::WifiNetworks;
+                true
+            }
+            Screen::WifiSetup => {
+                match self.wifi.setup() {
+                    Setup::Password if tap && hits(330..377, 120..160) => {
+                        self.wifi.toggle_visibility()
+                    }
+                    Setup::Password if tap && hits(386..436, 207..260) => {
+                        self.wifi.delete_character()
+                    }
+                    Setup::Password | Setup::Failed if tap && hits(125..341, 372..418) => {
+                        if self.wifi.setup() == Setup::Failed {
+                            self.wifi.retry();
+                        } else {
+                            self.wifi.submit();
+                        }
+                    }
+                    Setup::Password
+                        if tap
+                            && hits(100..368, 163..198)
+                            && (start.x - 100) / 67 == (end.x - 100) / 67 =>
+                    {
+                        self.wifi.change_mode(Mode::from_tab((start.x - 100) / 67));
+                    }
+                    Setup::Password => {
+                        if let Some(c) = wifi_keyboard::character(self.wifi.mode(), start, end) {
+                            self.wifi.type_character(c);
+                        }
+                    }
+                    _ => {}
                 }
                 true
             }
@@ -403,6 +460,13 @@ mod tests {
 
     #[test]
     fn wifi_search_ignores_old_results_and_pages_through_unique_names() {
+        use crate::wifi::{Network, Security};
+        fn network(name: &str) -> Network {
+            Network {
+                name: name.into(),
+                security: Security::Open,
+            }
+        }
         let mut nav = Navigation::default();
         gesture(&mut nav, (233, 445), (233, 233));
         gesture(&mut nav, (200, 150), (200, 150));
@@ -414,17 +478,90 @@ mod tests {
         gesture(&mut nav, (233, 373), (233, 373));
         let old = nav.wifi().request().unwrap();
         gesture(&mut nav, (35, 233), (35, 233));
-        assert!(!nav.wifi_mut().complete(old, Ok(vec!["stale".into()])));
+        assert!(!nav.wifi_mut().complete(old, Ok(vec![network("stale")])));
         gesture(&mut nav, (233, 373), (233, 373));
         let request = nav.wifi().request().unwrap();
         assert_ne!(old, request);
         let names = ["A", "A", "", "B", "C", "D", "E"];
         assert!(
             nav.wifi_mut()
-                .complete(request, Ok(names.map(str::to_owned).to_vec()))
+                .complete(request, Ok(names.map(network).to_vec()))
         );
-        assert_eq!(nav.wifi().page().2, ["A", "B", "C", "D"]);
+        assert_eq!(
+            nav.wifi()
+                .view()
+                .page()
+                .2
+                .iter()
+                .map(|ap| ap.name.as_str())
+                .collect::<Vec<_>>(),
+            ["A", "B", "C", "D"]
+        );
         gesture(&mut nav, (233, 286), (233, 170));
-        assert_eq!(nav.wifi().page().2, ["E"]);
+        assert_eq!(
+            nav.wifi()
+                .view()
+                .page()
+                .2
+                .iter()
+                .map(|ap| ap.name.as_str())
+                .collect::<Vec<_>>(),
+            ["E"]
+        );
+    }
+
+    #[test]
+    fn password_is_masked_validated_and_saved_only_for_an_active_success() {
+        use crate::wifi::{Network, Security};
+        let mut nav = Navigation::default();
+        gesture(&mut nav, (233, 445), (233, 233));
+        gesture(&mut nav, (200, 150), (200, 150));
+        gesture(&mut nav, (233, 373), (233, 373));
+        let scan = nav.wifi().request().unwrap();
+        nav.wifi_mut().complete(
+            scan,
+            Ok(vec![Network {
+                name: "Demo".into(),
+                security: Security::Wpa2,
+            }]),
+        );
+        gesture(&mut nav, (210, 139), (210, 139));
+        assert_eq!(nav.screen(), Screen::WifiSetup);
+        gesture(&mut nav, (233, 390), (233, 390));
+        assert!(nav.wifi().attempt().is_none());
+        for _ in 0..8 {
+            gesture(&mut nav, (136, 226), (110, 226));
+        }
+        assert_eq!(nav.wifi().view().shown_password, "********");
+        gesture(&mut nav, (233, 390), (233, 390));
+        let id = nav.wifi().attempt().unwrap().id;
+        assert_eq!(
+            nav.wifi().attempt().unwrap().credentials.password,
+            "bbbbbbbb"
+        );
+        assert!(nav.wifi().view().saved.is_none());
+        assert!(nav.finish_wifi_connection(id, false).is_none());
+        assert!(nav.wifi().view().saved.is_none());
+        gesture(&mut nav, (233, 390), (233, 390));
+        gesture(&mut nav, (233, 390), (233, 390));
+        let id = nav.wifi().attempt().unwrap().id;
+        gesture(&mut nav, (32, 233), (32, 233));
+        assert!(nav.finish_wifi_connection(id, true).is_none());
+        assert!(nav.wifi().view().saved.is_none());
+        gesture(&mut nav, (210, 139), (210, 139));
+        for _ in 0..8 {
+            gesture(&mut nav, (136, 226), (136, 226));
+        }
+        gesture(&mut nav, (233, 390), (233, 390));
+        let id = nav.wifi().attempt().unwrap().id;
+        let saved = nav.finish_wifi_connection(id, true).unwrap();
+        assert!(Credentials::decode(&saved.encode()).is_some_and(|decoded| decoded == saved));
+        assert_eq!(nav.screen(), Screen::Setting(Setting::Wifi));
+
+        nav.wifi_mut().toggle();
+        nav.wifi_mut().toggle();
+        let automatic = nav.wifi().attempt().unwrap();
+        assert!(!automatic.manual);
+        assert!(automatic.credentials == saved);
     }
 }

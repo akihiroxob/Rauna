@@ -23,3 +23,19 @@ pub fn save(nvs: &EspDefaultNvs, levels: Levels) -> Result<(), EspError> {
 pub fn save_wifi(nvs: &EspDefaultNvs, enabled: bool) -> Result<(), EspError> {
     nvs.set_u8(WIFI_KEY, u8::from(enabled))
 }
+
+const NETWORK_KEY: &str = "wifi-network";
+
+pub fn load_network(nvs: &EspDefaultNvs) -> Result<Option<rauna_app::wifi::Credentials>, EspError> {
+    let mut blob = [0; 2 + 32 + 64];
+    Ok(nvs
+        .get_blob(NETWORK_KEY, &mut blob)?
+        .and_then(rauna_app::wifi::Credentials::decode))
+}
+
+pub fn save_network(
+    nvs: &EspDefaultNvs,
+    credentials: &rauna_app::wifi::Credentials,
+) -> Result<(), EspError> {
+    nvs.set_blob(NETWORK_KEY, &credentials.encode())
+}

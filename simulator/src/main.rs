@@ -4,6 +4,7 @@ mod ui;
 use minifb::{Key, KeyRepeat, Window, WindowOptions};
 use rauna_app::levels::Level;
 use rauna_app::ui::{DISPLAY_SIZE, Navigation, Point, Screen};
+use rauna_app::wifi::{Network, Security};
 use rauna_renderer::{AlignedAsset, HEIGHT, Renderer, WIDTH};
 use std::time::{Duration, Instant};
 
@@ -66,6 +67,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut previous_wifi = wifi_initial;
     let mut wifi_revision = 0;
     let mut scan = None;
+    let mut connection = None;
     let mut mouse = ui::MouseInput::default();
     let mut previous_screen = Screen::Main;
     let mut previous_time = Instant::now();
@@ -81,14 +83,34 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             if current_id != id {
                 scan = Some((id, now));
             } else if now - since >= Duration::from_millis(500) {
-                let names = ["Rauna Demo", "Studio", "Guest", "Library", "Workshop"];
-                navigation
-                    .wifi_mut()
-                    .complete(id, Ok(names.map(str::to_owned).to_vec()));
+                let networks =
+                    ["Rauna Demo", "Studio", "Guest", "Library", "Workshop"].map(|name| Network {
+                        name: name.into(),
+                        security: if name == "Guest" {
+                            Security::Open
+                        } else {
+                            Security::Wpa2
+                        },
+                    });
+                navigation.wifi_mut().complete(id, Ok(networks.to_vec()));
                 scan = None;
             }
         } else {
             scan = None;
+        }
+        if let Some(attempt) = navigation.wifi().attempt() {
+            let id = attempt.id;
+            let (active, since) = *connection.get_or_insert((id, now));
+            if active != id {
+                connection = Some((id, now));
+            } else if now - since >= Duration::from_millis(650) {
+                let success = attempt.credentials.network.security == Security::Open
+                    || attempt.credentials.password == "raunademo";
+                navigation.finish_wifi_connection(id, success);
+                connection = None;
+            }
+        } else {
+            connection = None;
         }
         let wifi = navigation.wifi();
         let current = navigation.screen();
@@ -124,7 +146,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             || levels != previous_levels
             || wifi.revision() != wifi_revision
         {
-            ui::draw_preview(current, levels, wifi, &mut screen)?;
+            ui::draw_preview(current, levels, &wifi.view(), &mut screen)?;
         }
         wifi_revision = wifi.revision();
         previous_screen = current;
