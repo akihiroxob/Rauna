@@ -1,3 +1,5 @@
+use crate::levels::{Level, Levels, SLIDER_END, SLIDER_START};
+
 pub const DISPLAY_SIZE: i32 = 466;
 const EDGE_WIDTH: i32 = 56;
 const EDGE_HALF_SPAN: i32 = 104;
@@ -50,6 +52,9 @@ pub enum PointerEvent {
 pub struct Navigation {
     screen: Screen,
     gesture: Option<Gesture>,
+    slider: Option<Level>,
+    levels: Levels,
+    committed_levels: Levels,
 }
 
 struct Gesture {
@@ -70,6 +75,22 @@ impl Gesture {
 }
 
 impl Navigation {
+    pub fn new(levels: Levels) -> Self {
+        Self {
+            levels,
+            committed_levels: levels,
+            ..Self::default()
+        }
+    }
+
+    pub fn levels(&self) -> Levels {
+        self.levels
+    }
+
+    pub fn committed_levels(&self) -> Levels {
+        self.committed_levels
+    }
+
     pub fn screen(&self) -> Screen {
         self.screen
     }
@@ -77,18 +98,33 @@ impl Navigation {
     pub fn handle(&mut self, event: PointerEvent) {
         match event {
             PointerEvent::Down(start) => {
+                self.cancel_pointer();
+                if start.inside_display()
+                    && (SLIDER_START - 12..=SLIDER_END + 12).contains(&start.x)
+                    && (268..316).contains(&start.y)
+                    && let Some(level) = self.screen.level()
+                {
+                    self.slider = Some(level);
+                    self.levels.set_from_x(level, start.x);
+                    return;
+                }
                 self.gesture = start.inside_display().then_some(Gesture {
                     start,
                     may_be_tap: true,
                 });
             }
             PointerEvent::Move(point) => {
-                if let Some(gesture) = self.gesture.as_mut() {
+                if let Some(level) = self.slider {
+                    self.levels.set_from_x(level, point.x);
+                } else if let Some(gesture) = self.gesture.as_mut() {
                     gesture.moved_to(point);
                 }
             }
             PointerEvent::Up(end) => {
-                if let Some(mut gesture) = self.gesture.take() {
+                if let Some(level) = self.slider.take() {
+                    self.levels.set_from_x(level, end.x);
+                    self.committed_levels = self.levels;
+                } else if let Some(mut gesture) = self.gesture.take() {
                     if !end.inside_display() {
                         return;
                     }
@@ -104,7 +140,24 @@ impl Navigation {
                     }
                 }
             }
-            PointerEvent::Cancel => self.gesture = None,
+            PointerEvent::Cancel => self.cancel_pointer(),
+        }
+    }
+
+    fn cancel_pointer(&mut self) {
+        self.gesture = None;
+        if self.slider.take().is_some() {
+            self.levels = self.committed_levels;
+        }
+    }
+}
+
+impl Screen {
+    pub fn level(self) -> Option<Level> {
+        match self {
+            Self::Setting(Setting::Brightness) => Some(Level::Brightness),
+            Self::Setting(Setting::Volume) => Some(Level::Volume),
+            _ => None,
         }
     }
 }
@@ -259,5 +312,33 @@ mod tests {
             gesture(&mut nav, (26, 233), (26, 233));
             assert_eq!(nav.screen(), Screen::Settings);
         }
+    }
+
+    #[test]
+    fn sliders_preview_commit_and_cancel_without_changing_screens() {
+        let stored = Levels::from_bytes([55, 35]);
+        let mut nav = Navigation::new(stored);
+        gesture(&mut nav, (233, 445), (233, 233));
+        gesture(&mut nav, (233, 203), (233, 203));
+
+        nav.handle(PointerEvent::Down(Point { x: 100, y: 291 }));
+        assert_eq!(nav.levels().get(Level::Brightness), 10);
+        nav.handle(PointerEvent::Move(Point { x: 366, y: 295 }));
+        assert_eq!(nav.levels().get(Level::Brightness), 100);
+        assert_eq!(nav.committed_levels(), stored);
+
+        nav.handle(PointerEvent::Cancel);
+        assert_eq!(nav.levels(), stored);
+
+        gesture(&mut nav, (233, 291), (233, 291));
+        assert_eq!(nav.committed_levels().to_bytes(), [55, 35]);
+        gesture(&mut nav, (100, 291), (400, 310));
+        assert_eq!(nav.committed_levels().to_bytes(), [100, 35]);
+        assert_eq!(nav.screen(), Screen::Setting(Setting::Brightness));
+
+        gesture(&mut nav, (26, 233), (26, 233));
+        gesture(&mut nav, (233, 256), (233, 256));
+        gesture(&mut nav, (100, 291), (100, 291));
+        assert_eq!(nav.committed_levels().to_bytes(), [100, 0]);
     }
 }

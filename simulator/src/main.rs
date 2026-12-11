@@ -1,6 +1,8 @@
+mod settings;
 mod ui;
 
 use minifb::{Key, KeyRepeat, Window, WindowOptions};
+use rauna_app::levels::Level;
 use rauna_app::ui::{DISPLAY_SIZE, Navigation, Point, Screen};
 use rauna_renderer::{AlignedAsset, HEIGHT, Renderer, WIDTH};
 use std::time::Instant;
@@ -47,7 +49,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     window.set_target_fps(30);
 
     let mut screen = vec![0; WIDTH * HEIGHT];
-    let mut navigation = Navigation::default();
+    let mut dimmed = vec![0; WIDTH * HEIGHT];
+    let settings_path = settings::path();
+    let initial = settings_path
+        .as_deref()
+        .map_or_else(Default::default, |path| {
+            settings::load(path).unwrap_or_else(|error| {
+                eprintln!("Settings could not be loaded: {error}");
+                Default::default()
+            })
+        });
+    let mut navigation = Navigation::new(initial);
+    let mut previous_levels = initial;
+    let mut previous_committed = initial;
     let mut mouse = ui::MouseInput::default();
     let mut previous_screen = Screen::Main;
     let mut previous_time = Instant::now();
@@ -58,6 +72,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         mouse.update(&window, &mut navigation);
         let current = navigation.screen();
+        let levels = navigation.levels();
+        let committed = navigation.committed_levels();
+        if committed != previous_committed {
+            if let Some(path) = &settings_path
+                && let Err(error) = settings::save(path, committed)
+            {
+                eprintln!("Settings could not be saved: {error}");
+            }
+            previous_committed = committed;
+        }
         if current == Screen::Main {
             for (index, key) in [Key::Key1, Key::Key2, Key::Key3].into_iter().enumerate() {
                 if window.is_key_pressed(key, KeyRepeat::No) {
@@ -75,11 +99,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
 
             draw_frame(&mut renderer, &mut screen, dt_ms)?;
-        } else if current != previous_screen {
-            ui::draw_preview(current, &mut screen)?;
+        } else if current != previous_screen || levels != previous_levels {
+            ui::draw_preview(current, levels, &mut screen)?;
         }
         previous_screen = current;
-        window.update_with_buffer(&screen, WIDTH, HEIGHT)?;
+        previous_levels = levels;
+
+        let brightness = u32::from(levels.get(Level::Brightness));
+        if brightness == 100 {
+            window.update_with_buffer(&screen, WIDTH, HEIGHT)?;
+        } else {
+            for (dst, &src) in dimmed.iter_mut().zip(&screen) {
+                let r = ((src >> 16) * brightness / 100) << 16;
+                let g = (((src >> 8) & 0xff) * brightness / 100) << 8;
+                let b = (src & 0xff) * brightness / 100;
+                *dst = r | g | b;
+            }
+            window.update_with_buffer(&dimmed, WIDTH, HEIGHT)?;
+        }
     }
     Ok(())
 }

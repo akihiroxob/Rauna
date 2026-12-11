@@ -8,12 +8,12 @@ use esp_idf_svc::hal::i2c::{I2cConfig, I2cDriver};
 use esp_idf_svc::hal::peripherals::Peripherals;
 use esp_idf_svc::hal::units::Hertz;
 use esp_idf_svc::sys::EspError;
-use rauna_app::ui::{DISPLAY_SIZE, Navigation, Point, PointerEvent, Screen};
+use rauna_app::ui::{DISPLAY_SIZE, Navigation, Point, PointerEvent};
 
 const TOUCH_ADDRESS: u8 = 0x15;
 const TOUCH_STATUS: u8 = 0x02;
 
-pub fn start() -> Result<Arc<Mutex<Screen>>, Box<dyn std::error::Error>> {
+pub fn start(navigation: Arc<Mutex<Navigation>>) -> Result<(), Box<dyn std::error::Error>> {
     let pins = Peripherals::take()?;
     let mut reset = PinDriver::output(pins.pins.gpio7)?;
     reset.set_high()?;
@@ -31,46 +31,39 @@ pub fn start() -> Result<Arc<Mutex<Screen>>, Box<dyn std::error::Error>> {
     )?;
     read_contact(&mut i2c)?;
 
-    let screen = Arc::new(Mutex::new(Screen::Main));
-    let current = Arc::clone(&screen);
     thread::Builder::new()
         .name("rauna-touch".into())
         .stack_size(6144)
         .spawn(move || {
             let _reset = reset;
-            let mut nav = Navigation::default();
             let mut last = None;
             let mut wait_for_release = false;
             loop {
-                let before = nav.screen();
-                match read_contact(&mut i2c) {
+                let event = match read_contact(&mut i2c) {
                     Ok(Some(point)) if !wait_for_release => {
-                        let event = if last.replace(point).is_some() {
+                        Some(if last.replace(point).is_some() {
                             PointerEvent::Move(point)
                         } else {
                             PointerEvent::Down(point)
-                        };
-                        nav.handle(event);
+                        })
                     }
-                    Ok(Some(_)) => {}
+                    Ok(Some(_)) => None,
                     Ok(None) => {
                         wait_for_release = false;
-                        if let Some(point) = last.take() {
-                            nav.handle(PointerEvent::Up(point));
-                        }
+                        last.take().map(PointerEvent::Up)
                     }
                     Err(_) => {
                         wait_for_release |= last.take().is_some();
-                        nav.handle(PointerEvent::Cancel);
+                        Some(PointerEvent::Cancel)
                     }
-                }
-                if nav.screen() != before {
-                    *current.lock().unwrap() = nav.screen();
+                };
+                if let Some(event) = event {
+                    navigation.lock().unwrap().handle(event);
                 }
                 thread::sleep(Duration::from_millis(10));
             }
         })?;
-    Ok(screen)
+    Ok(())
 }
 
 fn read_contact(i2c: &mut I2cDriver<'_>) -> Result<Option<Point>, EspError> {

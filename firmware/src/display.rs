@@ -1,8 +1,11 @@
-use rauna_app::ui::{DISPLAY_SIZE, Screen};
+use esp_idf_svc::sys::EspError;
+use rauna_app::ui::DISPLAY_SIZE;
 use rauna_renderer::{HEIGHT, TILE_ROWS, WIDTH};
+use std::ops::Range;
 
 unsafe extern "C" {
     fn board_display_init();
+    fn board_display_set_brightness(percent: u8) -> i32;
     fn board_display_draw_rows(y: i32, rows: i32, pixels: *const u16);
 }
 
@@ -14,18 +17,22 @@ impl Display {
         Self
     }
 
-    pub fn draw_preview(&mut self, screen: Screen) -> Result<(), &'static str> {
-        let data = rauna_app::preview::decode(screen)?;
+    pub fn set_brightness(&mut self, percent: u8) -> Result<(), EspError> {
+        EspError::convert(unsafe { board_display_set_brightness(percent) })
+    }
+
+    pub fn draw_preview_rows(&mut self, data: &[u8], rows: Range<usize>) {
         let mut tile = vec![0; WIDTH * TILE_ROWS];
-        for (index, bytes) in data.chunks(WIDTH * TILE_ROWS * 2).enumerate() {
+        let region = &data[rows.start * WIDTH * 2..rows.end * WIDTH * 2];
+        let region_start = rows.start;
+        for (index, bytes) in region.chunks(WIDTH * TILE_ROWS * 2).enumerate() {
             let rows = bytes.len() / (WIDTH * 2);
             let pixels = &mut tile[..WIDTH * rows];
             for (pixel, &raw) in pixels.iter_mut().zip(bytes.as_chunks::<2>().0) {
                 *pixel = u16::from_le_bytes(raw);
             }
-            self.draw_rows(index * TILE_ROWS, rows, pixels);
+            self.draw_rows(region_start + index * TILE_ROWS, rows, pixels);
         }
-        Ok(())
     }
 
     pub fn draw_rows(&mut self, y: usize, rows: usize, pixels: &[u16]) {

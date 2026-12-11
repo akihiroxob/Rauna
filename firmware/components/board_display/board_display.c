@@ -118,6 +118,12 @@ void board_display_init(void) {
     );
 }
 
+esp_err_t board_display_set_brightness(uint8_t percent) {
+    // The Waveshare panel uses the one-byte WRDISBV command from its initialization table.
+    const uint8_t level = (percent * 255 + 50) / 100;
+    return esp_lcd_panel_io_tx_param(io, 0x02005100, &level, sizeof(level));
+}
+
 void board_display_draw_rows(
     int y,
     int rows,

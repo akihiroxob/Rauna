@@ -1,14 +1,18 @@
 mod display;
+mod settings;
 mod touch;
 
 use display::Display;
-use rauna_app::ui::Screen;
-use rauna_renderer::{AlignedAsset, Renderer};
+use rauna_app::levels::Level;
+use rauna_app::preview;
+use rauna_app::ui::{Navigation, Screen};
+use rauna_renderer::{AlignedAsset, HEIGHT, Renderer};
 
 use esp_idf_svc::sys::{
     MALLOC_CAP_8BIT, MALLOC_CAP_INTERNAL, MALLOC_CAP_SPIRAM, heap_caps_get_free_size,
 };
 
+use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -19,24 +23,37 @@ fn main() {
     esp_idf_svc::sys::link_patches();
     esp_idf_svc::log::EspLogger::initialize_default();
 
+    let (settings_store, initial) = match settings::open() {
+        Ok((store, levels)) => (Some(store), levels),
+        Err(error) => {
+            println!("Settings could not be loaded: {error}");
+            (None, Default::default())
+        }
+    };
     let mut display = Display::new();
+    let mut brightness = initial.get(Level::Brightness);
+    if let Err(error) = display.set_brightness(brightness) {
+        println!("Brightness could not be applied: {error}");
+    }
+    println!(
+        "Settings loaded: brightness={brightness}% volume={}%",
+        initial.get(Level::Volume)
+    );
     println!("Display initialized");
 
     let mut renderer = Renderer::new(&FOX.0).expect("Renderer initialization failed");
     println!("Renderer initialized");
     println!("Model size: {} bytes", FOX.0.len());
 
-    let touch = match touch::start() {
-        Ok(touch) => {
-            println!("Touch initialized");
-            Some(touch)
-        }
-        Err(error) => {
-            println!("Touch initialization failed: {error}");
-            None
-        }
-    };
+    let navigation = Arc::new(Mutex::new(Navigation::new(initial)));
+    match touch::start(Arc::clone(&navigation)) {
+        Ok(()) => println!("Touch initialized"),
+        Err(error) => println!("Touch initialization failed: {error}"),
+    }
     let mut previous_screen = Screen::Main;
+    let mut previous_levels = initial;
+    let mut previous_committed = initial;
+    let mut preview_frame = Vec::new();
 
     let mut previous_time = Instant::now();
     let mut stats_time = Instant::now();
@@ -49,10 +66,37 @@ fn main() {
 
         previous_time = now;
 
-        let screen = touch
-            .as_ref()
-            .map_or(Screen::Main, |screen| *screen.lock().unwrap());
+        let (screen, levels, committed) = {
+            let nav = navigation.lock().unwrap();
+            (nav.screen(), nav.levels(), nav.committed_levels())
+        };
+
+        let requested_brightness = levels.get(Level::Brightness);
+        if brightness != requested_brightness {
+            if let Err(error) = display.set_brightness(requested_brightness) {
+                println!("Brightness could not be applied: {error}");
+            }
+            brightness = requested_brightness;
+        }
+
+        if committed != previous_committed {
+            if let Some(store) = &settings_store {
+                match settings::save(store, committed) {
+                    Ok(()) => println!(
+                        "Settings saved: brightness={}% volume={}%",
+                        committed.get(Level::Brightness),
+                        committed.get(Level::Volume),
+                    ),
+                    Err(error) => println!("Settings could not be saved: {error}"),
+                }
+            }
+            previous_committed = committed;
+        }
+
         if screen == Screen::Main {
+            if previous_screen != Screen::Main {
+                preview_frame = Vec::new();
+            }
             renderer
                 .render(dt_ms, |y, rows, pixels| {
                     display.draw_rows(y, rows, pixels);
@@ -61,10 +105,16 @@ fn main() {
 
             frames += 1;
         } else if screen != previous_screen {
-            display
-                .draw_preview(screen)
-                .expect("Drawing UI preview failed");
+            preview_frame = preview::decode(screen, levels).expect("Decoding preview failed");
+            display.draw_preview_rows(&preview_frame, 0..HEIGHT);
+        } else if let Some(level) = screen.level()
+            && levels.get(level) != previous_levels.get(level)
+        {
+            preview::update_level(&mut preview_frame, level, levels)
+                .expect("Updating slider failed");
+            display.draw_preview_rows(&preview_frame, preview::SLIDER_ROWS);
         }
+        previous_levels = levels;
 
         if screen != previous_screen {
             println!("Screen: {screen:?}");
