@@ -1,6 +1,7 @@
 mod display;
 mod settings;
 mod touch;
+mod wifi;
 
 use display::Display;
 use rauna_app::levels::Level;
@@ -8,6 +9,7 @@ use rauna_app::preview;
 use rauna_app::ui::{Navigation, Screen};
 use rauna_renderer::{AlignedAsset, HEIGHT, Renderer};
 
+use esp_idf_svc::hal::peripherals::Peripherals;
 use esp_idf_svc::sys::{
     MALLOC_CAP_8BIT, MALLOC_CAP_INTERNAL, MALLOC_CAP_SPIRAM, heap_caps_get_free_size,
 };
@@ -23,11 +25,11 @@ fn main() {
     esp_idf_svc::sys::link_patches();
     esp_idf_svc::log::EspLogger::initialize_default();
 
-    let (settings_store, initial) = match settings::open() {
-        Ok((store, levels)) => (Some(store), levels),
+    let (settings_store, initial, wifi_initial) = match settings::open() {
+        Ok((store, levels, wifi)) => (Some(store), levels, wifi),
         Err(error) => {
             println!("Settings could not be loaded: {error}");
-            (None, Default::default())
+            (None, Default::default(), true)
         }
     };
     let mut display = Display::new();
@@ -45,14 +47,24 @@ fn main() {
     println!("Renderer initialized");
     println!("Model size: {} bytes", FOX.0.len());
 
-    let navigation = Arc::new(Mutex::new(Navigation::new(initial)));
-    match touch::start(Arc::clone(&navigation)) {
+    let navigation = Arc::new(Mutex::new(Navigation::new(initial, wifi_initial)));
+    let peripherals = Peripherals::take().expect("Peripherals unavailable");
+    let wifi_available = match wifi::start(peripherals.modem, Arc::clone(&navigation)) {
+        Ok(()) => true,
+        Err(error) => {
+            println!("Wi-Fi setup failed: {error}");
+            false
+        }
+    };
+    match touch::start(peripherals.i2c0, peripherals.pins, Arc::clone(&navigation)) {
         Ok(()) => println!("Touch initialized"),
         Err(error) => println!("Touch initialization failed: {error}"),
     }
     let mut previous_screen = Screen::Main;
     let mut previous_levels = initial;
     let mut previous_committed = initial;
+    let mut previous_wifi = wifi_initial;
+    let mut wifi_revision = 0;
     let mut preview_frame = Vec::new();
 
     let mut previous_time = Instant::now();
@@ -66,10 +78,35 @@ fn main() {
 
         previous_time = now;
 
-        let (screen, levels, committed) = {
-            let nav = navigation.lock().unwrap();
-            (nav.screen(), nav.levels(), nav.committed_levels())
+        let (screen, levels, committed, wifi_enabled, wifi_view) = {
+            let mut nav = navigation.lock().unwrap();
+            if !wifi_available && let Some(request) = nav.wifi().request() {
+                nav.wifi_mut().complete(request, Err(()));
+            }
+            let screen = nav.screen();
+            let wifi = nav.wifi();
+            let redraw = screen != previous_screen
+                || (matches!(
+                    screen,
+                    Screen::WifiNetworks | Screen::Setting(rauna_app::ui::Setting::Wifi)
+                ) && wifi.revision() != wifi_revision);
+            (
+                screen,
+                nav.levels(),
+                nav.committed_levels(),
+                wifi.enabled(),
+                redraw.then(|| wifi.clone()),
+            )
         };
+
+        if wifi_enabled != previous_wifi {
+            if let Some(store) = &settings_store
+                && let Err(error) = settings::save_wifi(store, wifi_enabled)
+            {
+                println!("Wi-Fi setting could not be saved: {error}");
+            }
+            previous_wifi = wifi_enabled;
+        }
 
         let requested_brightness = levels.get(Level::Brightness);
         if brightness != requested_brightness {
@@ -104,8 +141,10 @@ fn main() {
                 .expect("Rendering failed");
 
             frames += 1;
-        } else if screen != previous_screen {
-            preview_frame = preview::decode(screen, levels).expect("Decoding preview failed");
+        } else if let Some(wifi) = wifi_view {
+            wifi_revision = wifi.revision();
+            preview_frame =
+                preview::decode(screen, levels, &wifi).expect("Decoding preview failed");
             display.draw_preview_rows(&preview_frame, 0..HEIGHT);
         } else if let Some(level) = screen.level()
             && levels.get(level) != previous_levels.get(level)

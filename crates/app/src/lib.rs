@@ -1,3 +1,4 @@
 pub mod levels;
 pub mod preview;
 pub mod ui;
+pub mod wifi;

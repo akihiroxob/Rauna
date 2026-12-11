@@ -5,7 +5,7 @@ use minifb::{Key, KeyRepeat, Window, WindowOptions};
 use rauna_app::levels::Level;
 use rauna_app::ui::{DISPLAY_SIZE, Navigation, Point, Screen};
 use rauna_renderer::{AlignedAsset, HEIGHT, Renderer, WIDTH};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 const FOX_BYTES: &[u8; include_bytes!("../../assets/Fox.a3d").len()] =
     include_bytes!("../../assets/Fox.a3d");
@@ -51,17 +51,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut screen = vec![0; WIDTH * HEIGHT];
     let mut dimmed = vec![0; WIDTH * HEIGHT];
     let settings_path = settings::path();
-    let initial = settings_path
-        .as_deref()
-        .map_or_else(Default::default, |path| {
+    let (initial, wifi_initial) = settings_path.as_deref().map_or_else(
+        || (Default::default(), true),
+        |path| {
             settings::load(path).unwrap_or_else(|error| {
                 eprintln!("Settings could not be loaded: {error}");
-                Default::default()
+                (Default::default(), true)
             })
-        });
-    let mut navigation = Navigation::new(initial);
+        },
+    );
+    let mut navigation = Navigation::new(initial, wifi_initial);
     let mut previous_levels = initial;
     let mut previous_committed = initial;
+    let mut previous_wifi = wifi_initial;
+    let mut wifi_revision = 0;
+    let mut scan = None;
     let mut mouse = ui::MouseInput::default();
     let mut previous_screen = Screen::Main;
     let mut previous_time = Instant::now();
@@ -71,16 +75,33 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         previous_time = now;
 
         mouse.update(&window, &mut navigation);
+        let request = navigation.wifi().request();
+        if let Some(id) = request {
+            let (current_id, since) = *scan.get_or_insert((id, now));
+            if current_id != id {
+                scan = Some((id, now));
+            } else if now - since >= Duration::from_millis(500) {
+                let names = ["Rauna Demo", "Studio", "Guest", "Library", "Workshop"];
+                navigation
+                    .wifi_mut()
+                    .complete(id, Ok(names.map(str::to_owned).to_vec()));
+                scan = None;
+            }
+        } else {
+            scan = None;
+        }
+        let wifi = navigation.wifi();
         let current = navigation.screen();
         let levels = navigation.levels();
         let committed = navigation.committed_levels();
-        if committed != previous_committed {
+        if committed != previous_committed || wifi.enabled() != previous_wifi {
             if let Some(path) = &settings_path
-                && let Err(error) = settings::save(path, committed)
+                && let Err(error) = settings::save(path, committed, wifi.enabled())
             {
                 eprintln!("Settings could not be saved: {error}");
             }
             previous_committed = committed;
+            previous_wifi = wifi.enabled();
         }
         if current == Screen::Main {
             for (index, key) in [Key::Key1, Key::Key2, Key::Key3].into_iter().enumerate() {
@@ -99,9 +120,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
 
             draw_frame(&mut renderer, &mut screen, dt_ms)?;
-        } else if current != previous_screen || levels != previous_levels {
-            ui::draw_preview(current, levels, &mut screen)?;
+        } else if current != previous_screen
+            || levels != previous_levels
+            || wifi.revision() != wifi_revision
+        {
+            ui::draw_preview(current, levels, wifi, &mut screen)?;
         }
+        wifi_revision = wifi.revision();
         previous_screen = current;
         previous_levels = levels;
 

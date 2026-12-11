@@ -1,5 +1,7 @@
 use crate::levels::{Level, Levels, SLIDER_END, SLIDER_START};
 
+use crate::wifi::Wifi;
+
 pub const DISPLAY_SIZE: i32 = 466;
 const EDGE_WIDTH: i32 = 56;
 const EDGE_HALF_SPAN: i32 = 104;
@@ -14,6 +16,7 @@ pub enum Screen {
     Settings,
     Messages,
     Setting(Setting),
+    WifiNetworks,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -55,6 +58,7 @@ pub struct Navigation {
     slider: Option<Level>,
     levels: Levels,
     committed_levels: Levels,
+    wifi: Wifi,
 }
 
 struct Gesture {
@@ -75,10 +79,11 @@ impl Gesture {
 }
 
 impl Navigation {
-    pub fn new(levels: Levels) -> Self {
+    pub fn new(levels: Levels, wifi_enabled: bool) -> Self {
         Self {
             levels,
             committed_levels: levels,
+            wifi: Wifi::new(wifi_enabled),
             ..Self::default()
         }
     }
@@ -91,6 +96,14 @@ impl Navigation {
         self.committed_levels
     }
 
+    pub fn wifi(&self) -> &Wifi {
+        &self.wifi
+    }
+
+    pub fn wifi_mut(&mut self) -> &mut Wifi {
+        &mut self.wifi
+    }
+
     pub fn screen(&self) -> Screen {
         self.screen
     }
@@ -100,8 +113,8 @@ impl Navigation {
             PointerEvent::Down(start) => {
                 self.cancel_pointer();
                 if start.inside_display()
-                    && (SLIDER_START - 12..=SLIDER_END + 12).contains(&start.x)
-                    && (268..316).contains(&start.y)
+                    && (SLIDER_START - 18..=SLIDER_END + 18).contains(&start.x)
+                    && (258..329).contains(&start.y)
                     && let Some(level) = self.screen.level()
                 {
                     self.slider = Some(level);
@@ -129,6 +142,9 @@ impl Navigation {
                         return;
                     }
                     gesture.moved_to(end);
+                    if self.handle_wifi_gesture(gesture.start, end, gesture.may_be_tap) {
+                        return;
+                    }
                     let next = swipe(self.screen, gesture.start, end).or_else(|| {
                         gesture
                             .may_be_tap
@@ -141,6 +157,49 @@ impl Navigation {
                 }
             }
             PointerEvent::Cancel => self.cancel_pointer(),
+        }
+    }
+
+    fn handle_wifi_gesture(&mut self, start: Point, end: Point, tap: bool) -> bool {
+        let hits = |x: std::ops::Range<i32>, y: std::ops::Range<i32>| {
+            [start, end]
+                .iter()
+                .all(|point| x.contains(&point.x) && y.contains(&point.y))
+        };
+        match self.screen {
+            Screen::Setting(Setting::Wifi) if tap && hits(90..376, 274..328) => {
+                self.wifi.toggle();
+                true
+            }
+            Screen::Setting(Setting::Wifi) if tap && hits(98..368, 347..401) => {
+                if self.wifi.enabled() {
+                    self.wifi.begin_scan();
+                    self.screen = Screen::WifiNetworks;
+                }
+                true
+            }
+            Screen::WifiNetworks if tap && hits(8..76, 182..280) => {
+                self.wifi.leave();
+                self.screen = Screen::Setting(Setting::Wifi);
+                true
+            }
+            Screen::WifiNetworks if tap && hits(110..356, 353..406) => {
+                self.wifi.begin_scan();
+                true
+            }
+            Screen::WifiNetworks => {
+                let dx = (end.x - start.x).unsigned_abs();
+                let dy = end.y - start.y;
+                if (83..383).contains(&start.x)
+                    && (115..343).contains(&start.y)
+                    && dy.unsigned_abs() >= 56
+                    && dy.unsigned_abs() >= 2 * dx
+                {
+                    self.wifi.scroll(dy < 0);
+                }
+                true
+            }
+            _ => false,
         }
     }
 
@@ -221,7 +280,7 @@ fn tap(screen: Screen, start: Point, end: Point) -> Option<Screen> {
         Screen::Setting(_)
             if [start, end]
                 .iter()
-                .all(|point| (8..66).contains(&point.x) && (193..273).contains(&point.y)) =>
+                .all(|point| (8..76).contains(&point.x) && (182..280).contains(&point.y)) =>
         {
             Some(Screen::Settings)
         }
@@ -230,14 +289,14 @@ fn tap(screen: Screen, start: Point, end: Point) -> Option<Screen> {
 }
 
 fn setting_at(point: Point) -> Option<Setting> {
-    if !(98..368).contains(&point.x) {
+    if !(90..376).contains(&point.x) {
         return None;
     }
     match point.y {
-        130..171 => Some(Setting::Wifi),
-        183..224 => Some(Setting::Brightness),
-        236..277 => Some(Setting::Volume),
-        289..330 => Some(Setting::DeviceInfo),
+        112..166 => Some(Setting::Wifi),
+        175..229 => Some(Setting::Brightness),
+        238..292 => Some(Setting::Volume),
+        301..355 => Some(Setting::DeviceInfo),
         _ => None,
     }
 }
@@ -317,11 +376,11 @@ mod tests {
     #[test]
     fn sliders_preview_commit_and_cancel_without_changing_screens() {
         let stored = Levels::from_bytes([55, 35]);
-        let mut nav = Navigation::new(stored);
+        let mut nav = Navigation::new(stored, true);
         gesture(&mut nav, (233, 445), (233, 233));
-        gesture(&mut nav, (233, 203), (233, 203));
+        gesture(&mut nav, (95, 177), (95, 177));
 
-        nav.handle(PointerEvent::Down(Point { x: 100, y: 291 }));
+        nav.handle(PointerEvent::Down(Point { x: 80, y: 265 }));
         assert_eq!(nav.levels().get(Level::Brightness), 10);
         nav.handle(PointerEvent::Move(Point { x: 366, y: 295 }));
         assert_eq!(nav.levels().get(Level::Brightness), 100);
@@ -338,7 +397,34 @@ mod tests {
 
         gesture(&mut nav, (26, 233), (26, 233));
         gesture(&mut nav, (233, 256), (233, 256));
-        gesture(&mut nav, (100, 291), (100, 291));
+        gesture(&mut nav, (96, 291), (96, 291));
         assert_eq!(nav.committed_levels().to_bytes(), [100, 0]);
+    }
+
+    #[test]
+    fn wifi_search_ignores_old_results_and_pages_through_unique_names() {
+        let mut nav = Navigation::default();
+        gesture(&mut nav, (233, 445), (233, 233));
+        gesture(&mut nav, (200, 150), (200, 150));
+        gesture(&mut nav, (350, 300), (350, 300));
+        assert!(!nav.wifi().enabled());
+        gesture(&mut nav, (233, 373), (233, 373));
+        assert_eq!(nav.screen(), Screen::Setting(Setting::Wifi));
+        gesture(&mut nav, (350, 300), (350, 300));
+        gesture(&mut nav, (233, 373), (233, 373));
+        let old = nav.wifi().request().unwrap();
+        gesture(&mut nav, (35, 233), (35, 233));
+        assert!(!nav.wifi_mut().complete(old, Ok(vec!["stale".into()])));
+        gesture(&mut nav, (233, 373), (233, 373));
+        let request = nav.wifi().request().unwrap();
+        assert_ne!(old, request);
+        let names = ["A", "A", "", "B", "C", "D", "E"];
+        assert!(
+            nav.wifi_mut()
+                .complete(request, Ok(names.map(str::to_owned).to_vec()))
+        );
+        assert_eq!(nav.wifi().page().2, ["A", "B", "C", "D"]);
+        gesture(&mut nav, (233, 286), (233, 170));
+        assert_eq!(nav.wifi().page().2, ["E"]);
     }
 }

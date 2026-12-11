@@ -3,9 +3,8 @@ use std::thread;
 use std::time::Duration;
 
 use esp_idf_svc::hal::delay::TickType;
-use esp_idf_svc::hal::gpio::PinDriver;
-use esp_idf_svc::hal::i2c::{I2cConfig, I2cDriver};
-use esp_idf_svc::hal::peripherals::Peripherals;
+use esp_idf_svc::hal::gpio::{PinDriver, Pins};
+use esp_idf_svc::hal::i2c::{I2C0, I2cConfig, I2cDriver};
 use esp_idf_svc::hal::units::Hertz;
 use esp_idf_svc::sys::EspError;
 use rauna_app::ui::{DISPLAY_SIZE, Navigation, Point, PointerEvent};
@@ -13,9 +12,12 @@ use rauna_app::ui::{DISPLAY_SIZE, Navigation, Point, PointerEvent};
 const TOUCH_ADDRESS: u8 = 0x15;
 const TOUCH_STATUS: u8 = 0x02;
 
-pub fn start(navigation: Arc<Mutex<Navigation>>) -> Result<(), Box<dyn std::error::Error>> {
-    let pins = Peripherals::take()?;
-    let mut reset = PinDriver::output(pins.pins.gpio7)?;
+pub fn start(
+    i2c0: I2C0<'static>,
+    pins: Pins,
+    navigation: Arc<Mutex<Navigation>>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let mut reset = PinDriver::output(pins.gpio7)?;
     reset.set_high()?;
     thread::sleep(Duration::from_millis(200));
     reset.set_low()?;
@@ -24,9 +26,9 @@ pub fn start(navigation: Arc<Mutex<Navigation>>) -> Result<(), Box<dyn std::erro
     thread::sleep(Duration::from_millis(200));
 
     let mut i2c = I2cDriver::new(
-        pins.i2c0,
-        pins.pins.gpio47,
-        pins.pins.gpio48,
+        i2c0,
+        pins.gpio47,
+        pins.gpio48,
         &I2cConfig::new().baudrate(Hertz(300_000)),
     )?;
     read_contact(&mut i2c)?;

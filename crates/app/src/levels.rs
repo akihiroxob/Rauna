@@ -1,5 +1,5 @@
-pub const SLIDER_START: i32 = 100;
-pub const SLIDER_END: i32 = 366;
+pub const SLIDER_START: i32 = 96;
+pub const SLIDER_END: i32 = 370;
 pub const STEP: u8 = 5;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
