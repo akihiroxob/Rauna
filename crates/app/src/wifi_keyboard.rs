@@ -34,17 +34,25 @@ impl Mode {
     }
 }
 
-pub fn key_at(point: Point) -> Option<usize> {
-    let x = point.x - 92;
-    let y = point.y - 200;
-    if !(0..282).contains(&x) || !(0..162).contains(&y) {
+fn key_at(mode: Mode, point: Point) -> Option<usize> {
+    // The round screen leaves room beside the connect button to catch a
+    // numeric flick started just outside the bottom-right key.
+    if matches!(mode, Mode::Digits)
+        && (345..395).contains(&point.x)
+        && (350..384).contains(&point.y)
+    {
+        return Some(8);
+    }
+    if !(86..386).contains(&point.x) || !(199..372).contains(&point.y) {
         return None;
     }
+    let x = point.x.clamp(92, 373) - 92;
+    let y = point.y.clamp(200, 361) - 200;
     Some((y / 54 * 3 + x / 94) as usize)
 }
 
 pub fn character(mode: Mode, start: Point, end: Point) -> Option<char> {
-    let index = key_at(start)?;
+    let index = key_at(mode, start)?;
     let dx = i64::from(end.x) - i64::from(start.x);
     let dy = i64::from(end.y) - i64::from(start.y);
     let direction = if dx.abs().max(dy.abs()) < 14 {
@@ -62,6 +70,20 @@ pub fn character(mode: Mode, start: Point, end: Point) -> Option<char> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn zero_accepts_left_flicks_started_at_the_measured_edge() {
+        for (x, y) in [(375, 360), (361, 371), (388, 379), (380, 378)] {
+            let start = Point { x, y };
+            assert!(start.inside_display());
+            assert_eq!(
+                character(Mode::Digits, start, Point { x: x - 40, y }),
+                Some('0'),
+            );
+        }
+        let button = Point { x: 272, y: 417 };
+        assert_eq!(character(Mode::Digits, button, button), None);
+    }
 
     #[test]
     fn every_printable_ascii_character_is_reachable() {
