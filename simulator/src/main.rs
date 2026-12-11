@@ -1,4 +1,7 @@
+mod ui;
+
 use minifb::{Key, KeyRepeat, Window, WindowOptions};
+use rauna_app::ui::{DISPLAY_SIZE, Navigation, Point, Screen};
 use rauna_renderer::{AlignedAsset, HEIGHT, Renderer, WIDTH};
 use std::time::Instant;
 
@@ -13,11 +16,14 @@ fn rgb565_to_rgb888(pixel: u16) -> u32 {
     (r << 16) | (g << 8) | b
 }
 
+const _: () = assert!(WIDTH == DISPLAY_SIZE as usize && HEIGHT == DISPLAY_SIZE as usize);
+
 fn within_display(x: usize, y: usize) -> bool {
-    let dx = 2 * x as i32 + 1 - WIDTH as i32;
-    let dy = 2 * y as i32 + 1 - HEIGHT as i32;
-    let diameter = WIDTH.min(HEIGHT) as i32;
-    dx * dx + dy * dy <= diameter * diameter
+    Point {
+        x: x as i32,
+        y: y as i32,
+    }
+    .inside_display()
 }
 
 fn draw_frame(renderer: &mut Renderer, screen: &mut [u32], dt_ms: f32) -> Result<(), &'static str> {
@@ -41,28 +47,38 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     window.set_target_fps(30);
 
     let mut screen = vec![0; WIDTH * HEIGHT];
+    let mut navigation = Navigation::default();
+    let mut mouse = ui::MouseInput::default();
+    let mut previous_screen = Screen::Main;
     let mut previous_time = Instant::now();
     while window.is_open() && !window.is_key_down(Key::Escape) {
         let now = Instant::now();
         let dt_ms = (now - previous_time).as_secs_f32() * 1000.0;
         previous_time = now;
 
-        for (index, key) in [Key::Key1, Key::Key2, Key::Key3].into_iter().enumerate() {
-            if window.is_key_pressed(key, KeyRepeat::No) {
-                renderer.select_clip(index as u32);
+        mouse.update(&window, &mut navigation);
+        let current = navigation.screen();
+        if current == Screen::Main {
+            for (index, key) in [Key::Key1, Key::Key2, Key::Key3].into_iter().enumerate() {
+                if window.is_key_pressed(key, KeyRepeat::No) {
+                    renderer.select_clip(index as u32);
+                }
             }
-        }
 
-        let angle = dt_ms * 0.002;
-        let yaw =
-            i32::from(window.is_key_down(Key::Right)) - i32::from(window.is_key_down(Key::Left));
-        let pitch =
-            i32::from(window.is_key_down(Key::Up)) - i32::from(window.is_key_down(Key::Down));
-        if yaw != 0 || pitch != 0 {
-            renderer.orbit(yaw as f32 * angle, pitch as f32 * angle);
-        }
+            let angle = dt_ms * 0.002;
+            let yaw = i32::from(window.is_key_down(Key::Right))
+                - i32::from(window.is_key_down(Key::Left));
+            let pitch =
+                i32::from(window.is_key_down(Key::Up)) - i32::from(window.is_key_down(Key::Down));
+            if yaw != 0 || pitch != 0 {
+                renderer.orbit(yaw as f32 * angle, pitch as f32 * angle);
+            }
 
-        draw_frame(&mut renderer, &mut screen, dt_ms)?;
+            draw_frame(&mut renderer, &mut screen, dt_ms)?;
+        } else if current != previous_screen {
+            ui::draw_preview(current, &mut screen)?;
+        }
+        previous_screen = current;
         window.update_with_buffer(&screen, WIDTH, HEIGHT)?;
     }
     Ok(())

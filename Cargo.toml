@@ -1,4 +1,4 @@
 [workspace]
-members = ["crates/renderer", "simulator"]
+members = ["crates/app", "crates/renderer", "simulator"]
 exclude = ["firmware"]
 resolver = "3"
