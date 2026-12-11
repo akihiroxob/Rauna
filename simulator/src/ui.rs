@@ -1,4 +1,5 @@
 use minifb::{MouseButton, MouseMode, Window};
+use rauna_app::clock::Face;
 use rauna_app::levels::Levels;
 use rauna_app::ui::{Navigation, Point, PointerEvent, Screen};
 use rauna_app::wifi::WifiView;
@@ -35,7 +36,14 @@ pub fn draw_preview(
     wifi: &WifiView,
     pixels: &mut [u32],
 ) -> Result<(), &'static str> {
-    let rgb565 = rauna_app::preview::decode(screen, levels, wifi)?;
+    copy_preview(&rauna_app::preview::decode(screen, levels, wifi)?, pixels)
+}
+
+pub fn draw_clock(face: Face, pixels: &mut [u32]) -> Result<(), &'static str> {
+    copy_preview(&rauna_app::preview::decode_clock(face)?, pixels)
+}
+
+fn copy_preview(rgb565: &[u8], pixels: &mut [u32]) -> Result<(), &'static str> {
     if pixels.len() != WIDTH * HEIGHT {
         return Err("Invalid window buffer dimensions");
     }
@@ -64,13 +72,12 @@ mod tests {
             Screen::Setting(Setting::DeviceInfo),
         ] {
             pixels.fill(u32::MAX);
-            draw_preview(
-                screen,
-                Levels::default(),
-                &Wifi::default().view(),
-                &mut pixels,
-            )
-            .unwrap();
+            let wifi = Wifi::default();
+            if screen == Screen::Clock {
+                draw_clock(Face::new(None, &wifi), &mut pixels).unwrap();
+            } else {
+                draw_preview(screen, Levels::default(), &wifi.view(), &mut pixels).unwrap();
+            }
             assert!(!pixels.contains(&u32::MAX));
             assert_ne!(pixels[HEIGHT / 2 * WIDTH + WIDTH / 2], 0);
             for (i, &pixel) in pixels.iter().enumerate() {

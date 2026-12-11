@@ -169,6 +169,10 @@ impl Wifi {
         self.enabled
     }
 
+    pub fn is_connected(&self) -> bool {
+        self.connected.is_some()
+    }
+
     pub fn revision(&self) -> u32 {
         self.revision
     }

@@ -1,3 +1,4 @@
+pub mod clock;
 pub mod levels;
 pub mod preview;
 pub mod ui;

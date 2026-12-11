@@ -2,11 +2,12 @@ mod settings;
 mod ui;
 
 use minifb::{Key, KeyRepeat, Window, WindowOptions};
+use rauna_app::clock::Face;
 use rauna_app::levels::Level;
 use rauna_app::ui::{DISPLAY_SIZE, Navigation, Point, Screen};
 use rauna_app::wifi::{Network, Security};
 use rauna_renderer::{AlignedAsset, HEIGHT, Renderer, WIDTH};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime};
 
 const FOX_BYTES: &[u8; include_bytes!("../../assets/Fox.a3d").len()] =
     include_bytes!("../../assets/Fox.a3d");
@@ -70,6 +71,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut connection = None;
     let mut mouse = ui::MouseInput::default();
     let mut previous_screen = Screen::Main;
+    let mut previous_clock = None;
     let mut previous_time = Instant::now();
     while window.is_open() && !window.is_key_down(Key::Escape) {
         let now = Instant::now();
@@ -114,6 +116,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         let wifi = navigation.wifi();
         let current = navigation.screen();
+        let clock = (current == Screen::Clock).then(|| Face::new(Some(SystemTime::now()), wifi));
         let levels = navigation.levels();
         let committed = navigation.committed_levels();
         if committed != previous_committed || wifi.enabled() != previous_wifi {
@@ -145,11 +148,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         } else if current != previous_screen
             || levels != previous_levels
             || wifi.revision() != wifi_revision
+            || clock != previous_clock
         {
-            ui::draw_preview(current, levels, &wifi.view(), &mut screen)?;
+            if let Some(face) = clock {
+                ui::draw_clock(face, &mut screen)?;
+            } else {
+                ui::draw_preview(current, levels, &wifi.view(), &mut screen)?;
+            }
         }
         wifi_revision = wifi.revision();
         previous_screen = current;
+        previous_clock = clock;
         previous_levels = levels;
 
         let brightness = u32::from(levels.get(Level::Brightness));

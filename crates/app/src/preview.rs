@@ -1,5 +1,6 @@
 use miniz_oxide::inflate::decompress_to_vec_zlib_with_limit;
 
+use crate::clock::Face;
 use crate::levels::{Level, Levels, STEP};
 use crate::ui::{DISPLAY_SIZE, Screen, Setting};
 use crate::wifi::{Scan, Security, Setup, WifiView};
@@ -9,13 +10,20 @@ const ROW_BYTES: usize = DISPLAY_SIZE as usize * 2;
 const FRAME_BYTES: usize = ROW_BYTES * DISPLAY_SIZE as usize;
 const SLIDER_X: usize = 76;
 const SLIDER_ROW_BYTES: usize = 314 * 2;
+const CLOCK_BACKGROUND: &[u8] = include_bytes!("../../../assets/ui/clock.rgb565.zlib");
 pub const SLIDER_ROWS: std::ops::Range<usize> = 120..312;
+
+pub fn decode_clock(face: Face) -> Result<Vec<u8>, &'static str> {
+    let mut frame = decode_background(CLOCK_BACKGROUND)?;
+    face.draw(&mut frame);
+    Ok(frame)
+}
 
 /// Decodes a screen into full-screen little-endian RGB565 pixels.
 pub fn decode(screen: Screen, levels: Levels, wifi: &WifiView) -> Result<Vec<u8>, &'static str> {
     let source = match screen {
         Screen::Main => return Err("The main screen requires the 3D renderer"),
-        Screen::Clock => include_bytes!("../../../assets/ui/clock.rgb565.zlib").as_slice(),
+        Screen::Clock => CLOCK_BACKGROUND,
         Screen::Settings => include_bytes!("../../../assets/ui/settings.rgb565.zlib").as_slice(),
         Screen::Messages => include_bytes!("../../../assets/ui/messages.rgb565.zlib").as_slice(),
         Screen::Setting(Setting::Wifi) if wifi.connected.is_some() => {
@@ -67,11 +75,7 @@ pub fn decode(screen: Screen, levels: Levels, wifi: &WifiView) -> Result<Vec<u8>
         }
     };
 
-    let mut rgb565 = decompress_to_vec_zlib_with_limit(source, FRAME_BYTES)
-        .map_err(|_| "Failed to decode UI preview")?;
-    if rgb565.len() != FRAME_BYTES {
-        return Err("Invalid UI preview dimensions");
-    }
+    let mut rgb565 = decode_background(source)?;
     if let Some(level) = screen.level() {
         update_level(&mut rgb565, level, levels)?;
     }
@@ -146,6 +150,15 @@ pub fn decode(screen: Screen, levels: Levels, wifi: &WifiView) -> Result<Vec<u8>
     Ok(rgb565)
 }
 
+fn decode_background(source: &[u8]) -> Result<Vec<u8>, &'static str> {
+    let rgb565 = decompress_to_vec_zlib_with_limit(source, FRAME_BYTES)
+        .map_err(|_| "Failed to decode UI preview")?;
+    if rgb565.len() != FRAME_BYTES {
+        return Err("Invalid UI preview dimensions");
+    }
+    Ok(rgb565)
+}
+
 fn draw_network_text(frame: &mut [u8], start_x: usize, start_y: usize, text: &str) {
     const GLYPHS: &[u8; 95 * 12 * 22] = include_bytes!("../../../assets/ui/ssid-glyphs.bin");
     for (column, character) in text.chars().enumerate() {
@@ -155,25 +168,29 @@ fn draw_network_text(frame: &mut [u8], start_x: usize, start_y: usize, text: &st
             b'?' as usize
         };
         let glyph = (code - b' ' as usize) * 12 * 22;
-        for (row, pixels) in GLYPHS[glyph..glyph + 12 * 22]
-            .as_chunks::<12>()
-            .0
-            .iter()
-            .enumerate()
-        {
-            for (x, &opacity) in pixels.iter().enumerate() {
-                let opacity = u16::from(opacity);
-                if opacity == 0 {
-                    continue;
-                }
-                let at = ((start_y + row) * DISPLAY_SIZE as usize + start_x + column * 12 + x) * 2;
-                let bg = u16::from_le_bytes([frame[at], frame[at + 1]]);
-                let blend = |back, ink| (back * (31 - opacity) + ink * opacity + 15) / 31;
-                let r = blend(bg >> 11, 29);
-                let g = blend((bg >> 5) & 63, 55);
-                let b = blend(bg & 31, 23);
-                frame[at..at + 2].copy_from_slice(&((r << 11) | (g << 5) | b).to_le_bytes());
+        draw_mask::<12>(
+            frame,
+            start_x + column * 12,
+            start_y,
+            &GLYPHS[glyph..glyph + 12 * 22],
+        );
+    }
+}
+
+pub(crate) fn draw_mask<const WIDTH: usize>(frame: &mut [u8], x: usize, y: usize, mask: &[u8]) {
+    for (row, pixels) in mask.as_chunks::<WIDTH>().0.iter().enumerate() {
+        for (column, &opacity) in pixels.iter().enumerate() {
+            let opacity = u16::from(opacity);
+            if opacity == 0 {
+                continue;
             }
+            let at = (y + row) * ROW_BYTES + (x + column) * 2;
+            let bg = u16::from_le_bytes([frame[at], frame[at + 1]]);
+            let blend = |back, ink| (back * (31 - opacity) + ink * opacity + 15) / 31;
+            let r = blend(bg >> 11, 29);
+            let g = blend((bg >> 5) & 63, 55);
+            let b = blend(bg & 31, 23);
+            frame[at..at + 2].copy_from_slice(&((r << 11) | (g << 5) | b).to_le_bytes());
         }
     }
 }
@@ -188,7 +205,7 @@ fn truncate(text: &str, max: usize) -> String {
     }
 }
 
-fn centered(frame: &mut [u8], y: usize, text: &str) {
+pub(crate) fn centered(frame: &mut [u8], y: usize, text: &str) {
     draw_network_text(
         frame,
         (DISPLAY_SIZE as usize - text.chars().count() * 12) / 2,

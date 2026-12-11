@@ -13,14 +13,18 @@ func readSvg(_ name: String) throws -> String {
 func renderRGB565(_ svg: String) throws -> [UInt8] {
     var rect = NSRect(x: 0, y: 0, width: size, height: size)
     let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
-    guard let image = NSImage(data: Data(svg.utf8))?.cgImage(
-        forProposedRect: &rect, context: nil, hints: nil
-    ), image.width == size, image.height == size,
-    let bitmap = CGContext(
+    guard let bitmap = CGContext(
         data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: size * 4,
         space: colorSpace,
         bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue
     ), let pixels = bitmap.data?.assumingMemoryBound(to: UInt8.self) else {
+        throw CocoaError(.fileReadCorruptFile)
+    }
+    // Use the bitmap context so AppKit chooses the device resolution, even on a Retina Mac.
+    let context = NSGraphicsContext(cgContext: bitmap, flipped: false)
+    guard let image = NSImage(data: Data(svg.utf8))?.cgImage(
+        forProposedRect: &rect, context: context, hints: nil
+    ) else {
         throw CocoaError(.fileReadCorruptFile)
     }
 
@@ -50,9 +54,15 @@ func compress(_ rgb565: [UInt8]) throws -> Data {
 }
 
 func writePreview(_ name: String, svg: String) throws {
-    try compress(renderRGB565(svg)).write(
-        to: output.appendingPathComponent(name + ".rgb565.zlib"), options: .atomic
-    )
+    do {
+        try compress(renderRGB565(svg)).write(
+            to: output.appendingPathComponent(name + ".rgb565.zlib"), options: .atomic
+        )
+    } catch {
+        throw NSError(domain: "UI preview", code: 1, userInfo: [
+            NSLocalizedDescriptionKey: "Failed to generate \(name): \(error)"
+        ])
+    }
 }
 
 let clock = try readSvg("clock")
@@ -92,7 +102,19 @@ let messages = """
 """
 
 try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
-try writePreview("clock", svg: clock)
+try writePreview("clock", svg: """
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="466" height="466" viewBox="0 0 466 466">
+\(frame)
+<g font-family="sans-serif" text-anchor="middle">
+    <text x="233" y="84" font-size="17" letter-spacing="3" fill="#b7cbb9">LIL</text>
+    <text x="233" y="151" font-size="60" fill="#eddfb9">--:--</text>
+    <text x="233" y="192" font-size="15" fill="#a5c4b0">暦の起点未設定</text>
+    <path d="M69 238 H219 M247 238 H397" fill="none" stroke="#b6a67c" stroke-width=".8"/>
+    <path d="M233 233 L238 238 L233 243 L228 238Z" fill="#ceba8b"/>
+    <text x="233" y="266" font-size="14" letter-spacing="3" fill="#aebfb5">JAPAN</text>
+</g>
+</svg>
+""")
 try writePreview("settings", svg: rootScreen(title: "設定", content: settings))
 try writePreview("messages", svg: rootScreen(title: "メッセージ", content: messages))
 for name in ["brightness", "volume", "device_info"] {
@@ -219,29 +241,40 @@ for (name, label) in [("networks", ""), ("networks_searching", "検索中…"),
     try writePreview(name, svg: rootScreen(title: "接続先", content: content))
 }
 
-// ASCII glyph masks for SSIDs. Runtime places them over the network rows.
-let cellWidth = 12
-let cellHeight = 22
-let glyphs = (32...126).map { code in
-    let index = code - 32
-    let char = String(UnicodeScalar(code)!).replacingOccurrences(of: "&", with: "&amp;")
-        .replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
-    return "<text x=\"\(index % 16 * cellWidth + cellWidth / 2)\" y=\"\(index / 16 * cellHeight + 17)\">\(char)</text>"
-}.joined()
-let glyphFrame = try renderRGB565("""
-<svg xmlns="http://www.w3.org/2000/svg" width="466" height="466" viewBox="0 0 466 466">
-<g font-family="Menlo" font-size="17" text-anchor="middle" fill="white">\(glyphs)</g></svg>
-""")
-var masks = Data()
-for index in 0..<95 {
-    for y in 0..<cellHeight {
-        let start = (((index / 16 * cellHeight + y) * size) + index % 16 * cellWidth) * 2
-        for x in 0..<cellWidth {
-            masks.append(glyphFrame[start + x * 2 + 1] >> 3)
+// Each cell is stored in display row order using 5-bit opacity.
+func writeMasks(
+    _ name: String, labels: [String], cellWidth: Int, cellHeight: Int, columns: Int,
+    font: String, fontSize: Int, baseline: Int
+) throws {
+    let glyphs = labels.enumerated().map { index, label in
+        let text = label.replacingOccurrences(of: "&", with: "&amp;")
+            .replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
+        let x = index % columns * cellWidth + cellWidth / 2
+        let y = index / columns * cellHeight + baseline
+        return "<text x=\"\(x)\" y=\"\(y)\">\(text)</text>"
+    }.joined()
+    let glyphFrame = try renderRGB565("""
+    <svg xmlns="http://www.w3.org/2000/svg" width="466" height="466" viewBox="0 0 466 466">
+    <g font-family="\(font)" font-size="\(fontSize)" text-anchor="middle" fill="white">\(glyphs)</g></svg>
+    """)
+    var masks = Data()
+    for index in labels.indices {
+        for y in 0..<cellHeight {
+            let start = (((index / columns * cellHeight + y) * size) + index % columns * cellWidth) * 2
+            for x in 0..<cellWidth {
+                masks.append(glyphFrame[start + x * 2 + 1] >> 3)
+            }
         }
     }
+    try masks.write(to: output.appendingPathComponent(name + ".bin"), options: .atomic)
 }
-try masks.write(to: output.appendingPathComponent("ssid-glyphs.bin"), options: .atomic)
+
+try writeMasks("ssid-glyphs", labels: (32...126).map { String(UnicodeScalar($0)!) },
+               cellWidth: 12, cellHeight: 22, columns: 16, font: "Menlo", fontSize: 17, baseline: 17)
+try writeMasks("clock-digits", labels: Array("0123456789:-").map(String.init),
+               cellWidth: 40, cellHeight: 64, columns: 10, font: "Menlo", fontSize: 62, baseline: 54)
+try writeMasks("clock-weekdays", labels: Array("月火水木金土日").map { "\($0)曜日" },
+               cellWidth: 64, cellHeight: 24, columns: 7, font: "sans-serif", fontSize: 15, baseline: 17)
 
 let keyBoxes = (0..<9).map { index in
     let x = 96 + index % 3 * 94

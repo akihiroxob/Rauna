@@ -4,6 +4,7 @@ mod touch;
 mod wifi;
 
 use display::Display;
+use rauna_app::clock::Face;
 use rauna_app::levels::Level;
 use rauna_app::preview;
 use rauna_app::ui::{Navigation, Screen};
@@ -14,9 +15,10 @@ use esp_idf_svc::sys::{
     MALLOC_CAP_8BIT, MALLOC_CAP_INTERNAL, MALLOC_CAP_SPIRAM, heap_caps_get_free_size,
 };
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime};
 
 static FOX: AlignedAsset<{ include_bytes!("../../assets/Fox.a3d").len() }> =
     AlignedAsset(*include_bytes!("../../assets/Fox.a3d"));
@@ -57,10 +59,12 @@ fn main() {
     let settings_store = settings_store.map(|store| Arc::new(Mutex::new(store)));
     let navigation = Arc::new(Mutex::new(initial_navigation));
     let peripherals = Peripherals::take().expect("Peripherals unavailable");
+    let clock_synced = Arc::new(AtomicBool::new(false));
     let wifi_available = match wifi::start(
         peripherals.modem,
         Arc::clone(&navigation),
         settings_store.clone(),
+        Arc::clone(&clock_synced),
     ) {
         Ok(()) => true,
         Err(error) => {
@@ -77,6 +81,7 @@ fn main() {
     let mut previous_committed = initial;
     let mut previous_wifi = wifi_initial;
     let mut wifi_revision = 0;
+    let mut previous_clock = None;
     let mut preview_frame = Vec::new();
 
     let mut previous_time = Instant::now();
@@ -90,7 +95,7 @@ fn main() {
 
         previous_time = now;
 
-        let (screen, levels, committed, wifi_enabled, wifi_view) = {
+        let (screen, levels, committed, wifi_enabled, wifi_view, clock) = {
             let mut nav = navigation.lock().unwrap();
             if !wifi_available {
                 if let Some(request) = nav.wifi().request() {
@@ -102,7 +107,11 @@ fn main() {
             }
             let screen = nav.screen();
             let wifi = nav.wifi();
-            let redraw = screen != previous_screen
+            let clock = (screen == Screen::Clock).then(|| {
+                let time = clock_synced.load(Ordering::Relaxed).then(SystemTime::now);
+                Face::new(time, wifi)
+            });
+            let redraw = (screen != previous_screen && clock.is_none())
                 || (matches!(
                     screen,
                     Screen::WifiNetworks
@@ -115,6 +124,7 @@ fn main() {
                 nav.committed_levels(),
                 wifi.enabled(),
                 redraw.then(|| wifi.view()),
+                clock,
             )
         };
 
@@ -160,9 +170,15 @@ fn main() {
                 .expect("Rendering failed");
 
             frames += 1;
-        } else if let Some(wifi) = wifi_view {
-            wifi_revision = wifi.revision;
-            let next = preview::decode(screen, levels, &wifi).expect("Decoding preview failed");
+        } else if wifi_view.is_some() || clock != previous_clock && clock.is_some() {
+            let next = if let Some(face) = clock {
+                preview::decode_clock(face)
+            } else {
+                let wifi = wifi_view.unwrap();
+                wifi_revision = wifi.revision;
+                preview::decode(screen, levels, &wifi)
+            }
+            .expect("Decoding preview failed");
             if screen == previous_screen {
                 display.draw_changed_rows(&preview_frame, &next);
             } else {
@@ -176,6 +192,7 @@ fn main() {
                 .expect("Updating slider failed");
             display.draw_preview_rows(&preview_frame, preview::SLIDER_ROWS);
         }
+        previous_clock = clock;
         previous_levels = levels;
 
         if screen != previous_screen {

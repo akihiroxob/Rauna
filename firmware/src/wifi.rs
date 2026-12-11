@@ -1,6 +1,7 @@
 use esp_idf_svc::eventloop::EspSystemEventLoop;
 use esp_idf_svc::hal::modem::Modem;
 use esp_idf_svc::nvs::EspDefaultNvs;
+use esp_idf_svc::sntp::{EspSntp, SntpConf};
 use esp_idf_svc::sys::{
     ESP_ERR_INVALID_ARG, EspError, esp_wifi_set_storage, wifi_storage_t_WIFI_STORAGE_RAM,
 };
@@ -9,6 +10,7 @@ use esp_idf_svc::wifi::{
 };
 use rauna_app::ui::Navigation;
 use rauna_app::wifi::{Credentials, Network, Security};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -17,6 +19,7 @@ pub fn start(
     modem: Modem<'static>,
     nav: Arc<Mutex<Navigation>>,
     store: Option<Arc<Mutex<EspDefaultNvs>>>,
+    clock_synced: Arc<AtomicBool>,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let mut device = EspWifi::new(modem, EspSystemEventLoop::take()?, None)?;
     EspError::convert(unsafe { esp_wifi_set_storage(wifi_storage_t_WIFI_STORAGE_RAM) })?;
@@ -24,15 +27,21 @@ pub fn start(
     thread::Builder::new()
         .name("rauna-wifi".into())
         .stack_size(8192)
-        .spawn(move || worker(&mut device, &nav, store.as_deref()))?;
+        .spawn(move || worker(&mut device, &nav, store.as_deref(), clock_synced))?;
     Ok(())
 }
 
-fn worker(device: &mut EspWifi<'_>, nav: &Mutex<Navigation>, store: Option<&Mutex<EspDefaultNvs>>) {
+fn worker(
+    device: &mut EspWifi<'_>,
+    nav: &Mutex<Navigation>,
+    store: Option<&Mutex<EspDefaultNvs>>,
+    clock_synced: Arc<AtomicBool>,
+) {
     let mut enabled_before = false;
     let mut scan = None::<(u32, Instant)>;
     let mut connecting = None::<(u32, Instant)>;
     let mut linked = false;
+    let mut sntp = None;
 
     loop {
         let (enabled, scan_request, connect_id, new_attempt) = {
@@ -54,6 +63,7 @@ fn worker(device: &mut EspWifi<'_>, nav: &Mutex<Navigation>, store: Option<&Mute
             scan = None;
             connecting = None;
             linked = false;
+            drop(sntp.take());
             let _ = device.stop();
             println!("Wi-Fi stopped");
         }
@@ -68,6 +78,7 @@ fn worker(device: &mut EspWifi<'_>, nav: &Mutex<Navigation>, store: Option<&Mute
             }
             if let Some(attempt) = new_attempt {
                 linked = false;
+                drop(sntp.take());
                 scan = None;
                 match begin_connection(device, &attempt.credentials) {
                     Ok(()) => {
@@ -89,6 +100,17 @@ fn worker(device: &mut EspWifi<'_>, nav: &Mutex<Navigation>, store: Option<&Mute
                     linked = finish(nav, store, id, true);
                     if linked {
                         println!("Wi-Fi connected and obtained an IPv4 address");
+                        let synced = Arc::clone(&clock_synced);
+                        match EspSntp::new_with_callback(&SntpConf::default(), move |_| {
+                            if !synced.swap(true, Ordering::Relaxed) {
+                                println!("Clock synchronized via SNTP");
+                            }
+                        }) {
+                            Ok(service) => sntp = Some(service),
+                            Err(error) => {
+                                println!("Clock synchronization could not start: {error}")
+                            }
+                        }
                     } else {
                         let _ = device.stop();
                     }
@@ -102,6 +124,7 @@ fn worker(device: &mut EspWifi<'_>, nav: &Mutex<Navigation>, store: Option<&Mute
             } else {
                 if linked && device.is_connected() == Ok(false) {
                     linked = false;
+                    drop(sntp.take());
                     nav.lock().unwrap().wifi_mut().disconnected();
                 }
                 update_scan(device, nav, scan_request, &mut scan);
