@@ -105,8 +105,8 @@ class FreeRtosExecutor final : public IJobExecutor
             {
             _stop.store(true, std::memory_order_release);
             for (int i = 0; i < _nbTasks; i++) xSemaphoreGive(_startSem);
-            // Workers exit on their own; give them a tick to unwind.
-            vTaskDelay(1);
+            // Wait for every worker to stop using the executor and its semaphores.
+            for (int i = 0; i < _nbTasks; i++) xSemaphoreTake(_doneSem, portMAX_DELAY);
             if (_startSem) vSemaphoreDelete(_startSem);
             if (_doneSem)  vSemaphoreDelete(_doneSem);
             }
@@ -154,7 +154,11 @@ class FreeRtosExecutor final : public IJobExecutor
             for (;;)
                 {
                 xSemaphoreTake(_startSem, portMAX_DELAY);
-                if (_stop.load(std::memory_order_acquire)) break;
+                if (_stop.load(std::memory_order_acquire))
+                    {
+                    xSemaphoreGive(_doneSem);
+                    break;
+                    }
 
                 const int myPart = _nextPart.fetch_add(1, std::memory_order_acq_rel);
                 if (myPart < _parts)

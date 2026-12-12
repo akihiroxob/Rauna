@@ -54,10 +54,11 @@ impl Renderer {
     }
 
     /// Delivers full-width RGB565 rows in native byte order. A tile can only
-    /// be borrowed until its callback returns.
+    /// be borrowed until its callback returns. Tile callbacks are serialized
+    /// and joined before this method returns, but can run on a render worker.
     pub fn render<F>(&mut self, dt_ms: f32, output: F) -> Result<(), &'static str>
     where
-        F: FnMut(usize, usize, &[u16]),
+        F: FnMut(usize, usize, &[u16]) + Send,
     {
         struct Output<F> {
             draw: F,
@@ -66,10 +67,10 @@ impl Renderer {
 
         extern "C" fn tile<F>(user: *mut c_void, pixels: *const u16, y: i32, rows: i32)
         where
-            F: FnMut(usize, usize, &[u16]),
+            F: FnMut(usize, usize, &[u16]) + Send,
         {
-            // The bridge calls synchronously on the rendering thread with
-            // non-null, full-width tiles whose bounds it has already checked.
+            // The bridge serializes access to the Send callback and checks
+            // that each tile is non-null, full-width and in bounds.
             let output = unsafe { &mut *user.cast::<Output<F>>() };
             if output.panic.is_none() {
                 let pixels = unsafe { slice::from_raw_parts(pixels, WIDTH * rows as usize) };

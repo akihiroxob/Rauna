@@ -6,7 +6,11 @@
 #include <new>
 
 #ifdef ESP_PLATFORM
+#include "backends/freertos/a3d_freertos_executor.h"
 #include "esp_heap_caps.h"
+#include "esp_timer.h"
+
+#include <mutex>
 #endif
 
 namespace {
@@ -23,6 +27,11 @@ using TileCallback = void (*)(
 );
 
 struct Renderer {
+#ifdef ESP_PLATFORM
+    a3d::FreeRtosExecutor executor{2, 8192, 5};
+    std::mutex bus;
+    uint32_t transfer_us = 0;
+#endif
     a3d::Viewer viewer;
 
     TileCallback callback = nullptr;
@@ -50,6 +59,18 @@ void release_memory(void* ptr) {
     heap_caps_free(ptr);
 }
 
+uint64_t now_us(void*) {
+    return esp_timer_get_time();
+}
+
+void lock_bus(void* user) {
+    static_cast<Renderer*>(user)->bus.lock();
+}
+
+void unlock_bus(void* user) {
+    static_cast<Renderer*>(user)->bus.unlock();
+}
+
 #endif
 
 void send_tile(
@@ -73,12 +94,18 @@ void send_tile(
         return;
     }
 
+#ifdef ESP_PLATFORM
+    const auto transfer_start = esp_timer_get_time();
+#endif
     renderer->callback(
         renderer->callback_user,
         pixels,
         y,
         h
     );
+#ifdef ESP_PLATFORM
+    renderer->transfer_us += esp_timer_get_time() - transfer_start;
+#endif
 }
 
 } // namespace
@@ -96,6 +123,9 @@ void* renderer_create(
     }
 
 #ifdef ESP_PLATFORM
+
+    renderer->viewer.setExecutor(renderer->executor);
+    renderer->viewer.setClock(now_us, nullptr);
 
     renderer->viewer.setAllocator(
         alloc_internal,
@@ -116,6 +146,10 @@ void* renderer_create(
     display.user = renderer;
     display.sendTile = send_tile;
     display.swapBytes = false;
+#ifdef ESP_PLATFORM
+    display.lockBus = lock_bus;
+    display.unlockBus = unlock_bus;
+#endif
 
     a3d::ViewerConfig config{};
     config.tileHeight = TILE_ROWS;
@@ -161,8 +195,22 @@ int renderer_render(
     renderer->callback = callback;
     renderer->callback_user = user;
     renderer->failed = false;
+#ifdef ESP_PLATFORM
+    renderer->transfer_us = 0;
+#endif
 
     renderer->viewer.frame(dt_ms);
+
+#ifdef ESP_PLATFORM
+    const auto& stats = renderer->viewer.stats();
+    if (stats.frames % 60 == 0) {
+        ESP_LOGI("rauna-renderer",
+                 "Frame %u us | pose %u | skin %u | bin %u | draw+blit %u | transfer %u",
+                 static_cast<unsigned>(stats.frameUs), static_cast<unsigned>(stats.animUs),
+                 static_cast<unsigned>(stats.skinUs), static_cast<unsigned>(stats.binUs),
+                 static_cast<unsigned>(stats.drawUs), static_cast<unsigned>(renderer->transfer_us));
+    }
+#endif
 
     renderer->callback = nullptr;
     renderer->callback_user = nullptr;
