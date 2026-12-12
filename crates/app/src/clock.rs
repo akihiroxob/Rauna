@@ -60,7 +60,7 @@ fn rauna_date(japan: NaiveDate) -> (i32, RaunaDay) {
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub struct Face {
-    unix_minute: Option<i64>,
+    unix_second: Option<i64>,
     wifi_connected: bool,
     battery: Option<u8>,
 }
@@ -68,10 +68,9 @@ pub struct Face {
 impl Face {
     pub fn new(now: Option<SystemTime>, wifi: &Wifi) -> Self {
         Self {
-            unix_minute: now
+            unix_second: now
                 .and_then(|now| now.duration_since(UNIX_EPOCH).ok())
-                .and_then(|elapsed| i64::try_from(elapsed.as_secs()).ok())
-                .map(|seconds| seconds / 60),
+                .and_then(|elapsed| i64::try_from(elapsed.as_secs()).ok()),
             wifi_connected: wifi.is_connected(),
             battery: None,
         }
@@ -84,16 +83,23 @@ impl Face {
 
     fn japan_time(self) -> Option<DateTime<FixedOffset>> {
         let jst = FixedOffset::east_opt(9 * 60 * 60).unwrap();
-        self.unix_minute
-            .and_then(|minute| DateTime::from_timestamp_secs(minute * 60))
+        self.unix_second
+            .and_then(DateTime::from_timestamp_secs)
             .map(|utc| utc.with_timezone(&jst))
     }
 
     pub(crate) fn draw(self, frame: &mut [u8]) {
         let local = self.japan_time();
         let time = local.map_or_else(
-            || "--:--".into(),
-            |date| format!("{:02}:{:02}", date.hour(), date.minute()),
+            || "--:--:--".into(),
+            |date| {
+                format!(
+                    "{:02}:{:02}:{:02}",
+                    date.hour(),
+                    date.minute(),
+                    date.second()
+                )
+            },
         );
         label::<64, 26>(frame, (233, 53), ELA_LABELS, 7, WEEKDAY_INK);
         label::<64, 26>(frame, (319, 196), ELA_LABELS, 8, ELA_GOLD);
@@ -166,10 +172,8 @@ impl Face {
             label::<64, 24>(frame, (184, 367), JAPAN_WEEKDAYS, weekday, WEEKDAY_INK);
         }
 
-        let rauna_moon = |days| {
-            self.unix_minute
-                .map(|minute| cycle(minute, RAUNA_NEW_MOON, days))
-        };
+        let lunar_minute = self.unix_second.map(|second| second / 60);
+        let rauna_moon = |days| lunar_minute.map(|minute| cycle(minute, RAUNA_NEW_MOON, days));
         moon(
             frame,
             (319, 180),
@@ -189,8 +193,7 @@ impl Face {
             (345, 354),
             17,
             rgb(221, 225, 214),
-            self.unix_minute
-                .map(|minute| cycle(minute, JAPAN_NEW_MOON, 29.53059)),
+            lunar_minute.map(|minute| cycle(minute, JAPAN_NEW_MOON, 29.53059)),
         );
 
         label::<32, 28>(frame, (195, 408), STATUS_ICONS, 0, STATUS_INK);
@@ -233,8 +236,14 @@ fn text<const W: usize, const H: usize>(
     text: &str,
     color: u16,
 ) {
-    // The middle dot is narrower than a digit in both date atlases.
-    let advance = |character| if character == '·' { W / 2 } else { W };
+    // The separators need less space than the digits around them.
+    let advance = |character| {
+        if matches!(character, '·' | ':') {
+            W / 2
+        } else {
+            W
+        }
+    };
     let mut left = x - text.chars().map(advance).sum::<usize>() / 2;
     for character in text.chars() {
         let width = advance(character);
@@ -315,7 +324,10 @@ mod tests {
             .and_utc();
         let instant = UNIX_EPOCH + Duration::from_secs(utc.timestamp() as u64);
         let before = Face::new(Some(instant), &wifi);
-        assert!(before == Face::new(Some(instant + Duration::from_secs(59)), &wifi));
+        assert!(before == Face::new(Some(instant + Duration::from_millis(999)), &wifi));
+        let next_second = Face::new(Some(instant + Duration::from_secs(1)), &wifi);
+        assert!(before != next_second);
+        assert_eq!(next_second.japan_time().unwrap().second(), 1);
         let after = Face::new(Some(instant + Duration::from_secs(60)), &wifi);
         assert!(before != after);
         let before = before.japan_time().unwrap();
