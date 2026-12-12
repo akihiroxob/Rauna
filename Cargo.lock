@@ -400,6 +400,7 @@ name = "rauna-renderer"
 version = "0.1.0"
 dependencies = [
  "cc",
+ "rauna-app",
 ]
 
 [[package]]

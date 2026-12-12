@@ -15,8 +15,6 @@
 
 namespace {
 
-constexpr int WIDTH = 466;
-constexpr int HEIGHT = 466;
 constexpr int TILE_ROWS = 16;
 
 using TileCallback = void (*)(
@@ -33,6 +31,7 @@ struct Renderer {
     uint32_t transfer_us = 0;
 #endif
     a3d::Viewer viewer;
+    int size = 0;
 
     TileCallback callback = nullptr;
     void* callback_user = nullptr;
@@ -87,9 +86,9 @@ void send_tile(
         return;
     }
 
-    if (!pixels || x != 0 || w != WIDTH ||
+    if (!pixels || x != 0 || w != renderer->size ||
         y < 0 || h <= 0 || h > TILE_ROWS ||
-        y > HEIGHT - h) {
+        y > renderer->size - h) {
         renderer->failed = true;
         return;
     }
@@ -114,7 +113,8 @@ extern "C" {
 
 void* renderer_create(
     const uint8_t* model,
-    size_t model_size
+    size_t model_size,
+    int viewport_size
 ) {
     auto* renderer = new (std::nothrow) Renderer();
 
@@ -141,8 +141,9 @@ void* renderer_create(
 
     a3d::Display display{};
 
-    display.width = WIDTH;
-    display.height = HEIGHT;
+    renderer->size = viewport_size;
+    display.width = viewport_size;
+    display.height = viewport_size;
     display.user = renderer;
     display.sendTile = send_tile;
     display.swapBytes = false;

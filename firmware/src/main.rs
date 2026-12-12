@@ -8,8 +8,9 @@ use display::Display;
 use rauna_app::clock::Face;
 use rauna_app::levels::Level;
 use rauna_app::preview;
+use rauna_app::room::{Occupancy, RoomState};
 use rauna_app::ui::{Navigation, Screen};
-use rauna_renderer::{HEIGHT, Renderer};
+use rauna_renderer::{HEIGHT, room::Room};
 
 use esp_idf_svc::hal::peripherals::Peripherals;
 use esp_idf_svc::sys::{
@@ -43,8 +44,8 @@ fn main() {
     );
     println!("Display initialized");
 
-    let mut renderer = Renderer::milna_home().expect("Renderer initialization failed");
-    println!("Renderer initialized: Milna (home outfit)");
+    let mut room = Room::new().expect("Room initialization failed");
+    println!("Room background initialized");
 
     let mut initial_navigation = Navigation::new(initial, wifi_initial);
     if let Some(store) = &settings_store {
@@ -98,6 +99,7 @@ fn main() {
     let mut previous_time = Instant::now();
     let mut stats_time = Instant::now();
     let mut frames = 0u32;
+    let mut previous_room_state = None;
 
     loop {
         let now = Instant::now();
@@ -106,6 +108,7 @@ fn main() {
 
         previous_time = now;
         let battery_percent = battery.as_mut().and_then(|sensor| sensor.update(now));
+        let wall_time = clock_synced.load(Ordering::Relaxed).then(SystemTime::now);
 
         let (screen, levels, committed, wifi_enabled, wifi_view, clock) = {
             let mut nav = navigation.lock().unwrap();
@@ -119,10 +122,8 @@ fn main() {
             }
             let screen = nav.screen();
             let wifi = nav.wifi();
-            let clock = (screen == Screen::Clock).then(|| {
-                let time = clock_synced.load(Ordering::Relaxed).then(SystemTime::now);
-                Face::new(time, wifi).with_battery(battery_percent)
-            });
+            let clock = (screen == Screen::Clock)
+                .then(|| Face::new(wall_time, wifi).with_battery(battery_percent));
             let redraw = (screen != previous_screen && clock.is_none())
                 || (matches!(
                     screen,
@@ -175,13 +176,29 @@ fn main() {
             if previous_screen != Screen::Main {
                 preview_frame = Vec::new();
             }
-            renderer
-                .render(dt_ms, |y, rows, pixels| {
-                    display.draw_rows(y, rows, pixels);
-                })
-                .expect("Rendering failed");
-
-            frames += 1;
+            let state = wall_time.map_or(
+                RoomState {
+                    occupancy: Occupancy::Present,
+                    night: false,
+                },
+                RoomState::at,
+            );
+            let updated = room.draw(state, dt_ms).expect("Room rendering failed");
+            let rows = if previous_screen != Screen::Main {
+                0..HEIGHT
+            } else {
+                updated
+            };
+            if previous_room_state != Some(state) {
+                println!("Room: {:?}", state.occupancy);
+                previous_room_state = Some(state);
+                frames = 0;
+                stats_time = Instant::now();
+            }
+            if !rows.is_empty() {
+                display.draw_preview_rows(room.frame(), rows);
+                frames += 1;
+            }
         } else if wifi_view.is_some() || clock != previous_clock && clock.is_some() {
             let next = if let Some(face) = clock {
                 preview::decode_clock(face)
@@ -216,7 +233,7 @@ fn main() {
 
         let elapsed = stats_time.elapsed().as_secs_f32();
 
-        if screen == Screen::Main && elapsed >= 1.0 {
+        if screen == Screen::Main && frames > 0 && elapsed >= 1.0 {
             let fps = frames as f32 / elapsed;
 
             let internal =
@@ -235,10 +252,14 @@ fn main() {
             stats_time = Instant::now();
         }
 
-        thread::sleep(Duration::from_millis(if screen == Screen::Main {
-            1
-        } else {
-            10
-        }));
+        thread::sleep(Duration::from_millis(
+            if screen == Screen::Main
+                && previous_room_state.is_some_and(|state| state.occupancy != Occupancy::Empty)
+            {
+                1
+            } else {
+                10
+            },
+        ));
     }
 }

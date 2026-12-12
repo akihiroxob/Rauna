@@ -3,6 +3,8 @@ use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 use std::ptr::NonNull;
 use std::slice;
 
+pub mod room;
+
 pub const WIDTH: usize = 466;
 pub const HEIGHT: usize = 466;
 pub const TILE_ROWS: usize = 16;
@@ -16,7 +18,7 @@ static MILNA_HOME: AlignedAsset<{ include_bytes!("../../../assets/MilnaHome.a3d"
 type TileCallback = extern "C" fn(*mut c_void, *const u16, i32, i32);
 
 unsafe extern "C" {
-    fn renderer_create(model: *const u8, model_size: usize) -> *mut c_void;
+    fn renderer_create(model: *const u8, model_size: usize, viewport_size: i32) -> *mut c_void;
     fn renderer_render(
         handle: *mut c_void,
         dt_ms: f32,
@@ -32,11 +34,16 @@ unsafe extern "C" {
 
 pub struct Renderer {
     handle: NonNull<c_void>,
+    size: usize,
 }
 
 impl Renderer {
     pub fn milna_home() -> Result<Self, &'static str> {
-        let renderer = Self::new(&MILNA_HOME.0)?;
+        Self::milna_home_at_size(WIDTH)
+    }
+
+    fn milna_home_at_size(size: usize) -> Result<Self, &'static str> {
+        let renderer = Self::at_size(&MILNA_HOME.0, size)?;
         // Leave room for root motion in the walking clip on the circular display.
         unsafe { renderer_frame_model(renderer.handle.as_ptr(), 1.55) };
         Ok(renderer)
@@ -45,13 +52,17 @@ impl Renderer {
     /// Opens an embedded A3D asset produced by the asset pipeline.
     /// The viewer borrows the asset bytes for its entire lifetime.
     pub fn new(model: &'static [u8]) -> Result<Self, &'static str> {
+        Self::at_size(model, WIDTH)
+    }
+
+    fn at_size(model: &'static [u8], size: usize) -> Result<Self, &'static str> {
         if model.is_empty() || model.as_ptr().align_offset(16) != 0 {
             return Err("A3D asset must be nonempty and 16-byte aligned");
         }
 
-        let handle = unsafe { renderer_create(model.as_ptr(), model.len()) };
+        let handle = unsafe { renderer_create(model.as_ptr(), model.len(), size as i32) };
         let handle = NonNull::new(handle).ok_or("Failed to open A3D asset")?;
-        Ok(Self { handle })
+        Ok(Self { handle, size })
     }
 
     /// Delivers full-width RGB565 rows in native byte order. A tile can only
@@ -64,6 +75,7 @@ impl Renderer {
         struct Output<F> {
             draw: F,
             panic: Option<Box<dyn std::any::Any + Send>>,
+            width: usize,
         }
 
         extern "C" fn tile<F>(user: *mut c_void, pixels: *const u16, y: i32, rows: i32)
@@ -74,7 +86,7 @@ impl Renderer {
             // that each tile is non-null, full-width and in bounds.
             let output = unsafe { &mut *user.cast::<Output<F>>() };
             if output.panic.is_none() {
-                let pixels = unsafe { slice::from_raw_parts(pixels, WIDTH * rows as usize) };
+                let pixels = unsafe { slice::from_raw_parts(pixels, output.width * rows as usize) };
                 output.panic = catch_unwind(AssertUnwindSafe(|| {
                     (output.draw)(y as usize, rows as usize, pixels);
                 }))
@@ -85,6 +97,7 @@ impl Renderer {
         let mut output = Output {
             draw: output,
             panic: None,
+            width: self.size,
         };
         let result = unsafe {
             renderer_render(

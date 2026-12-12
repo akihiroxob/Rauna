@@ -68,11 +68,14 @@ def write_schedule():
 
 
 def write_background():
-    with Image.open(WORLD / "assets" / "student-room.webp") as source:
+    with Image.open(OUTPUT / "milna-room.png") as source:
         background = ImageOps.fit(source.convert("RGB"), (466, 466), Image.Resampling.LANCZOS)
     pixels = bytearray()
-    for r, g, b in background.getdata():
-        rgb565 = ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3)
+    for index, (r, g, b) in enumerate(background.getdata()):
+        y, x = divmod(index, 466)
+        rgb565 = 0
+        if (2 * x + 1 - 466) ** 2 + (2 * y + 1 - 466) ** 2 <= 466 ** 2:
+            rgb565 = ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3)
         pixels.extend(rgb565.to_bytes(2, "little"))
     (OUTPUT / "background.rgb565.zlib").write_bytes(zlib.compress(pixels, level=9))
 

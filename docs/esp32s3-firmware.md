@@ -13,7 +13,7 @@ cargo build --locked --release
 ESPFLASH_PORT=/dev/cu.usbmodem101 cargo run --locked --release
 ```
 
-ファームウェアの書き込み後にシリアルモニターが開く。メイン画面には部屋着のミルナが表示され、待機のアニメーションを繰り返す。ログで FPS、内部 SRAM と PSRAM の空き容量を確認できる。
+ファームウェアの書き込み後にシリアルモニターが開く。時刻同期前は部屋着のミルナを表示する。時刻が合うと日課に沿って在室・空室・就寝を切り替え、シリアルログに `Room: Present`、`Room: Empty`、`Room: Sleeping` のいずれかを出す。ミルナの描画中は FPS、内部 SRAM と PSRAM の空き容量も確認できる。
 
 ## タッチ操作
 
