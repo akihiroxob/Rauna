@@ -10,6 +10,9 @@ pub const TILE_ROWS: usize = 16;
 #[repr(C, align(16))]
 pub struct AlignedAsset<const N: usize>(pub [u8; N]);
 
+static MILNA_HOME: AlignedAsset<{ include_bytes!("../../../assets/MilnaHome.a3d").len() }> =
+    AlignedAsset(*include_bytes!("../../../assets/MilnaHome.a3d"));
+
 type TileCallback = extern "C" fn(*mut c_void, *const u16, i32, i32);
 
 unsafe extern "C" {
@@ -22,6 +25,7 @@ unsafe extern "C" {
     ) -> i32;
     fn renderer_select_clip(handle: *mut c_void, index: u32) -> i32;
     fn renderer_orbit(handle: *mut c_void, yaw: f32, pitch: f32);
+    fn renderer_frame_model(handle: *mut c_void, margin: f32);
     fn renderer_destroy(handle: *mut c_void);
 }
 
@@ -30,6 +34,13 @@ pub struct Renderer {
 }
 
 impl Renderer {
+    pub fn milna_home() -> Result<Self, &'static str> {
+        let renderer = Self::new(&MILNA_HOME.0)?;
+        // Leave room for root motion in the walking clip on the circular display.
+        unsafe { renderer_frame_model(renderer.handle.as_ptr(), 1.55) };
+        Ok(renderer)
+    }
+
     /// Opens an embedded A3D asset produced by the asset pipeline.
     /// The viewer borrows the asset bytes for its entire lifetime.
     pub fn new(model: &'static [u8]) -> Result<Self, &'static str> {

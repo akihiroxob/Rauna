@@ -9,7 +9,7 @@ use rauna_app::clock::Face;
 use rauna_app::levels::Level;
 use rauna_app::preview;
 use rauna_app::ui::{Navigation, Screen};
-use rauna_renderer::{AlignedAsset, HEIGHT, Renderer};
+use rauna_renderer::{HEIGHT, Renderer};
 
 use esp_idf_svc::hal::peripherals::Peripherals;
 use esp_idf_svc::sys::{
@@ -20,9 +20,6 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime};
-
-static FOX: AlignedAsset<{ include_bytes!("../../assets/Fox.a3d").len() }> =
-    AlignedAsset(*include_bytes!("../../assets/Fox.a3d"));
 
 fn main() {
     esp_idf_svc::sys::link_patches();
@@ -46,9 +43,8 @@ fn main() {
     );
     println!("Display initialized");
 
-    let mut renderer = Renderer::new(&FOX.0).expect("Renderer initialization failed");
-    println!("Renderer initialized");
-    println!("Model size: {} bytes", FOX.0.len());
+    let mut renderer = Renderer::milna_home().expect("Renderer initialization failed");
+    println!("Renderer initialized: Milna (home outfit)");
 
     let mut initial_navigation = Navigation::new(initial, wifi_initial);
     if let Some(store) = &settings_store {

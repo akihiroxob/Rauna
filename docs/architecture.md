@@ -35,7 +35,17 @@ Mac には実機と同じ画面とジェスチャー判定を使う。円外の�
 
 ## ミルナ B18.4 の移植
 
-部屋着の `glb/lod2/home.glb` をローカルの `a3d/tools/a3d_gltf.py` で変換するところから始める。両環境に同じ生成物を渡し、元の B18.4 ビューアで中立表情、固定視点、代表クリップの姿勢とルート移動を比較する。座標・UV・ウェイトとクリップ対応を確認し、LOD1 は実機で描画時間、RAM、フラッシュ使用量を測って判断する。
+部屋着の `glb/lod2/home.glb` を変換した `assets/MilnaHome.a3d` を Mac と ESP32-S3 で使う。18ボーン、4,644三角形、256×256のテクスチャを含む。最初の確認には待機の `idle`、手を振る `wave`、移動する `walk` の3クリップを選んだ。歩く途中も円形画面に収まるよう、カメラの余白を取る。
+
+変換には `rauna-3d-lab` の A3D リビジョン `c007e425c5d11988c163e188466821d7106d9894` と、Pillow を導入した Python を使う。リポジトリのルートで実行する。
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 "$HOME/Workspace/rauna-3d-lab/a3d/tools/a3d_export.py" \
+  --gltf handover_from_gpt/milna/Milna_B18_4_Codex/glb/lod2/home.glb \
+  --clips idle,wave,walk --max-texture 256 -o assets/MilnaHome.a3d
+```
+
+入力 GLB の SHA-256 は `b84fd33e6f436c95144f052c20978f1ca97f451359279c2da161f0546f9c064a`。元の B18.4 ビューアで中立表情、代表クリップの姿勢とルート移動を照合する。LOD1 を採用するかは、実機で描画時間、RAM、フラッシュ使用量を測って判断する。
 
 GLB には骨格アニメーションと中立表情が入っている。13表情のパッチ、口の開きと形状、小物、座り・睡眠の状態遷移は B18.4 のソースを参照して移植する。口は頂点変形と色の両方を照合する。GLBと元ビューアでは回転の補間方式が異なるため、キーフレームの姿勢に加えて途中の動きも比較する。
 

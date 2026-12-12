@@ -46,7 +46,11 @@ fn draw_frame(renderer: &mut Renderer, screen: &mut [u32], dt_ms: f32) -> Result
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut renderer = Renderer::new(&FOX.0)?;
+    let mut renderer = match std::env::args().skip(1).collect::<Vec<_>>().as_slice() {
+        [] => Renderer::milna_home(),
+        [flag] if flag == "--fox" => Renderer::new(&FOX.0),
+        _ => return Err("Usage: rauna-simulator [--fox]".into()),
+    }?;
     let mut window = Window::new("Rauna Simulator", WIDTH, HEIGHT, WindowOptions::default())?;
     window.set_target_fps(30);
 
@@ -215,5 +219,21 @@ mod tests {
         assert_eq!(rgb565_to_rgb888(0xf800), 0xff0000);
         assert_eq!(rgb565_to_rgb888(0x07e0), 0x00ff00);
         assert_eq!(rgb565_to_rgb888(0x001f), 0x0000ff);
+    }
+
+    #[test]
+    fn milna_home_renders_and_animates_in_the_circular_display() {
+        let mut screen = vec![0; WIDTH * HEIGHT];
+        for clip in 0..3 {
+            let mut renderer = Renderer::milna_home().unwrap();
+            assert!(renderer.select_clip(clip));
+            draw_frame(&mut renderer, &mut screen, 0.0).unwrap();
+            assert!(screen.iter().any(|&pixel| pixel != 0));
+            let first_frame = screen.clone();
+            for _ in 0..15 {
+                draw_frame(&mut renderer, &mut screen, 33.0).unwrap();
+            }
+            assert_ne!(screen, first_frame);
+        }
     }
 }

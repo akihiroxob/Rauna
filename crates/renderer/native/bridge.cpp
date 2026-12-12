@@ -189,6 +189,11 @@ void renderer_orbit(
     renderer->viewer.orbit(yaw, pitch);
 }
 
+void renderer_frame_model(void* handle, float margin) {
+    auto* renderer = static_cast<Renderer*>(handle);
+    renderer->viewer.frameModel(margin);
+}
+
 void renderer_destroy(void* handle) {
     delete static_cast<Renderer*>(handle);
 }
