@@ -108,19 +108,7 @@ impl Face {
         );
 
         if let Some(date) = local {
-            let seconds = date.second() as usize;
-            for y in [161, 336] {
-                for column in 0..60 {
-                    let color = if column < seconds {
-                        rgb(171, 154, 115)
-                    } else {
-                        rgb(72, 84, 70)
-                    };
-                    for row in y..y + 2 {
-                        pixel(frame, 203 + column, row, color);
-                    }
-                }
-            }
+            seconds_marker(frame, date.second());
             let weekday = date.weekday().num_days_from_monday() as usize;
             let (year, day) = rauna_date(date.date_naive());
             match day {
@@ -269,6 +257,23 @@ fn label<const W: usize, const H: usize>(
         &atlas[index * size..(index + 1) * size],
         color,
     );
+}
+
+fn seconds_marker(frame: &mut [u8], second: u32) {
+    // The clock artwork's gold rim covers radii 225 through 231.
+    let (sin, cos) = (f64::from(second) * std::f64::consts::TAU / 60.0).sin_cos();
+    let cx = DISPLAY_SIZE / 2 + (228.0 * sin).round() as i32;
+    let cy = DISPLAY_SIZE / 2 - (228.0 * cos).round() as i32;
+    for dy in -3..=3 {
+        for dx in -3..=3 {
+            let color = match dx * dx + dy * dy {
+                0..=4 => rgb(255, 247, 209),
+                5..=9 => rgb(105, 83, 54),
+                _ => continue,
+            };
+            pixel(frame, (cx + dx) as usize, (cy + dy) as usize, color);
+        }
+    }
 }
 
 fn cycle(minute: i64, epoch: i64, days: f64) -> f64 {
