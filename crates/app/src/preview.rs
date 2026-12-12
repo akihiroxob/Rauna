@@ -150,7 +150,7 @@ pub fn decode(screen: Screen, levels: Levels, wifi: &WifiView) -> Result<Vec<u8>
     Ok(rgb565)
 }
 
-fn decode_background(source: &[u8]) -> Result<Vec<u8>, &'static str> {
+pub(crate) fn decode_background(source: &[u8]) -> Result<Vec<u8>, &'static str> {
     let rgb565 = decompress_to_vec_zlib_with_limit(source, FRAME_BYTES)
         .map_err(|_| "Failed to decode UI preview")?;
     if rgb565.len() != FRAME_BYTES {

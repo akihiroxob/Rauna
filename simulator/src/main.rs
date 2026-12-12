@@ -1,3 +1,4 @@
+mod room;
 mod settings;
 mod ui;
 
@@ -45,12 +46,18 @@ fn draw_frame(renderer: &mut Renderer, screen: &mut [u32], dt_ms: f32) -> Result
     })
 }
 
+enum MainScene {
+    Room(room::Preview),
+    Model(Renderer),
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut renderer = match std::env::args().skip(1).collect::<Vec<_>>().as_slice() {
-        [] => Renderer::milna_home(),
-        [flag] if flag == "--fox" => Renderer::new(&FOX.0),
-        _ => return Err("Usage: rauna-simulator [--fox]".into()),
-    }?;
+    let mut scene = match std::env::args().skip(1).collect::<Vec<_>>().as_slice() {
+        [] => MainScene::Room(room::Preview::new()?),
+        [flag] if flag == "--model" => MainScene::Model(Renderer::milna_home()?),
+        [flag] if flag == "--fox" => MainScene::Model(Renderer::new(&FOX.0)?),
+        _ => return Err("Usage: rauna-simulator [--model | --fox]".into()),
+    };
     let mut window = Window::new("Rauna Simulator", WIDTH, HEIGHT, WindowOptions::default())?;
     window.set_target_fps(30);
 
@@ -83,6 +90,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let now = Instant::now();
         let dt_ms = (now - previous_time).as_secs_f32() * 1000.0;
         previous_time = now;
+
+        let wall_time = if let MainScene::Room(room) = &mut scene {
+            let time = room.update(&mut window);
+            if room.lid_closed() {
+                navigation.handle(rauna_app::ui::PointerEvent::Cancel);
+                mouse = ui::MouseInput::default();
+                dimmed.fill(0);
+                window.update_with_buffer(&dimmed, WIDTH, HEIGHT)?;
+                continue;
+            }
+            time
+        } else {
+            SystemTime::now()
+        };
 
         mouse.update(&window, &mut navigation);
         let request = navigation.wifi().request();
@@ -125,9 +146,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         if current == Screen::Clock && window.is_key_pressed(Key::B, KeyRepeat::No) {
             battery_index = (battery_index + 1) % battery_levels.len();
         }
-        let clock = (current == Screen::Clock).then(|| {
-            Face::new(Some(SystemTime::now()), wifi).with_battery(battery_levels[battery_index])
-        });
+        let clock = (current == Screen::Clock)
+            .then(|| Face::new(Some(wall_time), wifi).with_battery(battery_levels[battery_index]));
         let levels = navigation.levels();
         let committed = navigation.committed_levels();
         if committed != previous_committed || wifi.enabled() != previous_wifi {
@@ -140,22 +160,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             previous_wifi = wifi.enabled();
         }
         if current == Screen::Main {
-            for (index, key) in [Key::Key1, Key::Key2, Key::Key3].into_iter().enumerate() {
-                if window.is_key_pressed(key, KeyRepeat::No) {
-                    renderer.select_clip(index as u32);
+            match &mut scene {
+                MainScene::Room(room) => room.draw(wall_time, &mut screen, dt_ms)?,
+                MainScene::Model(renderer) => {
+                    for (index, key) in [Key::Key1, Key::Key2, Key::Key3].into_iter().enumerate() {
+                        if window.is_key_pressed(key, KeyRepeat::No) {
+                            renderer.select_clip(index as u32);
+                        }
+                    }
+                    let angle = dt_ms * 0.002;
+                    let yaw = i32::from(window.is_key_down(Key::Right))
+                        - i32::from(window.is_key_down(Key::Left));
+                    let pitch = i32::from(window.is_key_down(Key::Up))
+                        - i32::from(window.is_key_down(Key::Down));
+                    if yaw != 0 || pitch != 0 {
+                        renderer.orbit(yaw as f32 * angle, pitch as f32 * angle);
+                    }
+                    draw_frame(renderer, &mut screen, dt_ms)?;
                 }
             }
-
-            let angle = dt_ms * 0.002;
-            let yaw = i32::from(window.is_key_down(Key::Right))
-                - i32::from(window.is_key_down(Key::Left));
-            let pitch =
-                i32::from(window.is_key_down(Key::Up)) - i32::from(window.is_key_down(Key::Down));
-            if yaw != 0 || pitch != 0 {
-                renderer.orbit(yaw as f32 * angle, pitch as f32 * angle);
-            }
-
-            draw_frame(&mut renderer, &mut screen, dt_ms)?;
         } else if current != previous_screen
             || levels != previous_levels
             || wifi.revision() != wifi_revision

@@ -26,6 +26,7 @@ unsafe extern "C" {
     fn renderer_select_clip(handle: *mut c_void, index: u32) -> i32;
     fn renderer_orbit(handle: *mut c_void, yaw: f32, pitch: f32);
     fn renderer_frame_model(handle: *mut c_void, margin: f32);
+    fn renderer_set_background(handle: *mut c_void, rgb565: u16);
     fn renderer_destroy(handle: *mut c_void);
 }
 
@@ -109,6 +110,10 @@ impl Renderer {
 
     pub fn orbit(&mut self, yaw: f32, pitch: f32) {
         unsafe { renderer_orbit(self.handle.as_ptr(), yaw, pitch) };
+    }
+
+    pub fn set_background(&mut self, rgb565: u16) {
+        unsafe { renderer_set_background(self.handle.as_ptr(), rgb565) };
     }
 }
 

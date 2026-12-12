@@ -242,6 +242,11 @@ void renderer_frame_model(void* handle, float margin) {
     renderer->viewer.frameModel(margin);
 }
 
+void renderer_set_background(void* handle, uint16_t rgb565) {
+    auto* renderer = static_cast<Renderer*>(handle);
+    renderer->viewer.setBackground(rgb565);
+}
+
 void renderer_destroy(void* handle) {
     delete static_cast<Renderer*>(handle);
 }

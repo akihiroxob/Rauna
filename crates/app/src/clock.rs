@@ -35,13 +35,13 @@ const DAYS_PER_MONTH: u32 = 30;
 const DAYS_IN_MONTHS: u32 = 12 * DAYS_PER_MONTH;
 
 #[derive(Debug, PartialEq, Eq)]
-enum RaunaDay {
+pub(crate) enum RaunaDay {
     Month { month: u32, day: u32 },
     YearEnd(u32),
     ExtraDay,
 }
 
-fn rauna_date(japan: NaiveDate) -> (i32, RaunaDay) {
+pub(crate) fn rauna_date(japan: NaiveDate) -> (i32, RaunaDay) {
     let year = RAUNA_ANCHOR_YEAR + (japan.year() - JAPAN_ANCHOR_YEAR);
     let offset = japan.ordinal0();
     let leap = u32::from(japan.leap_year());
@@ -58,6 +58,16 @@ fn rauna_date(japan: NaiveDate) -> (i32, RaunaDay) {
     (year, day)
 }
 
+pub(crate) fn unix_minute(now: SystemTime) -> Option<i64> {
+    let elapsed = now.duration_since(UNIX_EPOCH).ok()?;
+    i64::try_from(elapsed.as_secs() / 60).ok()
+}
+
+pub(crate) fn japan_time_at(unix_minute: i64) -> Option<DateTime<FixedOffset>> {
+    let jst = FixedOffset::east_opt(9 * 60 * 60).unwrap();
+    DateTime::from_timestamp_secs(unix_minute.checked_mul(60)?).map(|utc| utc.with_timezone(&jst))
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub struct Face {
     unix_minute: Option<i64>,
@@ -68,10 +78,7 @@ pub struct Face {
 impl Face {
     pub fn new(now: Option<SystemTime>, wifi: &Wifi) -> Self {
         Self {
-            unix_minute: now
-                .and_then(|now| now.duration_since(UNIX_EPOCH).ok())
-                .and_then(|elapsed| i64::try_from(elapsed.as_secs()).ok())
-                .map(|seconds| seconds / 60),
+            unix_minute: now.and_then(unix_minute),
             wifi_connected: wifi.is_connected(),
             battery: None,
         }
@@ -83,10 +90,7 @@ impl Face {
     }
 
     fn japan_time(self) -> Option<DateTime<FixedOffset>> {
-        let jst = FixedOffset::east_opt(9 * 60 * 60).unwrap();
-        self.unix_minute
-            .and_then(|minute| DateTime::from_timestamp_secs(minute * 60))
-            .map(|utc| utc.with_timezone(&jst))
+        self.unix_minute.and_then(japan_time_at)
     }
 
     pub(crate) fn draw(self, frame: &mut [u8]) {
