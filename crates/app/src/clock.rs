@@ -91,15 +91,8 @@ impl Face {
     pub(crate) fn draw(self, frame: &mut [u8]) {
         let local = self.japan_time();
         let time = local.map_or_else(
-            || "--:--:--".into(),
-            |date| {
-                format!(
-                    "{:02}:{:02}:{:02}",
-                    date.hour(),
-                    date.minute(),
-                    date.second()
-                )
-            },
+            || "--:--".into(),
+            |date| format!("{:02}:{:02}", date.hour(), date.minute()),
         );
         label::<64, 26>(frame, (233, 53), ELA_LABELS, 7, WEEKDAY_INK);
         label::<64, 26>(frame, (319, 196), ELA_LABELS, 8, ELA_GOLD);
@@ -115,6 +108,19 @@ impl Face {
         );
 
         if let Some(date) = local {
+            let seconds = date.second() as usize;
+            for y in [161, 336] {
+                for column in 0..60 {
+                    let color = if column < seconds {
+                        rgb(171, 154, 115)
+                    } else {
+                        rgb(72, 84, 70)
+                    };
+                    for row in y..y + 2 {
+                        pixel(frame, 203 + column, row, color);
+                    }
+                }
+            }
             let weekday = date.weekday().num_days_from_monday() as usize;
             let (year, day) = rauna_date(date.date_naive());
             match day {
@@ -236,14 +242,8 @@ fn text<const W: usize, const H: usize>(
     text: &str,
     color: u16,
 ) {
-    // The separators need less space than the digits around them.
-    let advance = |character| {
-        if matches!(character, '·' | ':') {
-            W / 2
-        } else {
-            W
-        }
-    };
+    // The middle dot is narrower than a digit in both date atlases.
+    let advance = |character| if character == '·' { W / 2 } else { W };
     let mut left = x - text.chars().map(advance).sum::<usize>() / 2;
     for character in text.chars() {
         let width = advance(character);
